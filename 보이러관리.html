@@ -197,11 +197,13 @@ thead th{vertical-align:middle}
 .bg-white[class*="rounded-2xl"].p-3{padding-top:8px!important;padding-bottom:8px!important}
 @media(min-width:1280px){body>section>div>div{min-height:68px!important;padding:9px 12px!important}}
 
-/* 1. 표준 액션 버튼 & 툴바 컨트롤 (높이 28px로 콤팩트 통일) */
-button:not(.tab-btn):not(.ui-chip-btn):not(.ui-micro-btn):not(.ui-close-btn):not(.ui-icon-btn):not(#brand-logo-button),
-a.ui-action-btn,
-label:has(input[type="file"]),
-.ui-toolbar-control {
+/* 1. 표준 액션 버튼 & 툴바 컨트롤 (:where로 명시도 충돌 방지 + .hidden/.quick-nav-option/.ui-text-btn 제외) */
+:where(
+  button:not(.tab-btn):not(.ui-chip-btn):not(.ui-micro-btn):not(.ui-close-btn):not(.ui-icon-btn):not(.ui-text-btn):not(.quick-nav-option):not(.hidden),
+  a.ui-action-btn:not(.hidden),
+  label:has(input[type="file"]):not(.hidden),
+  .ui-toolbar-control:not(.hidden)
+) {
   height: 28px !important;
   min-height: 28px !important;
   padding-top: 0 !important;
@@ -218,6 +220,38 @@ label:has(input[type="file"]),
   white-space: nowrap !important;
   box-sizing: border-box !important;
   vertical-align: middle !important;
+}
+
+/* 로고 버튼·텍스트형 버튼·숨김(.hidden)·토스트/표 레이어 보정 */
+#brand-logo-button {
+  height: 2.25rem !important;
+  min-height: 2.25rem !important;
+  padding: 0 0.375rem !important;
+}
+.ui-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.hidden {
+  display: none !important;
+}
+#toast-container {
+  z-index: 95 !important;
+}
+thead th {
+  z-index: 20 !important;
+}
+thead th.sticky-col {
+  z-index: 30 !important;
+}
+tbody .sticky-col,
+tbody .diff-highlight-sticky {
+  z-index: 10 !important;
 }
 
 /* 헤더 유틸리티 바(최종 작성일 박스·빠른이동) 높이 28px 맞춤 */
@@ -348,6 +382,13 @@ header .ui-header-control input[type="date"] {
   font-size: 11.5px !important;
   border-radius: 7px !important;
 }
+#brand-logo-button{height:2.25rem!important;min-height:2.25rem!important;padding:0 0.375rem!important}
+.ui-text-btn{display:inline-flex;align-items:center;gap:5px;background:transparent;border:0;padding:2px 4px;cursor:pointer}
+.hidden{display:none!important}
+#toast-container{z-index:95!important}
+thead th{z-index:20!important}
+thead th.sticky-col{z-index:30!important}
+tbody .sticky-col,tbody .diff-highlight-sticky{z-index:10!important}
 </style>
 </head> <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col"> <a class="skip-to-content" href="#main-content">본문으로 건너뛰기</a><div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div> <div id="quick-nav-overlay" class="quick-nav-backdrop hidden" aria-hidden="true" onclick="if(event.target===this)closeQuickNav()"><section class="quick-nav-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-nav-title"><div class="quick-nav-search-wrap"><span class="quick-nav-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div class="flex-1 min-w-0"><div id="quick-nav-title" class="text-xs font-bold text-slate-500 mb-0.5">빠른 이동</div><input id="quick-nav-input" class="quick-nav-search" type="text" autocomplete="off" placeholder="화면이나 작업 검색..." aria-label="화면이나 작업 검색" oninput="renderQuickNav()" onkeydown="onQuickNavKeydown(event)"></div><button type="button" onclick="closeQuickNav()" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold" aria-label="빠른 이동 닫기">Esc</button></div><div id="quick-nav-results" class="quick-nav-results" role="listbox" aria-label="이동할 화면"></div><div class="quick-nav-footer"><span>↑ ↓ 이동 · Enter 선택 · Esc 닫기</span><span>화면을 선택하면 관련 검색창으로 이동합니다</span></div></section></div> <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4"> <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-slate-100 transform transition-all"> <div class="flex justify-between items-center pb-3 border-b border-slate-100"> <h3 id="modal-title" class="text-lg font-bold text-slate-800">알림</h3> <button onclick="closeModal()" class="ui-close-btn text-slate-400 hover:text-slate-600 rounded-lg"> <i class="fa-solid fa-xmark text-base"></i> </button> </div> <div id="modal-body" class="py-4 text-slate-600 max-h-[75vh] overflow-y-auto"></div> <div id="modal-footer" class="flex justify-end gap-2 pt-3 border-t border-slate-100"> <button onclick="closeModal()" class="px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">닫기</button> </div> </div> </div> <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-2.5 pb-2.5 space-y-2"> <div class="flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-3"> <button type="button" id="brand-logo-button" onclick="openLogoUrlModal()" title="클릭하여 보이러 로고 이미지 URL 입력/변경" class="group relative h-9 min-w-[60px] px-1.5 rounded-xl bg-transparent border-0 flex items-center justify-center cursor-pointer transition overflow-hidden"> <img id="brand-logo-img" src="" alt="Beurer Logo" class="max-h-7 max-w-[120px] object-contain hidden"> <span id="brand-logo-fallback" class="text-beurer-500 font-extrabold text-xl tracking-tight px-1">beurer</span> <div class="absolute inset-0 bg-slate-900/75 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center text-white text-[10px] font-bold transition"> <i class="fa-solid fa-link mr-1"></i>로고 URL
 </div> </button> <div> <div class="flex items-center gap-2 flex-wrap hover-desc-wrap cursor-help" title="조회 전용 뷰어(코드 원클릭 복사·자동완성·즐겨찾기) · 상품/단가/거래처 관리 · 다중 스펙 비교(전체 드롭다운 & 컬러칩) · N배송 통합 관리(총계 요약·납품·재고·매출) · 공급/매입 발주서(임의 매입가 입력·선택 거래처 필터링·마이너스 수량 제외) · 기능별 버튼 컬러 통일 & 초기화 2중 안전 확인"> <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">보이러 상품·물류 통합 관리 허브</h1> <span class="bg-gradient-to-r from-slate-900 to-indigo-950 text-amber-400 text-[11px] px-2 py-0.5 rounded-full font-extrabold tracking-wide shadow-sm border border-slate-700">
@@ -606,7 +647,10 @@ const escJs=(s)=>String(s??'')
 .replace(/"/g,'&quot;')
 .replace(/\r/g,'\\r')
 .replace(/\n/g,'\\n');
-const todayStr=()=>new Date().toISOString().slice(0,10);
+const todayStr=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const nowDateTimeStr=()=>{const d=new Date();return`${todayStr()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;};
+function parseExcelNumber(v,fb=0){if(v===null||v===undefined||v==='')return fb;const n=Number(String(v).replace(/[₩원,\s]/g,'').trim());return Number.isFinite(n)?n:fb;}
+function isCancelledSalesRecord(r){return /취소|반품/.test(String(r?.status||''));}
 function parseEcommercePriceValue(rawVal){
 const trimmed=String(rawVal??'').trim();
 if(!trimmed)return 0;
@@ -664,7 +708,7 @@ function createDefaultBeurerLogoSvg(){
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="150" height="44" viewBox="0 0 150 44"><text x="75" y="32" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="900" fill="#c8102e" text-anchor="middle" letter-spacing="0.5">beurer</text></svg>`;
 return'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
 }
-function createProductSvgDataUri(title,subtitle,bgHex,accentHex,iconText){
+function createProductSvgDataUri(title,subtitle,bgHex,accentHex,iconText){title=esc(title);subtitle=esc(subtitle);iconText=esc(iconText);
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="320" viewBox="0 0 400 320"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bgHex}"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs><rect width="400" height="320" rx="24" fill="url(#bg)" stroke="#e2e8f0" stroke-width="2"/><circle cx="330" cy="60" r="90" fill="${accentHex}" opacity="0.08"/><rect x="30" y="26" width="84" height="26" rx="13" fill="#c8102e"/><text x="72" y="44" font-family="sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">beurer</text><rect x="95" y="75" width="210" height="135" rx="18" fill="${accentHex}" opacity="0.18" transform="rotate(-3 200 140)"/><rect x="105" y="70" width="190" height="130" rx="16" fill="${accentHex}" opacity="0.85"/><rect x="122" y="115" width="28" height="58" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/><circle cx="136" y="135" r="6" fill="#c8102e"/><text x="210" y="145" font-family="sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">${iconText}</text><text x="200" y="248" font-family="sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="middle">${title}</text><text x="200" y="275" font-family="sans-serif" font-size="13" font-weight="500" fill="#64748b" text-anchor="middle">${subtitle}</text></svg>`;
 return'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
 }
@@ -1302,7 +1346,7 @@ summaryEl.innerHTML=`선택 품목: <strong class="text-violet-700">${selectedLi
 }
 }
 function getRecent7DaysShippedQtyForProduct(p){
-const nRows=(salesRecords||[]).filter(r=>getShippingType(r)==='N배송'&&r.status!=='주문취소'&&(r.shippingDate||r.date));
+const nRows=(salesRecords||[]).filter(r=>getShippingType(r)==='N배송'&&!isCancelledSalesRecord(r)&&(r.shippingDate||r.date));
 if(!nRows.length)return Number(p?.weeklySales)||0;
 const dates=nRows.map(r=>r.shippingDate||r.date).sort(),maxDate=dates[dates.length-1],d=new Date(maxDate);d.setDate(d.getDate()-6);const start7Date=d.toISOString().slice(0,10);
 const matched=nRows.filter(r=>salesRecordMatchesProduct(r,p));if(!matched.length)return Number(p?.weeklySales)||0;
@@ -1603,14 +1647,18 @@ const normCanonical=normalizeVendorForMatch(canonical.name);
 if(!normAlias||normAlias===normCanonical)return false;
 const owner=(vendorDirectory||[]).find(v=>normalizeVendorForMatch(v.name)===normAlias||(v.aliases||[]).some(a=>normalizeVendorForMatch(a)===normAlias));
 if(owner===canonical)return false;
+let mergedOwnerAliases=[];
 if(owner&&owner!==canonical){
+mergedOwnerAliases=[owner.name,...(owner.aliases||[])];
 const ownerIdx=vendorDirectory.indexOf(owner);
-if(ownerIdx >= 0){
+if(ownerIdx>=0){
 if(!canonical.defaultNote&&owner.defaultNote)canonical.defaultNote=owner.defaultNote;
 vendorDirectory.splice(ownerIdx,1);
 }
 }
-canonical.aliases=Array.from(new Set([...(canonical.aliases||[]),alias].filter(Boolean)));
+canonical.aliases=Array.from(new Set([...(canonical.aliases||[]),alias,...mergedOwnerAliases].map(a=>String(a||'').trim()).filter(a=>a&&normalizeVendorForMatch(a)!==normCanonical)));
+if(selectedPoVendor&&normalizeVendorForMatch(selectedPoVendor)===normAlias)selectedPoVendor=canonical.name;
+if(selectedBuyPoManualVendors.size>0){const nextM=new Set();selectedBuyPoManualVendors.forEach(vn=>nextM.add(normalizeVendorForMatch(vn)===normAlias?canonical.name:vn));selectedBuyPoManualVendors=nextM;}
 const entryMap=new Map();
 (buyPoEntries||[]).forEach(entry=>{
 const vendor=normalizeVendorForMatch(entry.vendorName)===normAlias?canonical.name:entry.vendorName;
@@ -1690,11 +1738,12 @@ if(nLower.includes('n배송')||nLower.includes('스마트스토어')||nLower.inc
 return'일반거래처';
 }
 function isVendorNameMatch(vNameA,vNameB){
-const a=normalizeVendorForMatch(vNameA);
-const b=normalizeVendorForMatch(vNameB);
+const regA=findRegisteredVendor(vNameA);
+const regB=findRegisteredVendor(vNameB);
+const a=normalizeVendorForMatch(regA?regA.name:vNameA);
+const b=normalizeVendorForMatch(regB?regB.name:vNameB);
 if(!a||!b)return false;
-if(a===b)return true;
-return a.length >= 2&&b.length >= 2&&(a.includes(b)||b.includes(a));
+return a===b;
 }
 function isVendorAllowedByBuyPoSelection(vendorName){
 const vTrim=String(vendorName||'').trim();
@@ -1808,7 +1857,7 @@ categoryColors=sColors?JSON.parse(sColors):{...DEFAULT_CATEGORY_COLORS};
 specTemplates=sTmpls?JSON.parse(sTmpls):JSON.parse(JSON.stringify(DEFAULT_SPEC_TEMPLATES));
 const isLegacyDefaultLogo=sLogo&&sLogo.startsWith('data:image/svg+xml')&&decodeURIComponent(sLogo).includes('<rect');
 brandLogoUrl=(sLogo!==null&&!isLegacyDefaultLogo)?sLogo:createDefaultBeurerLogoSvg();
-lastUpdatedDate=sLastDate||'2026-10-29';
+lastUpdatedDate=sLastDate||todayStr();
 vendorDirectory=sVendorDir?JSON.parse(sVendorDir):[];
 orderHistory=sHist?JSON.parse(sHist):[];
 unmatchedSkuStash=sStash?JSON.parse(sStash):[];
@@ -1878,6 +1927,7 @@ poItemCostBasis=sp.poItemCostBasis||{};
 poCustomPurchasePrice=sp.poCustomPurchasePrice||{};
 poSelectedVendorOptionIdx=sp.poSelectedVendorOptionIdx||{};
 poCustomSupplyPrice=sp.poCustomSupplyPrice||{};
+poActiveVendorNoteFilter=sp.poActiveVendorNoteFilter||'';
 }
 }else{
 initDefaultPoCart();
@@ -1921,9 +1971,9 @@ window._beurerKeyboardHandler=function(e){
 if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openQuickNav();return;}
 const overlay=document.getElementById('quick-nav-overlay');
 if(overlay&&!overlay.classList.contains('hidden')){
-if(e.key==='Escape'){event.preventDefault();closeQuickNav();}
-else if(e.key==='ArrowDown'){event.preventDefault();moveQuickNavSelection(1);}
-else if(e.key==='ArrowUp'){event.preventDefault();moveQuickNavSelection(-1);}
+if(e.key==='Escape'){e.preventDefault();closeQuickNav();}
+else if(e.key==='ArrowDown'){e.preventDefault();moveQuickNavSelection(1);}
+else if(e.key==='ArrowUp'){e.preventDefault();moveQuickNavSelection(-1);}
 else if(e.key==='Enter'&&document.activeElement!==document.getElementById('quick-nav-input')){e.preventDefault();runQuickNavAction(quickNavActiveIndex);}
 return;
 }
@@ -2149,7 +2199,7 @@ ${stats.rawShortageQty===0?'<span class="text-slate-500 font-normal ml-1">(현�
 <span class="text-[11px] text-emerald-800">현재고(${stats.stock}개) + 추천수량(${stats.recPalletQty}개) = 입고 후 총 <strong>${(stats.stock+stats.recPalletQty).toLocaleString()}개</strong></span>
 </div>
 <div class="text-right font-extrabold text-xs text-emerald-900 bg-white px-3 py-1.5 rounded-lg border border-emerald-300">
-약 ${((stats.stock+stats.recPalletQty)/(stats.dailySales>0?stats.dailySales:1)).toFixed(1)}일분 확보
+${stats.dailySales>0?`약 ${((stats.stock+stats.recPalletQty)/stats.dailySales).toFixed(1)}일분 확보`:'판매량 없음 (산출 불가)'}
 </div>
 </div>
 </div>
@@ -2183,8 +2233,9 @@ showToast(`[${dateStr}] 판매 제품 상세 주문 내역으로 필터링되었
 return;
 }
 const baseRecords=getBaseFilteredSalesRecords().filter(r=>{
-if(dateStr.length===10)return r.date===dateStr;
-return String(r.date||'').slice(0,7)===dateStr;
+const vd=getSalesViewDate(r);
+if(dateStr.length===10)return vd===dateStr;
+return String(vd||'').slice(0,7)===dateStr;
 });
 if(baseRecords.length===0){
 showToast(`[${dateStr}] 일자에 해당하는 판매 내역이 없습니다.`,'warning');
@@ -2197,8 +2248,8 @@ let totalSalesAmt=0;
 let totalCancelOrders=0;
 let totalCancelAmt=0;
 baseRecords.forEach(r=>{
-const key=r.bom||r.itemCode||r.itemName||'UNKNOWN';
 const resolved=resolveSalesRecordProductInfo(r);
+const key=getSalesProductGroupKey(r,resolved);
 if(!prodSummaryMap[key]){
 prodSummaryMap[key]={
 displayName:resolved.displayName,
@@ -2213,7 +2264,7 @@ cancelOrders:0,
 cancelAmt:0
 };
 }
-if(r.status==='주문취소'){
+if(isCancelledSalesRecord(r)){
 if(isPrimarySalesRecord(r))prodSummaryMap[key].cancelOrders+=1;
 prodSummaryMap[key].cancelAmt+=getSalesAmount(r);
 if(isPrimarySalesRecord(r))totalCancelOrders+=1;
@@ -2251,7 +2302,7 @@ ${it.isBomMatched?`<span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-in
 `;
 }).join('');
 const detailRowsHtml=baseRecords.slice(0,50).map((r,i)=>{
-const isCancelled=r.status==='주문취소';
+const isCancelled=isCancelledSalesRecord(r);
 const resolved=resolveSalesRecordProductInfo(r);
 return`
 <tr class="hover:bg-slate-50 border-b border-slate-100 text-[11px] ${isCancelled?'bg-rose-50/50 text-rose-900':''}">
@@ -2342,7 +2393,7 @@ openModal(`<i class="fa-solid fa-calendar-day text-indigo-600 mr-1.5"></i> [${es
 let activeSyncMonthScope='LATEST';
 let pendingSalesSyncMetrics=null;
 function getAvailableSalesMonths(){const mSet=new Set();(salesRecords||[]).filter(r=>getShippingType(r)==='N배송').forEach(r=>{const m=String(r.shippingDate||r.date||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(m))mSet.add(m);});return Array.from(mSet).sort().reverse();}
-function getProductShippedQtyByMonthMap(p){const monthQtyMap={};if(!salesRecords||!p)return monthQtyMap;salesRecords.forEach(r=>{if(getShippingType(r)!=='N배송'||r.status==='주문취소')return;const m=String(r.shippingDate||r.date||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(m)||!salesRecordMatchesProduct(r,p))return;monthQtyMap[m]=(monthQtyMap[m]||0)+(Number(r.shippedQty)||0);});return monthQtyMap;}
+function getProductShippedQtyByMonthMap(p){const monthQtyMap={};if(!salesRecords||!p)return monthQtyMap;salesRecords.forEach(r=>{if(getShippingType(r)!=='N배송'||isCancelledSalesRecord(r))return;const m=String(r.shippingDate||r.date||'').slice(0,7);if(!/^\d{4}-\d{2}$/.test(m)||!salesRecordMatchesProduct(r,p))return;monthQtyMap[m]=(monthQtyMap[m]||0)+(Number(r.shippedQty)||0);});return monthQtyMap;}
 function baselineProductSyncedSalesQty(p){
 if(!p)return;
 if(!p.nDelivery)p.nDelivery={};
@@ -2377,7 +2428,7 @@ showToast('기차감 누적 수량 기록이 초기화되었습니다. (이번 �
 }
 function calculateSalesSyncMetrics(monthScope='LATEST'){
 const nRows=(salesRecords||[]).filter(r=>getShippingType(r)==='N배송');if(!nRows.length)return null;const availableMonths=getAvailableSalesMonths();let targetMonth=monthScope;if(monthScope==='LATEST'&&availableMonths.length)targetMonth=availableMonths[0];
-const scopedRecords=nRows.filter(r=>{if(r.status==='주문취소')return false;const shipDate=r.shippingDate||r.date;return(!targetMonth||targetMonth==='ALL'||String(shipDate||'').slice(0,7)===targetMonth);});if(!scopedRecords.length)return null;
+const scopedRecords=nRows.filter(r=>{if(isCancelledSalesRecord(r))return false;const shipDate=r.shippingDate||r.date;return(!targetMonth||targetMonth==='ALL'||String(shipDate||'').slice(0,7)===targetMonth);});if(!scopedRecords.length)return null;
 const dates=scopedRecords.map(r=>r.shippingDate||r.date).filter(Boolean).sort(),minDate=dates[0],maxDate=dates[dates.length-1];let recent7StartDate=minDate;if(maxDate){const d=new Date(maxDate);d.setDate(d.getDate()-6);recent7StartDate=d.toISOString().slice(0,10);}
 const totalDays=Math.max(1,Math.round((new Date(maxDate)-new Date(minDate))/86400000)+1),items=[];
 products.forEach(p=>{if(!p.nDelivery||!p.nDelivery.enabled)return;const matchedRecs=scopedRecords.filter(r=>salesRecordMatchesProduct(r,p)),totalShippedPeriod=matchedRecs.reduce((s,r)=>s+(Number(r.shippedQty)||0),0),alreadySyncedQty=getAlreadySyncedQtyForScope(p,targetMonth,availableMonths),deltaShippedQty=Math.max(0,totalShippedPeriod-alreadySyncedQty),monthShippedBreakdown={};matchedRecs.forEach(r=>{const m=String(r.shippingDate||r.date||'').slice(0,7);if(/^\d{4}-\d{2}$/.test(m))monthShippedBreakdown[m]=(monthShippedBreakdown[m]||0)+(Number(r.shippedQty)||0);});const shippedRecent7=matchedRecs.filter(r=>{const d=r.shippingDate||r.date;return d>=recent7StartDate&&d<=maxDate;}).reduce((s,r)=>s+(Number(r.shippedQty)||0),0),curStock=Number(p.currentStock)||0;items.push({productId:p.id,productName:p.name,itemCode:p.itemCode||'',bomCode:getProductBomCode(p),currentStock:curStock,currentWeeklySales:Number(p.weeklySales)||0,totalShippedPeriod,alreadySyncedQty,deltaShippedQty,monthShippedBreakdown,shippedRecent7,suggestedWeeklySales:shippedRecent7,estimatedRemainingStock:Math.max(0,curStock-deltaShippedQty),matchedCount:matchedRecs.length,isNDelivery:true});});
@@ -2711,7 +2762,7 @@ danger:'fa-circle-exclamation text-rose-200',
 info:'fa-circle-info text-indigo-200'
 };
 toast.className=`px-4 py-3 rounded-xl shadow-lg border-l-4 flex items-center gap-2.5 text-xs font-semibold transition-all duration-300 ${colors[type]||colors.success}`;
-toast.innerHTML=`<i class="fa-solid ${icons[type]||icons.success} text-sm"></i> <span>${message}</span>`;
+toast.innerHTML=`<i class="fa-solid ${icons[type]||icons.success} text-sm"></i> <span>${esc(message)}</span>`;
 container.appendChild(toast);
 setTimeout(()=>{
 toast.style.opacity='0';
@@ -2851,7 +2902,7 @@ document.getElementById('kpi-alert-count').textContent=`${alertCount}건`;
 const salesTotalEl=document.getElementById('kpi-sales-total-amt');
 const salesExVatEl=document.getElementById('kpi-sales-ex-vat-amt');
 if(salesTotalEl&&typeof salesRecords!=='undefined'){
-const totalSalesVatInc=(salesRecords||[]).filter(r=>r.status!=='주문취소').reduce((acc,r)=>acc+getSalesAmount(r),0);
+const totalSalesVatInc=(salesRecords||[]).filter(r=>!isCancelledSalesRecord(r)).reduce((acc,r)=>acc+getSalesAmount(r),0);
 const totalSalesExVat=Math.round(totalSalesVatInc/1.1);
 salesTotalEl.textContent=`₩${Math.round(totalSalesVatInc).toLocaleString()}`;
 if(salesExVatEl){
@@ -3355,13 +3406,16 @@ showToast(`'${newName}' 카테고리명 및 색상이 반영되었습니다.`);
 function deleteCategory(idx){
 if(categories.length<=1)return showToast('최소 1개의 카테고리는 유지되어야 합니다.','warning');
 const removed=categories[idx];
+const fallbackCat=categories[idx===0?1:0];
+let moved=0;
+products.forEach(p=>{if(p.category===removed){p.category=fallbackCat;moved++;}});
 categories.splice(idx,1);
 delete categoryColors[removed];
 if(viewerCategory===removed)viewerCategory='ALL';
 saveToStorage();
 refreshAllViews();
 openCategoryModal();
-showToast(`'${removed}' 카테고리가 삭제되었습니다.`,'info');
+showToast(moved>0?`'${removed}' 카테고리가 삭제되어 소속 상품 ${moved}종이 '${fallbackCat}'(으)로 이동되었습니다.`:`'${removed}' 카테고리가 삭제되었습니다.`,'info');
 }
 function renderTemplateSelectInEditor(){
 const sel=document.getElementById('editor-template-select');
@@ -3593,9 +3647,8 @@ ${bom?`<button type="button" onclick="copyCodeBadgeValue('${escJs(bom)}', 'BOM�
 <button type="button" onclick="copyCodeBadgeValue('${escJs(p.barcode||'')}', '바코드')" title="클릭하여 바코드 복사" class="ui-chip-btn bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 font-mono font-bold transition cursor-pointer shadow-2xs"> <i class="fa-solid fa-barcode"></i> <span>${esc(p.barcode||'-')}</span> <i class="fa-regular fa-copy text-[10px] opacity-75"></i> </button>
 ${nd.enabled?`<span class="ui-status-pill bg-naver-500 text-white font-bold">N배송 운영</span>`:`<span class="ui-status-pill bg-slate-200 text-slate-600 font-bold">N배송 미운영</span>`}
 </div> <div class="flex items-center gap-2 flex-wrap pt-0.5"> <h2 onclick="openViewerQuickEditModal('${p.id}', 'basic')" title="클릭하여 상품 기본정보 팝업 수정" class="group text-xl sm:text-2xl font-bold text-slate-900 hover:text-sky-700 cursor-pointer inline-flex items-center gap-2 transition"> <span>${esc(p.name)}</span> <span class="ui-micro-btn bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white font-semibold transition"><i class="fa-solid fa-pen-to-square"></i> 기본정보 수정</span> </h2> </div> <p class="text-xs sm:text-sm text-slate-500 font-medium">${esc(p.subtitle||'')}</p> </div> <div class="flex flex-wrap items-center gap-1.5 flex-shrink-0"> <button onclick="openProductInManager('${p.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold shadow-2xs transition"> <i class="fa-solid fa-pen-to-square"></i> 이 상품 정보 수정하기
-</button> <a href="${esc(p.salesUrl||'#')}" target="_blank" rel="noopener noreferrer" class="ui-action-btn bg-naver-500 hover:bg-naver-600 text-white font-bold shadow-2xs transition"> <i class="fa-solid fa-arrow-up-right-from-square"></i> 판매페이지
-</a> <button onclick="copySpecsToClipboard('${p.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition"> <i class="fa-regular fa-copy"></i> 전체 복사
-</button> </div> </div> <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mt-4 items-stretch"> <div class="md:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 flex flex-col items-center justify-center"> <img onclick="openViewerQuickEditModal('${p.id}', 'basic')" title="클릭하여 이미지 URL 및 기본정보 수정" src="${esc(p.thumbImg)}" alt="${esc(p.name)}" class="h-44 object-contain rounded-lg cursor-pointer hover:opacity-90 transition"> </div> <div class="md:col-span-8 flex flex-col justify-between space-y-3"> <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5"> <div class="flex flex-wrap items-center justify-between gap-2"> <button type="button" onclick="openViewerQuickEditModal('${p.id}', 'purchase')" title="클릭하여 매입 단가 팝업 수정" class="ui-micro-btn group text-xs font-bold text-slate-800 hover:text-sky-700 bg-transparent !px-0 cursor-pointer text-left"> <i class="fa-solid fa-calculator text-sky-600"></i> <span class="group-hover:underline">3대 매입 단가 현황 (① 일반 매입가 기준 우선 정렬 · VAT별도 및 VAT포함 환산)</span> <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 group-hover:bg-sky-600 group-hover:text-white transition"><i class="fa-solid fa-pen mr-0.5"></i>수정</span> </button> <span class="text-[11px] text-slate-400 font-medium">※ 매입/공급 발주서 탭에서 단가별 비교 및 다운로드가 가능합니다.</span> </div> <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1"> <div class="p-2.5 rounded-xl bg-slate-100 border-2 border-slate-300"> <span class="text-slate-700 block text-[11px] font-extrabold">① 일반 매입가 (원공급가·VAT별도)</span> <strong class="text-sm text-slate-900">₩${genPurchase.exVat.toLocaleString()}</strong> <span class="block text-[11px] text-sky-700 font-bold mt-0.5">VAT포함: ₩${genPurchase.incVat.toLocaleString()}</span> </div> <div class="p-2.5 rounded-xl bg-violet-50/40 border border-violet-200"> <span class="text-violet-800 block text-[11px] font-semibold">② 공동구매 매입가 (VAT별도)</span> <strong class="text-sm text-violet-950">₩${grpPurchase.exVat.toLocaleString()}</strong> <span class="block text-[11px] text-violet-700 font-bold mt-0.5">VAT포함: ₩${grpPurchase.incVat.toLocaleString()}</span> </div> <div class="p-2.5 rounded-xl bg-teal-50/50 border border-teal-200"> <span class="text-teal-800 block text-[11px] font-semibold">③ 폐쇄몰 매입가 (VAT별도)</span> <strong class="text-sm text-teal-950">₩${clsPurchase.exVat.toLocaleString()}</strong> <span class="block text-[11px] text-teal-700 font-bold mt-0.5">VAT포함: ₩${clsPurchase.incVat.toLocaleString()}</span> </div> </div> </div> <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm"> <div class="flex items-center justify-between mb-2"> <button type="button" onclick="openViewerQuickEditModal('${p.id}', 'ecommerce')" title="클릭하여 이커머스 Price 수정" class="ui-micro-btn group text-xs font-bold text-slate-800 hover:text-sky-700 bg-transparent !px-0 cursor-pointer text-left"> <i class="fa-solid fa-tags text-sky-600"></i> <span class="group-hover:underline">이커머스 Price</span> <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 group-hover:bg-sky-600 group-hover:text-white transition"><i class="fa-solid fa-pen mr-0.5"></i>수정</span> </button> </div> <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+</button> ${/^https?:\/\//i.test(String(p.salesUrl||'').trim())?`<a href="${esc(p.salesUrl)}" target="_blank" rel="noopener noreferrer" class="ui-action-btn bg-naver-500 hover:bg-naver-600 text-white font-bold shadow-2xs transition"> <i class="fa-solid fa-arrow-up-right-from-square"></i> 판매페이지</a>`:`<span class="ui-action-btn bg-slate-200 text-slate-400 font-bold cursor-not-allowed">판매페이지 없음</span>`} <button onclick="copySpecsToClipboard('${p.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition"> <i class="fa-regular fa-copy"></i> 전체 복사
+</button> </div> </div> <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mt-4 items-stretch"> <div class="md:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 flex flex-col items-center justify-center"> <img onclick="openViewerQuickEditModal('${p.id}', 'basic')" title="클릭하여 이미지 URL 및 기본정보 수정" src="${esc(p.thumbImg)}" alt="${esc(p.name)}" class="h-44 object-contain rounded-lg cursor-pointer hover:opacity-90 transition"> </div> <div class="md:col-span-8 flex flex-col justify-between space-y-3"> <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5"> <div class="flex flex-wrap items-center justify-between gap-2"> <button type="button" onclick="openViewerQuickEditModal('${p.id}', 'purchase')" title="클릭하여 매입 단가 팝업 수정" class="ui-text-btn group text-xs font-bold text-slate-800 hover:text-sky-700 text-left"> <i class="fa-solid fa-calculator text-sky-600"></i> <span class="group-hover:underline">3대 매입 단가 현황 (① 일반 매입가 기준 우선 정렬 · VAT별도 및 VAT포함 환산)</span> <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 group-hover:bg-sky-600 group-hover:text-white transition"><i class="fa-solid fa-pen mr-0.5"></i>수정</span> </button> <span class="text-[11px] text-slate-400 font-medium">※ 매입/공급 발주서 탭에서 단가별 비교 및 다운로드가 가능합니다.</span> </div> <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1"> <div class="p-2.5 rounded-xl bg-slate-100 border-2 border-slate-300"> <span class="text-slate-700 block text-[11px] font-extrabold">① 일반 매입가 (원공급가·VAT별도)</span> <strong class="text-sm text-slate-900">₩${genPurchase.exVat.toLocaleString()}</strong> <span class="block text-[11px] text-sky-700 font-bold mt-0.5">VAT포함: ₩${genPurchase.incVat.toLocaleString()}</span> </div> <div class="p-2.5 rounded-xl bg-violet-50/40 border border-violet-200"> <span class="text-violet-800 block text-[11px] font-semibold">② 공동구매 매입가 (VAT별도)</span> <strong class="text-sm text-violet-950">₩${grpPurchase.exVat.toLocaleString()}</strong> <span class="block text-[11px] text-violet-700 font-bold mt-0.5">VAT포함: ₩${grpPurchase.incVat.toLocaleString()}</span> </div> <div class="p-2.5 rounded-xl bg-teal-50/50 border border-teal-200"> <span class="text-teal-800 block text-[11px] font-semibold">③ 폐쇄몰 매입가 (VAT별도)</span> <strong class="text-sm text-teal-950">₩${clsPurchase.exVat.toLocaleString()}</strong> <span class="block text-[11px] text-teal-700 font-bold mt-0.5">VAT포함: ₩${clsPurchase.incVat.toLocaleString()}</span> </div> </div> </div> <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm"> <div class="flex items-center justify-between mb-2"> <button type="button" onclick="openViewerQuickEditModal('${p.id}', 'ecommerce')" title="클릭하여 이커머스 Price 수정" class="ui-text-btn group text-xs font-bold text-slate-800 hover:text-sky-700 text-left"> <i class="fa-solid fa-tags text-sky-600"></i> <span class="group-hover:underline">이커머스 Price</span> <span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 group-hover:bg-sky-600 group-hover:text-white transition"><i class="fa-solid fa-pen mr-0.5"></i>수정</span> </button> </div> <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
 ${tiers.map(t=>`
 <div class="p-3 rounded-xl border ${t.colorClass}"> <span class="text-[11px] font-bold opacity-80 block">${t.name}</span> <strong class="text-base sm:text-lg font-extrabold block mt-1">${esc(formatEcommercePriceDisplay(t.val))}</strong> </div>
 `).join('')}
@@ -3772,7 +3825,7 @@ p.memo=document.getElementById('qe-memo').value.trim();
 }else if(section==='vendors'){
 const oldMap={};
 (p.vendors||[]).forEach((v,i)=>{oldMap[v.name+"|"+(v.note||i)]=Number(v.supplyPrice)||0;});
-const nowStr=new Date().toISOString().slice(0,16).replace('T',' ');
+const nowStr=nowDateTimeStr();
 if(!p.priceHistory)p.priceHistory=[];
 const nextVendors=[];
 document.querySelectorAll('.qe-vendor-row').forEach((row,idx)=>{
@@ -3850,7 +3903,7 @@ markManagerDirty();
 if(isManagerDirty){
 const bodyHtml=`<p class="text-sm text-slate-700">현재 편집 중인 상품에 <strong>저장하지 않은 변경사항</strong>이 있습니다. 저장하고 이동하시겠습니까?</p>`;
 const footerHtml=`
-<button onclick="closeModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">취소</button> <button onclick="closeModal(); markManagerDirty(false); ${targetProdId?`loadProductIntoManager('${targetProdId}')` :'startNewProductInManager()'}" class="bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold">저장 안 하고 이동</button> <button onclick="closeModal(); saveProductFromManager(); ${targetProdId?`loadProductIntoManager('${targetProdId}')` :'startNewProductInManager()'}" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold">저장 후 이동</button>
+<button onclick="closeModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">취소</button> <button onclick="closeModal(); markManagerDirty(false); ${targetProdId?`loadProductIntoManager('${targetProdId}')` :'startNewProductInManager()'}" class="bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold">저장 안 하고 이동</button> <button onclick="closeModal(); if(saveProductFromManager()){ ${targetProdId?`loadProductIntoManager('${targetProdId}')` :'startNewProductInManager()'} }" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold">저장 후 이동</button>
 `;
 openModal('<i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1.5"></i> 미저장 변경사항 확인',bodyHtml,footerHtml);
 return;
@@ -4063,7 +4116,7 @@ const origBarcode=String(orig.barcode||'').trim();
 if(!origBarcode){
 cloned.barcode='';
 }else if(/^\d+$/.test(origBarcode)){
-cloned.barcode=String(Number(origBarcode)+1);
+cloned.barcode=(BigInt(origBarcode)+1n).toString().padStart(origBarcode.length,'0');
 }else{
 cloned.barcode=origBarcode+'_COPY';
 }
@@ -4105,7 +4158,7 @@ const p=products.find(item=>item.id===editId);
 if(!p)return;
 const oldVendorMap={};
 (p.vendors||[]).forEach((v,i)=>{oldVendorMap[v.name+"|"+(v.note||i)]=Number(v.supplyPrice)||0;});
-const nowStr=new Date().toISOString().slice(0,16).replace('T',' ');
+const nowStr=nowDateTimeStr();
 if(!p.priceHistory)p.priceHistory=[];
 const newVendors=[];
 document.querySelectorAll('.vendor-editor-row').forEach((row,idx)=>{
@@ -4174,8 +4227,9 @@ existing.aliases=mergedAliases;
 }else{
 vendorDirectory.push({name,defaultNote:note,vendorType:vType,aliases});
 }
-if(currentTab==='manager'){
-addVendorRowInEditor(name,price||55000,note);
+const editingProdId=document.getElementById('edit-product-id')?.value||'';
+if(currentTab==='manager'&&editingProdId&&price>0){
+addVendorRowInEditor(name,price,note);
 saveSection3VendorsOnly();
 }else{
 saveToStorage();
@@ -4204,6 +4258,10 @@ if(newNote&&!v.note)v.note=newNote;
 }
 });
 });
+products.forEach(p=>{(p.priceHistory||[]).forEach(h=>{if(h.vendorName===oldName)h.vendorName=newName;});});
+(buyPoEntries||[]).forEach(e=>{if(e.vendorName===oldName)e.vendorName=newName;});
+if(selectedBuyPoManualVendors.has(oldName)){selectedBuyPoManualVendors.delete(oldName);selectedBuyPoManualVendors.add(newName);}
+if(buyPoVendorTypeFilter===`VENDOR:${oldName}`)buyPoVendorTypeFilter=`VENDOR:${newName}`;
 if(selectedPoVendor===oldName)selectedPoVendor=newName;
 document.querySelectorAll('.vendor-editor-row').forEach(row=>{
 const nInput=row.querySelector('.vendor-name-input');
@@ -4228,10 +4286,18 @@ showToast(`현재 편집 상품에 '${vd.name}' 거래처가 추가되었습니�
 function deleteVendorFromDirectory(idx){
 const vd=vendorDirectory[idx];
 if(!vd)return;
+const linkedCount=products.filter(p=>(p.vendors||[]).some(v=>v.name===vd.name)).length;
+openModal('<i class="fa-solid fa-trash-can text-rose-600 mr-1.5"></i> 거래처 삭제 확인',`<div class="p-4 rounded-2xl bg-rose-50 border-2 border-rose-200 text-xs sm:text-sm space-y-1.5"><p class="font-bold text-rose-950"><strong>'${esc(vd.name)}'</strong> 거래처를 삭제하시겠습니까?</p><p class="text-xs text-rose-700">연결된 <strong>${linkedCount}개 상품</strong>의 해당 거래처 공급가 행도 함께 삭제됩니다.</p></div>`,`<button type="button" onclick="openVendorDirectoryModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">취소</button><button type="button" onclick="executeDeleteVendorFromDirectory(${idx})" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold">삭제 실행</button>`);
+}
+function executeDeleteVendorFromDirectory(idx){
+const vd=vendorDirectory[idx];
+if(!vd)return;
 vendorDirectory.splice(idx,1);
-products.forEach(p=>{
-p.vendors=(p.vendors||[]).filter(v=>v.name!==vd.name);
-});
+products.forEach(p=>{p.vendors=(p.vendors||[]).filter(v=>v.name!==vd.name);});
+buyPoEntries=(buyPoEntries||[]).filter(e=>e.vendorName!==vd.name);
+selectedBuyPoManualVendors.delete(vd.name);
+if(selectedPoVendor===vd.name)selectedPoVendor='';
+if(buyPoVendorTypeFilter===`VENDOR:${vd.name}`)buyPoVendorTypeFilter='ALL';
 document.querySelectorAll('.vendor-editor-row').forEach(row=>{
 const nInput=row.querySelector('.vendor-name-input');
 if(nInput&&nInput.value.trim()===vd.name)row.remove();
@@ -4328,7 +4394,7 @@ container.appendChild(row);
 function saveProductFromManager(){
 const editId=document.getElementById('edit-product-id').value;
 const name=document.getElementById('edit-name').value.trim();
-if(!name)return showToast('상품명을 입력해 주세요.','warning');
+if(!name){showToast('상품명을 입력해 주세요.','warning');return false;}
 const specsObj={};
 document.querySelectorAll('.spec-editor-row').forEach(row=>{
 const k=row.querySelector('.spec-key-input').value.trim();
@@ -4341,7 +4407,7 @@ const oldVendorMap={};
 if(existingProd&&existingProd.vendors){
 existingProd.vendors.forEach((v,i)=>{oldVendorMap[v.name+"|"+(v.note||i)]=Number(v.supplyPrice)||0;});
 }
-const nowStr=new Date().toISOString().slice(0,16).replace('T',' ');
+const nowStr=nowDateTimeStr();
 const updatedHistory=existingProd?[...(existingProd.priceHistory||[])]:[...currentEditorPriceHistory];
 document.querySelectorAll('.vendor-editor-row').forEach((row,idx)=>{
 const vName=row.querySelector('.vendor-name-input').value.trim();
@@ -4425,6 +4491,7 @@ saveToStorage();
 refreshAllViews();
 loadProductIntoManager(productData.id);
 markManagerDirty(false);
+return true;
 }
 function confirmDeleteProductFromManager(){
 const editId=document.getElementById('edit-product-id').value;
@@ -4483,7 +4550,7 @@ const rows=products.map((p,idx)=>({
 '리드타임(일)':p.nDelivery?.leadTimeDays??0,
 '비고':p.memo||''
 }));
-downloadExcelFile(rows,'보이러_상품마스터',`보이러_상품마스터_일괄관리_${todayStr()}.xlsx`,[6,28,18,16,24,22,16,10,16,18,15,15,15,16,10,10,14,14,14,12,12,12,14,12,12,30]);
+downloadExcelFile(rows,'보이러_상품마스터',`보이러_상품마스터_일괄관리_${todayStr()}.xlsx`,[6,28,18,16,24,22,16,10,16,18,18,18,15,15,15,16,10,10,14,14,14,12,12,12,14,12,12,30]);
 showToast('전체 상품 마스터 엑셀 파일이 다운로드되었습니다!');
 }
 function handleProductMasterExcelUpload(event){
@@ -4495,7 +4562,8 @@ try{
 const wb=XLSX.read(new Uint8Array(e.target.result),{ type:'array'});
 const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''});
 let updated=0,added=0;
-rows.forEach(r=>{
+const batchStamp=Date.now();
+rows.forEach((r,rowIdx)=>{
 const bc=String(r['바코드']||'').trim();
 const code=String(r['품목코드']||'').trim();
 const bom=String(r['BOM코드']||r['BOM']||'').trim();
@@ -4505,13 +4573,11 @@ let target=products.find(p=>(bc&&p.barcode===bc)||(code&&p.itemCode===code)||(bo
 const isNew=!target;
 if(isNew){
 target={
-id:'prod-'+Date.now()+'-'+Math.floor(Math.random()*1000),
+id:`prod-${batchStamp}-${rowIdx}-${Math.floor(Math.random()*10000)}`,
 thumbImg:createProductSvgDataUri(name||code,'','#f8fafc','#4f46e5','NEW'),
-ecommercePrices:{},
-nDelivery:{},
-vendors:[],
-priceHistory:[],
-specs:{'모델명':name||code}
+purchasePrice:0,groupBuyPurchasePrice:0,closedMallPurchasePrice:0,nDeliveryPurchasePrice:0,
+ecommercePrices:{consumer:0,regular:0,event:0,special:0},
+currentStock:0,weeklySales:0,nDelivery:{},vendors:[],priceHistory:[],specs:{'모델명':name||code}
 };
 }
 if(name)target.name=name;
@@ -4525,28 +4591,28 @@ const cat=String(r['구분']).trim();
 target.category=cat;
 if(!categories.includes(cat))categories.push(cat);
 }
-if(r['일반매입가(VAT별도)']!=='')target.purchasePrice=Number(r['일반매입가(VAT별도)'])||0;
-if(r['공동구매매입가(VAT별도)']!=='')target.groupBuyPurchasePrice=Number(r['공동구매매입가(VAT별도)'])||0;
+if(r['일반매입가(VAT별도)']!=='')target.purchasePrice=parseExcelNumber(r['일반매입가(VAT별도)'],0);
+if(r['공동구매매입가(VAT별도)']!=='')target.groupBuyPurchasePrice=parseExcelNumber(r['공동구매매입가(VAT별도)'],0);
 if(r['폐쇄몰매입가(VAT별도)']!== undefined &&r['폐쇄몰매입가(VAT별도)']!==''){
-target.closedMallPurchasePrice=Number(r['폐쇄몰매입가(VAT별도)'])||0;
+target.closedMallPurchasePrice=parseExcelNumber(r['폐쇄몰매입가(VAT별도)'],0);
 }
 if(r['N배송매입가(VAT별도)']!== undefined &&r['N배송매입가(VAT별도)']!==''){
-const ndPrice=Math.max(0,Number(r['N배송매입가(VAT별도)'])||0);
+const ndPrice=Math.max(0,parseExcelNumber(r['N배송매입가(VAT별도)'],0));
 target.nDeliveryPurchasePrice=ndPrice;
 if(!target.nDelivery)target.nDelivery={};
 target.nDelivery.purchasePrice=ndPrice;
 }
 if(!target.ecommercePrices)target.ecommercePrices={};
-if(r['소비자가(VAT포함)']!=='')target.ecommercePrices.consumer=Number(r['소비자가(VAT포함)'])||0;
+if(r['소비자가(VAT포함)']!=='')target.ecommercePrices.consumer=parseExcelNumber(r['소비자가(VAT포함)'],0);
 const regVal=r['상시가(VAT포함)']!== undefined &&r['상시가(VAT포함)']!==''?r['상시가(VAT포함)']:r['상사가(VAT포함)'];
-if(regVal!== undefined &&regVal!=='')target.ecommercePrices.regular=Number(regVal)||0;
+if(regVal!== undefined &&regVal!=='')target.ecommercePrices.regular=parseExcelNumber(regVal,0);
 if(r['행사가(VAT포함)']!=='')target.ecommercePrices.event=parseEcommercePriceValue(r['행사가(VAT포함)']);
 if(r['특별행사가(VAT포함)']!=='')target.ecommercePrices.special=parseEcommercePriceValue(r['특별행사가(VAT포함)']);
 if(!target.nDelivery)target.nDelivery={};
 if(r['N배송운영']!=='')target.nDelivery.enabled=String(r['N배송운영']).toUpperCase()!=='N';
 else if(target.nDelivery.enabled=== undefined)target.nDelivery.enabled=true;
-if(r['현재고']!==''&&target.nDelivery.enabled)target.currentStock=Number(r['현재고'])||0;
-if(r['주간평균판매량']!==''&&target.nDelivery.enabled)target.weeklySales=Number(r['주간평균판매량'])||0;
+if(r['현재고']!==''&&target.nDelivery.enabled)target.currentStock=Math.max(0,Math.round(parseExcelNumber(r['현재고'],0)));
+if(r['주간평균판매량']!==''&&target.nDelivery.enabled)target.weeklySales=Math.max(0,Math.round(parseExcelNumber(r['주간평균판매량'],0)));
 if(r['비고']!=='')target.memo=String(r['비고']);
 target.useStock=Boolean(target.nDelivery.enabled);
 if(bom)target.nDelivery.bomCode=bom;
@@ -5455,7 +5521,7 @@ ${afterInflowDaysLeft===999?'무제한':afterInflowDaysLeft.toFixed(1)+'일분'}
 }).join('');
 if(tfoot){
 tfoot.innerHTML=`
-<tr class="bg-slate-100 border-t-2 border-slate-300 text-xs sm:text-sm font-extrabold whitespace-nowrap"> <td colspan="3" class="py-3 px-3.5 text-slate-900"> <i class="fa-solid fa-Sigma text-emerald-600 mr-1"></i>STEP 2 담긴 제품 총계 (${list.length}종 합산)
+<tr class="bg-slate-100 border-t-2 border-slate-300 text-xs sm:text-sm font-extrabold whitespace-nowrap"> <td colspan="3" class="py-3 px-3.5 text-slate-900"> <i class="fa-solid fa-calculator text-emerald-600 mr-1"></i>STEP 2 담긴 제품 총계 (${list.length}종 합산)
 </td> <td class="py-3 px-3.5 text-right text-slate-900"> <div>현재고 총합: <span class="text-emerald-800">${totalCurrentStock.toLocaleString()}개</span></div> <div class="text-[11px] text-slate-500 font-semibold">주간 ${totalWeeklySales.toLocaleString()}개 · 일간 ${totalDailySales.toLocaleString()}개</div> </td> <td class="py-3 px-3.5 text-right bg-amber-100/60 text-amber-950 border-l border-amber-200"> <div>추천 총합: ${totalRecQty.toLocaleString()}개</div> <div class="text-[11px] text-amber-800">(${totalRecPallets.toFixed(1)} PLT)</div> </td> <td class="py-3 px-3.5 text-center bg-emerald-100/70 text-emerald-950 border-l border-emerald-200"> <span class="text-base font-black">${totalOrderPallets.toFixed(2)} PLT</span> </td> <td class="py-3 px-3.5 text-center bg-emerald-100/70 text-emerald-950"> <div>${totalOrderBoxes.toLocaleString()} 박스</div> <div class="text-[11px] text-slate-600">${formatCbmValue(totalOrderCbm)} CBM · ${totalOrderWeightKg.toFixed(1)}kg</div> </td> <td class="py-3 px-3.5 text-right bg-indigo-100/70 text-indigo-950 border-l border-indigo-200"> <span class="text-base font-black">${totalConfirmedQty.toLocaleString()}개</span> </td> <td class="py-3 px-3.5 text-right bg-teal-100/70 text-teal-950 border-l border-teal-200"> <div>입고후 총재고: ${totalAfterStock.toLocaleString()}개</div> </td> <td class="py-3 px-2.5 text-center"></td> </tr>
 `;
 }
@@ -6178,8 +6244,17 @@ showToast('수량이 0 이하로 입력되어 취합 목록에서 제외되었�
 filtered[0].qty=parsed;
 }else{
 const currentSum=filtered.reduce((s,e)=>s+(Number(e.qty)||0),0);
-const diff=parsed-currentSum;
-filtered[0].qty=Math.max(1,(Number(filtered[0].qty)||0)+diff);
+let diff=parsed-currentSum;
+if(diff>0){filtered[0].qty=(Number(filtered[0].qty)||0)+diff;}
+else if(diff<0){
+let toReduce=-diff;const emptyIds=new Set();
+for(let i=filtered.length-1;i>=0&&toReduce>0;i--){
+const rq=Number(filtered[i].qty)||0;
+if(rq>toReduce){filtered[i].qty=rq-toReduce;toReduce=0;}
+else{toReduce-=rq;emptyIds.add(filtered[i].id);}
+}
+if(emptyIds.size>0)buyPoEntries=buyPoEntries.filter(e=>!emptyIds.has(e.id));
+}
 }
 saveCartStatesToStorage();
 renderBuyPoTab();
@@ -6290,11 +6365,11 @@ if(vendorsInGroup.length===0)return'';
 const selectedInGroup=vendorsInGroup.filter(vn=>selectedBuyPoManualVendors.has(vn)).length;
 const isAllGroupSelected=selectedInGroup===vendorsInGroup.length;
 return`
-<div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-white p-2 rounded-xl border border-slate-200/90 shadow-2xs"> <div class="flex items-center justify-between sm:justify-start gap-1.5 min-w-[140px] sm:border-r sm:border-slate-100 sm:pr-2.5"> <button type="button" onclick="selectBuyPoVendorGroup('${gm.type}')" title="클릭하여 [${gm.type}] 그룹 전체 선택/해제" class="ui-micro-btn border font-extrabold transition ${gm.badgeCls} hover:opacity-85"> <i class="fa-solid ${isAllGroupSelected?'fa-square-check':'fa-regular fa-square'} text-[10px]"></i> <i class="fa-solid ${gm.icon} text-[10px]"></i> <span>${gm.type}</span> <span class="text-[10px] opacity-75">(${selectedInGroup}/${vendorsInGroup.length})</span> </button> </div> <div class="flex flex-wrap items-center gap-1.5 flex-1">
+<div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-white p-2 rounded-xl border border-slate-200/90 shadow-2xs"> <div class="flex items-center justify-between sm:justify-start gap-1.5 min-w-[140px] sm:border-r sm:border-slate-100 sm:pr-2.5"> <button type="button" onclick="selectBuyPoVendorGroup('${gm.type}')" title="클릭하여 [${gm.type}] 그룹 전체 선택/해제" class="ui-micro-btn border font-extrabold transition ${gm.badgeCls} hover:opacity-85"> <i class="${isAllGroupSelected?'fa-solid fa-square-check':'fa-regular fa-square'} text-[10px]"></i> <i class="fa-solid ${gm.icon} text-[10px]"></i> <span>${gm.type}</span> <span class="text-[10px] opacity-75">(${selectedInGroup}/${vendorsInGroup.length})</span> </button> </div> <div class="flex flex-wrap items-center gap-1.5 flex-1">
 ${vendorsInGroup.map(vn=>{
 const isSelected=selectedBuyPoManualVendors.has(vn);
 const upStat=uploadedVendorStats.get(vn);
-return`<button type="button" onclick="toggleBuyPoManualVendorChip('${escJs(vn)}')" class="ui-chip-btn border font-bold transition cursor-pointer ${isSelected?gm.activeChip+' shadow-2xs':gm.idleChip}"> <i class="fa-solid ${isSelected?'fa-circle-check':'fa-regular fa-circle'} text-[10px] ${isSelected?'text-white':'text-slate-400'}"></i> <span>${esc(vn)}</span>
+return`<button type="button" onclick="toggleBuyPoManualVendorChip('${escJs(vn)}')" class="ui-chip-btn border font-bold transition cursor-pointer ${isSelected?gm.activeChip+' shadow-2xs':gm.idleChip}"> <i class="${isSelected?'fa-solid fa-circle-check':'fa-regular fa-circle'} text-[10px] ${isSelected?'text-white':'text-slate-400'}"></i> <span>${esc(vn)}</span>
 ${upStat?`<span class="px-1.5 rounded-full text-[9.5px] font-extrabold ${isSelected?'bg-white/25 text-white':'bg-amber-100 text-amber-900 border border-amber-300'}">${upStat.qty}개</span>` :''}
 </button>`;
 }).join('')}
@@ -6406,8 +6481,10 @@ class="w-20 px-2 py-0.5 text-right font-extrabold text-amber-950 bg-white border
 }).join('');
 const allVendorOptions=getAllUniqueVendorNames();
 const dlId='buy-po-sub-vendor-datalist';
-let datalistHtml=`<datalist id="${dlId}">${allVendorOptions.map(vn=>`<option value="${esc(vn)}"></option>`).join('')}</datalist>`;
-subTbody.innerHTML=datalistHtml+filteredEntries.map(e=>{
+let dlEl=document.getElementById(dlId);
+if(!dlEl){dlEl=document.createElement('datalist');dlEl.id=dlId;document.body.appendChild(dlEl);}
+dlEl.innerHTML=allVendorOptions.map(vn=>`<option value="${esc(vn)}"></option>`).join('');
+subTbody.innerHTML=filteredEntries.map(e=>{
 const p=products.find(prod=>prod.id===e.prodId);
 if(!p)return'';
 const basePrice=Number(p.purchasePrice)||0;
@@ -6557,7 +6634,6 @@ for(let cIdx=0;cIdx<row.length;cIdx++){
 if(codeCols.includes(cIdx)||nameCols.includes(cIdx)||qtyCols.includes(cIdx))continue;
 const cellVal=String(row[cIdx]??'').trim();
 if(!cellVal|| /^\d+$/.test(cellVal))continue;
-if(!observedVendorName)observedVendorName=cellVal;
 const foundReg=findRegisteredVendor(cellVal);
 if(foundReg){
 regVendor=foundReg;
@@ -6701,19 +6777,19 @@ category:guessCategoryFromProductName(item.name||item.code),
 isFavorite:false,
 salesUrl:'https://smartstore.naver.com/',
 thumbImg:createProductSvgDataUri(item.name||item.code,item.code||'','#f8fafc','#0d9488','NEW'),
-purchasePrice:35000,
-groupBuyPurchasePrice:32000,
-closedMallPurchasePrice:31000,
-nDeliveryPurchasePrice:32000,
-ecommercePrices:{consumer:79000,regular:69000,event:59000,special:49000},
+purchasePrice:0,
+groupBuyPurchasePrice:0,
+closedMallPurchasePrice:0,
+nDeliveryPurchasePrice:0,
+ecommercePrices:{consumer:0,regular:0,event:0,special:0},
 useStock:true,
-currentStock:50,
+currentStock:0,
 weeklySales:Number(item.qty)||1,
 memo:`[미매칭 보관함 일괄등록] 거래처: ${item.vendorName}`,
 nDelivery:{
 enabled:true,
 bomCode:item.code||'',
-purchasePrice:32000,
+purchasePrice:0,
 unitsPerBox:6,
 unitsPerPallet:144,
 boxWidthCm:50,
@@ -6723,7 +6799,7 @@ boxCbm:0.07,
 boxWeightG:5000,
 leadTimeDays:0
 },
-vendors:item.vendorName&&item.vendorName!=='미지정'?[{id:'v-0',name:item.vendorName,supplyPrice:45000,note:'보관함 자동연동'}]:[],
+vendors:item.vendorName&&item.vendorName!=='미지정'?[{id:'v-0',name:item.vendorName,supplyPrice:0,note:'보관함 자동연동(단가 미입력)'}]:[],
 priceHistory:[],
 specs:{'모델명':item.name||item.code}
 };
@@ -6795,19 +6871,19 @@ category:guessCategoryFromProductName(item.name),
 isFavorite:false,
 salesUrl:'https://smartstore.naver.com/',
 thumbImg:createProductSvgDataUri(item.name||item.code,item.code,'#f8fafc','#0d9488','NEW'),
-purchasePrice:35000,
-groupBuyPurchasePrice:32000,
-closedMallPurchasePrice:31000,
-nDeliveryPurchasePrice:32000,
-ecommercePrices:{consumer:79000,regular:69000,event:59000,special:49000},
+purchasePrice:0,
+groupBuyPurchasePrice:0,
+closedMallPurchasePrice:0,
+nDeliveryPurchasePrice:0,
+ecommercePrices:{consumer:0,regular:0,event:0,special:0},
 useStock:true,
-currentStock:50,
+currentStock:0,
 weeklySales:item.qty,
 memo:`[미매칭 보관함에서 등록] 거래처: ${item.vendorName}`,
 nDelivery:{
 enabled:true,
 bomCode:item.code,
-purchasePrice:32000,
+purchasePrice:0,
 unitsPerBox:6,
 unitsPerPallet:144,
 boxWidthCm:50,
@@ -6817,7 +6893,7 @@ boxCbm:0.07,
 boxWeightG:5000,
 leadTimeDays:0
 },
-vendors:item.vendorName&&item.vendorName!=='미지정'?[{id:'v-0',name:item.vendorName,supplyPrice:45000,note:'보관함 자동연동'}]:[],
+vendors:item.vendorName&&item.vendorName!=='미지정'?[{id:'v-0',name:item.vendorName,supplyPrice:0,note:'보관함 자동연동(단가 미입력)'}]:[],
 priceHistory:[],
 specs:{'모델명':item.name||item.code}
 };
@@ -6896,11 +6972,13 @@ const dateCompact=todayStr().replace(/-/g,'');
 const fileName=`보이러_매입발주서_${cfg.shortLabel}_${dateCompact}.xlsx`;
 XLSX.writeFile(wb,fileName);
 const totalQty=summaryRows.reduce((s,r)=>s+(Number(r['수량'])||0),0);
-recordOrderHistory(`매입발주(${cfg.shortLabel})`,`${cfg.shortLabel} (${buyPoVendorTypeFilter})`,summaryRows.map(r=>({
-itemCode:r['품목코드'],
-name:r['품명'],
-qty:r['수량']
-})),totalQty);
+recordOrderHistory(`매입발주(${cfg.shortLabel})`,`${cfg.shortLabel} (${buyPoVendorTypeFilter})`,sortedSummaryList.map(it=>({
+prodId:it.product.id,itemCode:it.product.itemCode||'',name:it.product.name||'',qty:it.qty
+})),totalQty,{
+channelType:buyPoChannelType,vendorTypeFilter:buyPoVendorTypeFilter,
+subtotalEntries:sortedSubtotalEntries.map(e=>({vendorName:e.vendorName||'',prodId:e.prodId,qty:Number(e.qty)||0})),
+customPrices:{...buyPoCustomPrices}
+});
 showToast(`[${fileName}] 다운로드 완료! (1번시트: 총계 / 2번시트: 소계)`);
 }
 function exportVendorPoToExcel(){
@@ -6973,17 +7051,11 @@ let text=`[보이러 납품 발주서 - 거래처: ${selectedPoVendor||'미지�
 selectedList.forEach(p=>{text+=`${p.itemCode||''}\t${p.name||''}\t${Number(poCart[p.id])||0}\n`;});
 copyTextToClipboard(text,'발주서 표(품목코드/품목명/수량)가 복사되었습니다! 엑셀이나 메신저에 바로 붙여넣으세요.');
 }
-function recordOrderHistory(type,vendorName,items,totalQty){
-const nowStr=new Date().toISOString().slice(0,16).replace('T',' ');
-orderHistory.unshift({
-id:'hist-'+Date.now(),
-date:nowStr,
-type,
-vendorName,
-itemCount:items.length,
-totalQty,
-items
-});
+function recordOrderHistory(type,vendorName,items,totalQty,meta=null){
+const nowStr=nowDateTimeStr();
+const rec={id:'hist-'+Date.now(),date:nowStr,type,vendorName,itemCount:items.length,totalQty,items};
+if(meta&&typeof meta==='object')rec.meta=meta;
+orderHistory.unshift(rec);
 if(orderHistory.length>25)orderHistory=orderHistory.slice(0,25);
 saveToStorage();
 }
@@ -7025,6 +7097,17 @@ p.nDelivery.orderPallets=Number((p.nDelivery.confirmedOrderQty/perPallet).toFixe
 saveToStorage();
 openNDeliveryWithSubTab('delivery');
 showToast(`'${h.date}' N배송 발주 내역(${h.itemCount}종)을 불러왔습니다!`);
+}else if(String(h.type||'').startsWith('매입발주')){
+const stamp=Date.now();
+buyPoEntries=[];
+buyPoCustomPrices=h.meta?.customPrices?{...h.meta.customPrices}:{};
+if(h.meta?.channelType)buyPoChannelType=h.meta.channelType;
+buyPoVendorTypeFilter='ALL';
+selectedBuyPoManualVendors.clear();
+const src=Array.isArray(h.meta?.subtotalEntries)&&h.meta.subtotalEntries.length>0?h.meta.subtotalEntries:(h.items||[]).map(it=>({vendorName:'',prodId:it.prodId,itemCode:it.itemCode,qty:it.qty}));
+src.forEach((it,i)=>{const p=products.find(prod=>prod.id===it.prodId||(it.itemCode&&prod.itemCode===it.itemCode));if(p&&(Number(it.qty)||0)>0)buyPoEntries.push({id:`bpo-${stamp}-${i}`,vendorName:it.vendorName||'',prodId:p.id,qty:Number(it.qty)||1});});
+saveCartStatesToStorage();updatePoBadge();switchTab('po');switchPoSubTab('purchase');
+showToast(`'${h.vendorName}' 매입 발주 내역(${h.itemCount}종)을 매입 발주서 탭으로 불러왔습니다!`);
 }else{
 selectedPoVendor=h.vendorName||'미지정거래처';
 poCart={};
@@ -7056,7 +7139,7 @@ const payload={version:APP_VERSION,exportedAt:new Date().toISOString(),lastUpdat
 const dataStr="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(payload,null,2));
 const dlAnchor=document.createElement('a');
 dlAnchor.setAttribute("href",dataStr);
-dlAnchor.setAttribute("download",`beurer_hub_v4_18_backup_${todayStr()}.json`);
+dlAnchor.setAttribute("download",`beurer_hub_${APP_VERSION.toLowerCase().replace(/\./g,'_')}_backup_${todayStr()}.json`);
 document.body.appendChild(dlAnchor);
 dlAnchor.click();
 dlAnchor.remove();
@@ -7107,13 +7190,16 @@ reader.readAsText(file);
 }
 function executeResetData(){
 try{
-[STORAGE_KEY_PRODUCTS,STORAGE_KEY_CATEGORIES,STORAGE_KEY_CAT_COLORS,STORAGE_KEY_TEMPLATES,STORAGE_KEY_LOGO,STORAGE_KEY_PO_HISTORY,STORAGE_KEY_SALES,STORAGE_KEY_LAST_UPDATED,STORAGE_KEY_VENDOR_DIR,STORAGE_KEY_NDELIVERY_SELECTED,STORAGE_KEY_SUPPLY_PO_STATE,STORAGE_KEY_BUY_PO_STATE].forEach(k=>localStorage.removeItem(k));
+[STORAGE_KEY_PRODUCTS,STORAGE_KEY_CATEGORIES,STORAGE_KEY_CAT_COLORS,STORAGE_KEY_TEMPLATES,STORAGE_KEY_LOGO,STORAGE_KEY_PO_HISTORY,STORAGE_KEY_SALES,STORAGE_KEY_LAST_UPDATED,STORAGE_KEY_VENDOR_DIR,STORAGE_KEY_ALERT_DAYS,STORAGE_KEY_UNMATCHED_STASH,STORAGE_KEY_NDELIVERY_SELECTED,STORAGE_KEY_SUPPLY_PO_STATE,STORAGE_KEY_BUY_PO_STATE,'beurer_pms_lt_zero_v3_6'].forEach(k=>localStorage.removeItem(k));
 }catch(e){}
 compareIds.clear();
 selectedNDeliveryIds.clear();
 poCart={};
 buyPoEntries=[];
 buyPoCustomPrices={};
+selectedBuyPoManualVendors.clear();
+unmatchedSkuStash=[];
+alertThresholdDays=7;
 closeModal();
 initApp();
 markManagerDirty(false);
@@ -7298,7 +7384,7 @@ if(parsed.some(r=>r.shippingType==='N배송'))setTimeout(()=>openSyncStockFromSa
 }
 function handleSalesExcelUpload(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=function(e){try{const workbook=XLSX.read(new Uint8Array(e.target.result),{type:'array'});const sheet=workbook.Sheets[workbook.SheetNames[0]];processSalesRawRows(XLSX.utils.sheet_to_json(sheet,{defval:'',header:1}),'엑셀');}catch(err){console.error(err);showToast('엑셀 파일 파싱 중 오류가 발생했습니다.','danger');}finally{event.target.value='';}};reader.readAsArrayBuffer(file);}
 function openSalesPasteModal(){openModal('매출 표 붙여넣기','<p class="text-sm text-slate-600 mb-3">엑셀에서 헤더 행부터 주문 데이터까지 복사한 뒤 여기에 붙여넣으세요. 판매자 상품코드와 배송속성 열이 있으면 자동으로 읽습니다.</p><textarea id="sales-paste-area" class="w-full min-h-[260px] p-3 border border-slate-300 rounded-xl font-mono text-xs" placeholder="주문일시\\t상품주문번호\\t판매자 상품코드\\t상품명\\t수량\\t최종 상품별 총 주문금액\\t배송속성"></textarea><p class="text-xs text-slate-500 mt-2">엑셀 업로드와 같은 기준으로 처리합니다. 같은 월/배송구분은 새 자료로 교체됩니다.</p>','<button onclick="closeModal()" class="bg-slate-100 text-slate-700 font-bold">취소</button><button onclick="importSalesPaste()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold">매출 자료 반영</button>');setTimeout(()=>document.getElementById('sales-paste-area')?.focus(),0);}
-function importSalesPaste(){const value=document.getElementById('sales-paste-area')?.value||'';if(!value.trim())return showToast('먼저 엑셀 표를 붙여넣어 주세요.','warning');try{const wb=XLSX.read(value,{type:'string'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});if(processSalesRawRows(rows,'복사/붙여넣기'))closeModal();}catch(err){console.error(err);showToast('붙여넣은 표를 읽지 못했습니다. 탭으로 구분된 셀을 복사해 주세요.','danger');}}
+function importSalesPaste(){const value=document.getElementById('sales-paste-area')?.value||'';if(!value.trim())return showToast('먼저 엑셀 표를 붙여넣어 주세요.','warning');try{let rows=[];if(value.includes('\t')){rows=value.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').filter(l=>l.trim()!=='').map(l=>l.split('\t'));}else{const wb=XLSX.read(value,{type:'string'});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});}if(processSalesRawRows(rows,'복사/붙여넣기'))closeModal();}catch(err){console.error(err);showToast('붙여넣은 표를 읽지 못했습니다. 탭으로 구분된 셀을 복사해 주세요.','danger');}}
 function switchSalesView(viewName){
 salesCurrentView=viewName;
 ['trend','product','records'].forEach(v=>{
@@ -7575,7 +7661,7 @@ if(sDateInput)sDateInput.value=salesFilters.startDate||'';
 if(eDateInput)eDateInput.value=salesFilters.endDate||'';
 if(statusSel)statusSel.value=salesFilters.status||'ALL';
 const recs=salesRecords||[];
-const cacheKey=`${recs.length}_${_salesDataVersion}_${_prodIndexVersion}`;
+const cacheKey=`${recs.length}_${_salesDataVersion}_${_prodIndexVersion}_${salesDateBasis}`;
 if(cacheKey!==_salesFilterCacheKey){
 _salesFilterCacheKey=cacheKey;
 const years=new Set();
@@ -7641,8 +7727,8 @@ const badgeEl=document.getElementById('sales-records-count-badge');
 if(badgeEl)badgeEl.textContent=`${statusFiltered.length}건`;
 }
 function renderSalesKpiCards(baseFiltered){
-const normalRecords=baseFiltered.filter(r=>r.status!=='주문취소');
-const cancelledRecords=baseFiltered.filter(r=>r.status==='주문취소');
+const normalRecords=baseFiltered.filter(r=>!isCancelledSalesRecord(r));
+const cancelledRecords=baseFiltered.filter(r=>isCancelledSalesRecord(r));
 const totalSalesVatInc=normalRecords.reduce((acc,r)=>acc+getSalesAmount(r),0);
 const totalSalesExVat=Math.round(totalSalesVatInc/1.1);
 const totalShippedQty=normalRecords.reduce((acc,r)=>acc+(Number(r.shippedQty)||0),0);
@@ -7692,7 +7778,7 @@ cancelledOrders:0,
 cancelledAmt:0
 };
 }
-if(r.status==='주문취소'){
+if(isCancelledSalesRecord(r)){
 if(isPrimarySalesRecord(r))groups[key].cancelledOrders+=1;
 groups[key].cancelledAmt+=getSalesAmount(r);
 }else{
@@ -7738,7 +7824,7 @@ const maxDailySales=Math.max(...keys.map(k=>groups[k].salesVatInc),1);
 const dayNames=['일','월','화','수','목','금','토'];
 tbody.innerHTML=keys.map(k=>{
 const g=groups[k];
-const dayOfWeek=isDaily?(dayNames[new Date(g.date).getDay()]||''):'-';
+const dt=new Date(g.date+'T00:00:00');const dayOfWeek=isDaily&&!isNaN(dt.getTime())?(dayNames[dt.getDay()]||''):'-';
 const sharePercent=totalPeriodSales>0?((g.salesVatInc/totalPeriodSales)*100).toFixed(1):'0.0';
 const barWidth=Math.min(100,Math.round((g.salesVatInc/maxDailySales)*100));
 const gExVat=Math.round(g.salesVatInc/1.1);
@@ -7748,7 +7834,7 @@ else if(dayOfWeek==='일')dayBadge='<span class="text-rose-600 font-bold">일</s
 else dayBadge=`<span class="text-slate-600">${dayOfWeek}</span>`;
 return`
 <tr class="hover:bg-slate-50 transition"> <td class="py-2.5 px-4 font-mono font-bold text-slate-900"> <button type="button" onclick="filterSalesBySpecificDate('${k}')"
-class="ui-micro-btn bg-transparent hover:bg-indigo-50 text-slate-900 hover:text-indigo-600 font-mono font-bold transition text-left group !px-1.5"
+class="ui-text-btn hover:bg-indigo-50 text-slate-900 hover:text-indigo-600 font-mono font-bold transition text-left group text-xs sm:text-sm"
 title="클릭하여 ${k} 일자에 판매된 상세 제품 내역 확인"> <span>${k}</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 group-hover:text-indigo-600"></i> </button> </td> <td class="py-2.5 px-3 text-center text-xs font-semibold">${dayBadge}</td> <td class="py-2.5 px-3 text-right font-semibold text-slate-700">${g.validOrders.toLocaleString()}건</td> <td class="py-2.5 px-3 text-right font-bold text-slate-900">${g.shippedQty.toLocaleString()}개</td> <td class="py-2.5 px-4 text-right bg-indigo-50/40 border-l border-indigo-100"> <strong class="font-extrabold text-indigo-900 block">₩${Math.round(g.salesVatInc).toLocaleString()}</strong> <span class="text-[10px] text-slate-500 font-medium">VAT미포함 ₩${gExVat.toLocaleString()}</span> </td>  <td class="py-2.5 px-4"> <div class="flex items-center gap-2"> <div class="flex-1 bg-slate-100 rounded-full h-2.5 overflow-hidden"> <div class="bg-gradient-to-r from-indigo-500 to-violet-600 h-full rounded-full transition-all duration-300" style="width: ${barWidth}%"></div> </div> <span class="text-xs font-extrabold text-slate-700 w-12 text-right">${sharePercent}%</span> </div> </td> </tr>
 `;
 }).join('');
@@ -7827,7 +7913,7 @@ cancelledAmt:0
 };
 }
 productMap[key].shippingTypes.add(getShippingType(r));
-if(r.status==='주문취소'){
+if(isCancelledSalesRecord(r)){
 if(isPrimarySalesRecord(r))productMap[key].cancelledOrders+=1;
 productMap[key].cancelledAmt+=getSalesAmount(r);
 }else{
@@ -7843,7 +7929,7 @@ const qtySortBtn=document.getElementById('sales-product-sort-qty-btn');
 const sortIcon=(field)=>salesProductSortField===field?(salesProductSortOrder==='asc'?'<i class="fa-solid fa-sort-up"></i>':'<i class="fa-solid fa-sort-down"></i>'):'<i class="fa-solid fa-sort"></i>';
 if(prodSortIcon){prodSortIcon.className='text-indigo-600 font-extrabold';prodSortIcon.innerHTML=sortIcon('sales');}
 if(qtySortIcon){qtySortIcon.className='text-emerald-600 font-extrabold';qtySortIcon.innerHTML=sortIcon('qty');}
-if(salesSortBtn&&qtySortBtn){const active='ui-micro-btn font-bold border bg-indigo-600 text-white border-indigo-600';const inactive='ui-micro-btn font-bold border bg-white text-slate-600 border-slate-200';salesSortBtn.className=salesProductSortField==='sales'?active:inactive;qtySortBtn.className=salesProductSortField==='qty'?'ui-micro-btn font-bold border bg-emerald-600 text-white border-emerald-600':inactive;}
+if(salesSortBtn&&qtySortBtn){const active='font-bold border bg-indigo-600 text-white border-indigo-600';const inactive='font-bold border bg-white text-slate-600 border-slate-200';salesSortBtn.className=salesProductSortField==='sales'?active:inactive;qtySortBtn.className=salesProductSortField==='qty'?'font-bold border bg-emerald-600 text-white border-emerald-600':inactive;}
 const items=Object.values(productMap).sort((a,b)=>{
 const diff=salesProductSortField==='qty'?a.shippedQty-b.shippedQty:a.salesVatInc-b.salesVatInc;
 if(diff!==0)return salesProductSortOrder==='asc'?diff:-diff;
@@ -7884,9 +7970,7 @@ if(tfoot){
 tfoot.innerHTML=`
 <tr class="bg-slate-100 border-t-2 border-slate-300"> <td colspan="4" class="py-3 px-4 font-extrabold text-slate-900">전체 품목 합계 (${items.length}종)</td> <td class="py-3 px-3 text-right font-extrabold text-slate-900">${totalOrders.toLocaleString()}건</td> <td class="py-3 px-3 text-right font-extrabold text-slate-900">${totalQty.toLocaleString()}개</td> <td class="py-3 px-4 text-right font-black text-indigo-950 bg-indigo-100/60 border-l border-indigo-200">
 ₩${Math.round(totalSales).toLocaleString()}
-<span class="block text-[10px] font-bold text-indigo-800">VAT미포함 ₩${Math.round(totalSales/1.1).toLocaleString()}</span> </td> <td class="py-3 px-3 text-right font-extrabold text-rose-700">
-${totalCancelOrd>0?`${totalCancelOrd}건 (₩${Math.round(totalCancelAmt).toLocaleString()})` :'-'}
-</td> <td colspan="3" class="py-3 px-4 font-extrabold text-slate-900">100.0%</td> </tr>
+<span class="block text-[10px] font-bold text-indigo-800">VAT미포함 ₩${Math.round(totalSales/1.1).toLocaleString()}</span> </td> <td colspan="3" class="py-3 px-4 font-extrabold text-slate-900">100.0%</td> </tr>
 `;
 }
 }
@@ -7929,8 +8013,8 @@ recDateIcon.innerHTML=salesRecordsSortOrder==='asc'?'<i class="fa-solid fa-sort-
 }
 const sortedFiltered=[...filtered].sort((a,b)=>{
 if(salesRecordsSortField==='sales'){
-const netA=a.status==='주문취소'?-1:getSalesAmount(a);
-const netB=b.status==='주문취소'?-1:getSalesAmount(b);
+const netA=isCancelledSalesRecord(a)?-1:getSalesAmount(a);
+const netB=isCancelledSalesRecord(b)?-1:getSalesAmount(b);
 if(netA!==netB)return salesRecordsSortOrder==='asc'?(netA-netB):(netB-netA);
 }
 const dComp=getSalesViewDate(a).localeCompare(getSalesViewDate(b));
@@ -7942,10 +8026,10 @@ const startIdx=(salesCurrentPage-1)*salesPageSize;
 const endIdx=Math.min(startIdx+salesPageSize,total);
 const pageRows=sortedFiltered.slice(startIdx,endIdx);
 tbody.innerHTML=pageRows.map((r,i)=>{
-const isCancelled=r.status==='주문취소';
+const isCancelled=isCancelledSalesRecord(r);
 const resolved=resolveSalesRecordProductInfo(r);
 let statusBadge='';
-if(isCancelled)statusBadge='<span class="ui-status-pill bg-rose-600 text-white font-extrabold">주문취소</span>';
+if(isCancelled)statusBadge=`<span class="ui-status-pill bg-rose-600 text-white font-extrabold">${esc(r.status||'주문취소')}</span>`;
 else if(r.status==='배송완료')statusBadge='<span class="ui-status-pill bg-emerald-100 text-emerald-800 font-bold">배송완료</span>';
 else if(r.status==='출고완료')statusBadge='<span class="ui-status-pill bg-sky-100 text-sky-800 font-bold">출고완료</span>';
 else statusBadge=`<span class="ui-status-pill bg-slate-100 text-slate-700 font-semibold">${esc(r.status)}</span>`;
@@ -7994,7 +8078,7 @@ cancelledOrders:0,
 cancelledAmt:0
 };
 }
-if(r.status==='주문취소'){
+if(isCancelledSalesRecord(r)){
 if(isPrimarySalesRecord(r))productMap[key].cancelledOrders+=1;
 productMap[key].cancelledAmt+=getSalesAmount(r);
 }else{
@@ -8031,7 +8115,7 @@ cancelledOrders:0,
 cancelledAmt:0
 };
 }
-if(r.status==='주문취소'){
+if(isCancelledSalesRecord(r)){
 if(isPrimarySalesRecord(r))dailyGroups[viewDate].cancelledOrders+=1;
 dailyGroups[viewDate].cancelledAmt+=getSalesAmount(r);
 }else{
