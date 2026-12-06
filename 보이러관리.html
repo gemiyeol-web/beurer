@@ -835,6 +835,69 @@ html body #viewer-detail-panel .grid:has(>.lg\:col-span-5)>div,html body #viewer
 html body #viewer-detail-panel .grid:has(>.lg\:col-span-5)>div>*,html body #viewer-detail-panel [data-z-v70="supply-card"]>*{height:auto!important;min-height:0!important;flex-grow:0!important}
 html body #viewer-detail-panel [data-z-v70="supply-card"] table{margin-bottom:0!important}
 </style>
+
+
+
+<style id="zalnet-series-v76-sales-compact-css">
+/* ZALNET V7.6 — 보이러관리 매출 분석 카드뷰 떨림 없는 순수 CSS 우선순위 압축 */
+html body main [data-z-v76="section"][data-z-v76="section"][data-z-v76="section"] {
+  height: auto !important;
+  min-height: 0 !important;
+  flex: 0 0 auto !important;
+  justify-content: flex-start !important;
+  align-content: flex-start !important;
+  min-width: 0 !important;
+}
+html body main [data-z-v76="mix-grid"][data-z-v76="mix-grid"][data-z-v76="mix-grid"] {
+  height: auto !important;
+  min-height: 0 !important;
+  align-items: start !important;
+  align-content: start !important;
+  grid-auto-rows: auto !important;
+  min-width: 0 !important;
+}
+html body main [data-z-v76="kpi-grid"][data-z-v76="kpi-grid"][data-z-v76="kpi-grid"] {
+  height: auto !important;
+  min-height: 0 !important;
+  align-items: stretch !important;
+  align-content: start !important;
+  grid-auto-rows: auto !important;
+  min-width: 0 !important;
+}
+html body main [data-z-v76="card"][data-z-v76="card"][data-z-v76="card"] {
+  height: auto !important;
+  min-height: 0 !important;
+  flex-grow: 0 !important;
+  flex-basis: auto !important;
+  align-self: start !important;
+  justify-content: flex-start !important;
+  align-content: flex-start !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  transition-property: color, background-color, border-color, box-shadow !important;
+}
+html body main [data-z-v76="kpi-card"][data-z-v76="kpi-card"][data-z-v76="kpi-card"] {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  flex-grow: 0 !important;
+  flex-basis: auto !important;
+  justify-content: flex-start !important;
+  align-content: flex-start !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  transition-property: color, background-color, border-color, box-shadow !important;
+}
+html body main [data-z-v76="inner"][data-z-v76="inner"][data-z-v76="inner"] {
+  height: auto !important;
+  min-height: 0 !important;
+  flex-grow: 0 !important;
+  flex-basis: auto !important;
+  min-width: 0 !important;
+}
+</style>
 </head> <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col"> <a class="skip-to-content" href="#main-content">본문으로 건너뛰기</a><div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div> <div id="quick-nav-overlay" class="quick-nav-backdrop hidden" aria-hidden="true" onclick="if(event.target===this)closeQuickNav()"><section class="quick-nav-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-nav-title"><div class="quick-nav-search-wrap"><span class="quick-nav-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div class="flex-1 min-w-0"><div id="quick-nav-title" class="text-xs font-bold text-slate-500 mb-0.5">빠른 이동</div><input id="quick-nav-input" class="quick-nav-search" type="text" autocomplete="off" placeholder="화면이나 작업 검색..." aria-label="화면이나 작업 검색" oninput="renderQuickNav()" onkeydown="onQuickNavKeydown(event)"></div><button type="button" onclick="closeQuickNav()" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold" aria-label="빠른 이동 닫기">Esc</button></div><div id="quick-nav-results" class="quick-nav-results" role="listbox" aria-label="이동할 화면"></div><div class="quick-nav-footer"><span>↑ ↓ 이동 · Enter 선택 · Esc 닫기</span><span>화면을 선택하면 관련 검색창으로 이동합니다</span></div></section></div> <div id="custom-modal" onclick="if(event.target===this)closeModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4"> <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-slate-100 transform transition-all"> <div class="flex justify-between items-center pb-3 border-b border-slate-100"> <h3 id="modal-title" class="text-lg font-bold text-slate-800">알림</h3> <button onclick="closeModal()" class="ui-close-btn text-slate-400 hover:text-slate-600 rounded-lg"> <i class="fa-solid fa-xmark text-base"></i> </button> </div> <div id="modal-body" class="py-4 text-slate-600 max-h-[75vh] overflow-y-auto"></div> <div id="modal-footer" class="flex justify-end gap-2 pt-3 border-t border-slate-100"> <button onclick="closeModal()" class="px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">닫기</button> </div> </div> </div> <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-2.5 pb-2.5 space-y-2"> <div class="flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-3"> <button type="button" id="brand-logo-button" onclick="openLogoUrlModal()" title="클릭하여 보이러 로고 이미지 URL 입력/변경" class="group relative h-9 min-w-[60px] px-1.5 rounded-xl bg-transparent border-0 flex items-center justify-center cursor-pointer transition overflow-hidden"> <img id="brand-logo-img" src="" alt="Beurer Logo" class="max-h-7 max-w-[120px] object-contain hidden"> <span id="brand-logo-fallback" class="text-beurer-500 font-extrabold text-xl tracking-tight px-1">beurer</span> <div class="absolute inset-0 bg-slate-900/75 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center text-white text-[10px] font-bold transition"> <i class="fa-solid fa-link mr-1"></i>로고 URL
 </div> </button> <div> <div class="flex items-center gap-2 flex-wrap hover-desc-wrap cursor-help" title="조회 전용 뷰어(코드 원클릭 복사·자동완성·즐겨찾기) · 상품/단가/거래처 관리 · 다중 스펙 비교(전체 드롭다운 & 컬러칩) · N배송 통합 관리(총계 요약·납품·재고·매출) · 공급/매입 발주서(임의 매입가 입력·선택 거래처 필터링·마이너스 수량 제외) · 기능별 버튼 컬러 통일 & 초기화 2중 안전 확인"> <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">보이러 상품·물류 통합 관리 허브</h1> <span class="bg-gradient-to-r from-slate-900 to-indigo-950 text-amber-400 text-[11px] px-2 py-0.5 rounded-full font-extrabold tracking-wide shadow-sm border border-slate-700">
 V4.22
@@ -10683,4 +10746,193 @@ initApp();
   else initV70();
 })();
 </script>
+
+
+
+<script id="zalnet-series-v76-sales-compact-js">
+(function() {
+  const SALES_HEAD_RE = /주문\s*매출\s*업로드|연\/월\/일\/제품별\s*누적\s*매출\s*분석|누적\s*매출\s*분석/;
+  let timer = null;
+  let isApplying = false;
+  let mainObserver = null;
+  let burstCount = 0;
+  let burstWindowStart = 0;
+
+  function isVisible(el) {
+    if (!el || !el.isConnected) return false;
+    const cs = window.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  function isProtected(el) {
+    if (!el || el.nodeType !== 1) return true;
+    if (el.closest('[id*="modal" i], [role="dialog"], .fixed, header, nav, #viewer-detail-panel')) return true;
+    if (el.matches('canvas, svg, table, thead, tbody, tfoot, tr, td, th, button, input, select, textarea, a, script, style')) return true;
+    if (el.querySelector(':scope > canvas')) return true;
+    return false;
+  }
+
+  function isCardLike(el) {
+    const cls = String(el.className || '');
+    if (/\b(?:rounded-xl|rounded-2xl|rounded-lg|border|shadow)\b/.test(cls)) return true;
+    const cs = window.getComputedStyle(el);
+    return (parseFloat(cs.borderTopWidth) || 0) > 0 && (parseFloat(cs.borderTopLeftRadius) || 0) >= 6;
+  }
+
+  /* V5.13의 class는 절대 건드리지 않고, data-z-v76 태그만 1회 부여 (인라인 !important 높이가 있을 때만 해제) */
+  function tagElement(el, tag) {
+    if (isProtected(el)) return;
+    if (el.getAttribute('data-z-v76') !== tag) {
+      el.setAttribute('data-z-v76', tag);
+    }
+    if (el.style.getPropertyPriority('height') === 'important' && el.style.getPropertyValue('height') !== 'auto') {
+      el.style.removeProperty('height');
+    }
+    if (el.style.getPropertyPriority('min-height') === 'important' && el.style.getPropertyValue('min-height') !== '0px') {
+      el.style.removeProperty('min-height');
+    }
+  }
+
+  function findSalesScopes() {
+    const mainEl = document.querySelector('main') || document.body;
+    if (!mainEl) return [];
+    const nodes = mainEl.querySelectorAll('h1, h2, h3, h4, h5, div, span, strong, p');
+    const hits = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (!isVisible(el)) continue;
+      if (el.closest('[id*="modal" i], [role="dialog"], header, nav, button, td, th')) continue;
+      const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!txt || txt.length > 120 || !SALES_HEAD_RE.test(txt)) continue;
+      hits.push(el);
+    }
+    const innermost = hits.filter((el) => !hits.some((other) => other !== el && el.contains(other)));
+    const scopes = new Set();
+
+    innermost.forEach((heading) => {
+      let cur = heading.parentElement;
+      let best = null;
+      for (let d = 0; d < 8 && cur && cur !== mainEl && cur !== document.body; d++) {
+        if (cur.querySelector('#viewer-detail-panel')) break;
+        if (cur.querySelector('.grid') || isCardLike(cur)) best = cur;
+        if (cur.parentElement === mainEl || /(?:sales|revenue|brandstore|order|panel|section|tab)/i.test(cur.id || '')) {
+          if (cur.querySelector('.grid')) {
+            best = cur;
+            break;
+          }
+        }
+        cur = cur.parentElement;
+      }
+      if (best) scopes.add(best);
+    });
+    return Array.from(scopes);
+  }
+
+  function compactSalesScope(scope) {
+    if (!scope || !isVisible(scope)) return;
+    tagElement(scope, 'section');
+
+    const grids = scope.querySelectorAll('.grid');
+    for (let i = 0; i < grids.length; i++) {
+      const grid = grids[i];
+      if (isProtected(grid) || !isVisible(grid)) continue;
+      const kids = Array.from(grid.children).filter((ch) => ch.nodeType === 1 && !ch.matches('script, style') && isVisible(ch));
+      if (kids.length === 0) continue;
+
+      const hasComplexChild = kids.some((k) => !!k.querySelector('table, canvas, input[type="file"], textarea, form'));
+      const isPureKpiRow = !hasComplexChild && kids.length >= 2 && kids.length <= 8 && kids.every((k) => {
+        const txtLen = (k.textContent || '').replace(/\s+/g, ' ').trim().length;
+        return txtLen <= 220 && isCardLike(k);
+      });
+
+      tagElement(grid, isPureKpiRow ? 'kpi-grid' : 'mix-grid');
+      for (let k = 0; k < kids.length; k++) {
+        tagElement(kids[k], isPureKpiRow ? 'kpi-card' : 'card');
+      }
+    }
+
+    const boxes = scope.querySelectorAll('div, section, article');
+    for (let i = 0; i < boxes.length; i++) {
+      const el = boxes[i];
+      if (isProtected(el) || !isVisible(el) || el.hasAttribute('data-z-v76')) continue;
+      const cls = String(el.className || '');
+      if (/\b(?:z-beurer-(?:eq|panel|split|stretch|card-h|kpi-card)|min-h-|h-full|h-screen|h-\[|flex-1|grow)\b/i.test(cls) ||
+          (el.style.minHeight && el.style.minHeight !== '0px') ||
+          (el.style.height && el.style.height !== 'auto')) {
+        tagElement(el, isCardLike(el) ? 'card' : 'inner');
+      }
+    }
+  }
+
+  function applySalesCompact() {
+    if (isApplying) return;
+    const now = Date.now();
+    if (now - burstWindowStart > 1500) {
+      burstWindowStart = now;
+      burstCount = 0;
+    }
+    if (++burstCount > 5) return;
+
+    isApplying = true;
+    try {
+      const scopes = findSalesScopes();
+      for (let i = 0; i < scopes.length; i++) {
+        compactSalesScope(scopes[i]);
+      }
+    } finally {
+      if (mainObserver) mainObserver.takeRecords();
+      isApplying = false;
+    }
+  }
+
+  function scheduleApply(delay) {
+    clearTimeout(timer);
+    timer = setTimeout(applySalesCompact, delay || 120);
+  }
+
+  function initV76() {
+    applySalesCompact();
+    setTimeout(applySalesCompact, 280);
+    setTimeout(applySalesCompact, 750);
+
+    /* 탭 전환 · 필터 변경 시에만 1회 재적용 (attributes 감시 제거로 떨림 원천 차단) */
+    document.addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('header button, nav button, [role="tab"], nav a')) {
+        burstCount = 0;
+        scheduleApply(140);
+      }
+    }, true);
+    document.addEventListener('change', (e) => {
+      if (e.target && e.target.closest && e.target.closest('main select, main input')) {
+        burstCount = 0;
+        scheduleApply(140);
+      }
+    }, true);
+
+    const mainEl = document.querySelector('main');
+    if (mainEl && typeof MutationObserver !== 'undefined') {
+      mainObserver = new MutationObserver((mutations) => {
+        if (isApplying) return;
+        for (let i = 0; i < mutations.length; i++) {
+          const added = mutations[i].addedNodes;
+          for (let j = 0; j < added.length; j++) {
+            if (added[j].nodeType === 1) {
+              scheduleApply(160);
+              return;
+            }
+          }
+        }
+      });
+      mainObserver.observe(mainEl, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV76);
+  else initV76();
+})();
+</script>
+
+
 </body> </html>
