@@ -1,4 +1,5 @@
 <!DOCTYPE html> <html lang="ko"> <head>
+<style>@layer deskNoLogo{html body :is(#zalnet-side-logo-dock,#zalnet-brand-logo-modal,#brand-logo-button,#btnLogoSlot,#zalnet-coupang-logo-modal){display:none!important}}</style>
 <meta charset="utf-8">
 <style id="zd-liquid-surfaces" media="screen">
 @layer zdSurfaces {
@@ -7846,7 +7847,7 @@ html:root #main-content #view-compare #compare-matrix-container tr.diff-highligh
 
 }
 </style>
-</head><body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col"> <a class="skip-to-content" href="#main-content">본문으로 건너뛰기</a><div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div> <div id="quick-nav-overlay" class="quick-nav-backdrop hidden" aria-hidden="true" onclick="if(event.target===this)closeQuickNav()"><section class="quick-nav-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-nav-title"><div class="quick-nav-search-wrap"><span class="quick-nav-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div class="flex-1 min-w-0"><div id="quick-nav-title" class="text-xs font-bold text-slate-500 mb-0.5">빠른 이동</div><input id="quick-nav-input" class="quick-nav-search" type="text" autocomplete="off" placeholder="화면이나 작업 검색..." aria-label="화면이나 작업 검색" oninput="renderQuickNav()" onkeydown="onQuickNavKeydown(event)"></div><button type="button" onclick="closeQuickNav()" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold" aria-label="빠른 이동 닫기">Esc</button></div><div id="quick-nav-results" class="quick-nav-results" role="listbox" aria-label="이동할 화면"></div><div class="quick-nav-footer"><span>↑ ↓ 이동 · Enter 선택 · Esc 닫기</span><span>화면을 선택하면 관련 검색창으로 이동합니다</span></div></section></div> <div id="custom-modal" onclick="if(event.target===this)closeModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4"> <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-slate-100 transform transition-all"> <div class="flex justify-between items-center pb-3 border-b border-slate-100"> <h3 id="modal-title" class="text-lg font-bold text-slate-800">알림</h3> <button onclick="closeModal()" class="ui-close-btn text-slate-400 hover:text-slate-600 rounded-lg"> <i class="fa-solid fa-xmark text-base"></i> </button> </div> <div id="modal-body" class="py-4 text-slate-600 max-h-[75vh] overflow-y-auto"></div> <div id="modal-footer" class="flex justify-end gap-2 pt-3 border-t border-slate-100"> <button onclick="closeModal()" class="px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">닫기</button> </div> </div> </div> <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-2.5 pb-2.5 space-y-2"> <div class="flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-3"> <button type="button" id="brand-logo-button" onclick="openLogoUrlModal()" title="클릭하여 보이러 로고 이미지 URL 입력/변경" class="group relative h-9 min-w-[60px] px-1.5 rounded-xl bg-transparent border-0 flex items-center justify-center cursor-pointer transition overflow-hidden"> <img id="brand-logo-img" src="" alt="Beurer Logo" class="max-h-7 max-w-[120px] object-contain hidden"> <span id="brand-logo-fallback" class="text-beurer-500 font-extrabold text-xl tracking-tight px-1">beurer</span> <div class="absolute inset-0 bg-slate-900/75 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center text-white text-[10px] font-bold transition"> <i class="fa-solid fa-link mr-1"></i>로고 URL
+</head><body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col"> <a class="skip-to-content" href="#main-content">본문으로 건너뛰기</a><div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div> <div id="quick-nav-overlay" class="quick-nav-backdrop hidden" aria-hidden="true" onclick="if(event.target===this)closeQuickNav()"><section class="quick-nav-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-nav-title"><div class="quick-nav-search-wrap"><span class="quick-nav-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div class="flex-1 min-w-0"><div id="quick-nav-title" class="text-xs font-bold text-slate-500 mb-0.5">빠른 이동</div><input id="quick-nav-input" class="quick-nav-search" type="text" autocomplete="off" placeholder="화면이나 작업 검색..." aria-label="화면이나 작업 검색" oninput="renderQuickNav()" onkeydown="onQuickNavKeydown(event)"></div><button type="button" onclick="closeQuickNav()" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold" aria-label="빠른 이동 닫기">Esc</button></div><div id="quick-nav-results" class="quick-nav-results" role="listbox" aria-label="이동할 화면"></div><div class="quick-nav-footer"><span>↑ ↓ 이동 · Enter 선택 · Esc 닫기</span><span>화면을 선택하면 관련 검색창으로 이동합니다</span></div></section></div> <div id="custom-modal" onclick="if(event.target===this)closeModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4"> <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-slate-100 transform transition-all"> <div class="flex justify-between items-center pb-3 border-b border-slate-100"> <h3 id="modal-title" class="text-lg font-bold text-slate-800">알림</h3> <button onclick="closeModal()" class="ui-close-btn text-slate-400 hover:text-slate-600 rounded-lg"> <i class="fa-solid fa-xmark text-base"></i> </button> </div> <div id="modal-body" class="py-4 text-slate-600 max-h-[75vh] overflow-y-auto"></div> <div id="modal-footer" class="flex justify-end gap-2 pt-3 border-t border-slate-100"> <button onclick="closeModal()" class="px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">닫기</button> </div> </div> </div> <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-2.5 pb-2.5 space-y-2"> <div class="flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-3"> <button type="button" id="brand-logo-button" disabled aria-hidden="true" title="클릭하여 보이러 로고 이미지 URL 입력/변경" class="group relative h-9 min-w-[60px] px-1.5 rounded-xl bg-transparent border-0 flex items-center justify-center cursor-pointer transition overflow-hidden"> <img id="brand-logo-img" src="" alt="Beurer Logo" class="max-h-7 max-w-[120px] object-contain hidden"> <span id="brand-logo-fallback" class="text-beurer-500 font-extrabold text-xl tracking-tight px-1">beurer</span> <div class="absolute inset-0 bg-slate-900/75 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center text-white text-[10px] font-bold transition"> <i class="fa-solid fa-link mr-1"></i>로고 URL
 </div> </button> <div> <div class="flex items-center gap-2 flex-wrap"> <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">보이러 상품·물류 통합 관리 허브</h1> <span class="bg-gradient-to-r from-slate-900 to-indigo-950 text-amber-400 text-[11px] px-2 py-0.5 rounded-full font-extrabold tracking-wide shadow-sm border border-slate-700">
 V4.23
 </span>  </div> </div> </div> <div class="flex flex-wrap items-center gap-1.5"> <button type="button" id="quick-nav-open" onclick="openQuickNav()" class="quick-nav-trigger ui-header-control bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-extrabold transition" title="빠른 화면 이동 (Ctrl+K)" aria-haspopup="dialog" aria-controls="quick-nav-overlay"><i class="fa-solid fa-wand-magic-sparkles"></i></button> <div class="ui-header-control bg-amber-50/90 border border-amber-200 shadow-2xs" title="최종 작성일자를 클릭하여 직접 수정할 수 있습니다"> <i class="fa-regular fa-calendar-check text-amber-600 text-xs"></i> <span class="text-[11px] font-bold text-amber-900 whitespace-nowrap">최종 작성일:</span> <input type="date" id="header-last-updated-input" onchange="saveLastUpdatedDate(this.value)"
@@ -10240,51 +10241,6 @@ fallbackEl.classList.remove('hidden');
 imgEl.classList.add('hidden');
 fallbackEl.classList.remove('hidden');
 }
-}
-function openLogoUrlModal(){
-const isDefaultSvg=brandLogoUrl&&brandLogoUrl.startsWith('data:image/svg+xml');
-const displayUrl=isDefaultSvg?'':brandLogoUrl;
-const bodyHtml=`
-<div class="space-y-4">
-<p class="text-xs text-slate-600">메인 상단 왼쪽 보이러 마크에 표시할 <strong>보이러(Beurer) 로고 이미지 URL</strong>을 입력해 주세요.</p>
-<div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex items-center justify-center h-28">
-<img id="modal-logo-preview" src="${esc(brandLogoUrl||createDefaultBeurerLogoSvg())}" alt="Logo Preview" class="max-h-20 max-w-full object-contain">
-</div>
-<div>
-<label class="block text-xs font-bold text-slate-700 mb-1">보이러 로고 이미지 URL 입력 (https://...)</label>
-<div class="flex gap-2">
-<input type="url" id="modal-logo-url-input" value="${esc(displayUrl)}"
-oninput="document.getElementById('modal-logo-preview').src = this.value.trim() || createDefaultBeurerLogoSvg()"
-placeholder="https://... 보이러 로고 이미지 주소를 붙여넣으세요"
-class="flex-1 px-3 py-1.5 border-2 border-beurer-500/40 rounded-lg text-xs font-semibold focus:outline-none focus:border-beurer-500">
-<button type="button" onclick="document.getElementById('modal-logo-url-input').value=''; document.getElementById('modal-logo-preview').src = createDefaultBeurerLogoSvg();"
-class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold whitespace-nowrap">
-비우기
-</button>
-</div>
-</div>
-<div class="flex items-center justify-between pt-1">
-<span class="text-[11px] text-slate-400">입력한 URL은 브라우저에 자동 저장되어 다음 접속 시에도 유지됩니다.</span>
-<button type="button" onclick="document.getElementById('modal-logo-url-input').value = ''; document.getElementById('modal-logo-preview').src = createDefaultBeurerLogoSvg();"
-class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
-기본 로고(SVG) 복원
-</button>
-</div>
-</div>
-`;
-const footerHtml=`
-<button onclick="closeModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">취소</button>
-<button onclick="saveLogoUrlFromModal()" class="bg-beurer-500 hover:bg-beurer-600 text-white font-extrabold shadow-2xs">로고 URL 적용하기</button>
-`;
-openModal('<i class="fa-regular fa-image text-beurer-500 mr-1.5"></i> 메인 상단 보이러 로고 이미지 URL 설정',bodyHtml,footerHtml);
-}
-function saveLogoUrlFromModal(){
-const val=document.getElementById('modal-logo-url-input').value.trim();
-brandLogoUrl=val||createDefaultBeurerLogoSvg();
-saveToStorage();
-renderBrandLogo();
-closeModal();
-showToast(val?'입력하신 URL로 상단 보이러 로고가 변경되었습니다!':'기본 보이러 로고로 설정되었습니다.');
 }
 function showToast(message, type ='success'){
 const container=document.getElementById('toast-container');
@@ -16151,66 +16107,6 @@ img.classList.add('hidden');
 fb.style.display = 'inline';
 }
 }
-function openCoupangLogoModal() {
-let modal = document.getElementById('zalnet-coupang-logo-modal');
-if (!modal) {
-modal = document.createElement('div');
-modal.id = 'zalnet-coupang-logo-modal';
-modal.className = 'zalnet-logo-modal-backdrop';
-modal.onclick = function(e) { if (e.target === modal) modal.style.display = 'none'; };
-modal.innerHTML =
-'<div class="zalnet-logo-modal-card">' +
-'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-'<strong style="font-size:14px;">쿠팡 관리 좌측 브랜드 로고 이미지 URL 설정</strong>' +
-'<button type="button" id="z-cp-logo-close" style="background:transparent;border:0;color:var(--z-sec);cursor:pointer;font-size:15px;padding:2px 6px;">✕</button>' +
-'</div>' +
-'<div style="height:68px;border:1px solid var(--z-border);border-radius:8px;background:var(--z-subtle);display:flex;align-items:center;justify-content:center;padding:8px;">' +
-'<img id="z-cp-logo-preview" alt="Logo Preview" style="max-height:50px;max-width:100%;object-fit:contain;display:none;" />' +
-'<span id="z-cp-logo-preview-empty" style="font-size:12px;color:var(--z-muted);">이미지 URL을 입력하면 미리보기가 표시됩니다</span>' +
-'</div>' +
-'<input type="url" id="z-cp-logo-url-input" placeholder="https://... 로고 이미지 주소 입력" style="width:100%;padding:8px 10px;border:1px solid var(--z-border);border-radius:7px;font-size:12px;background:var(--z-subtle);color:var(--z-ink);box-sizing:border-box;" />' +
-'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-'<button type="button" id="z-cp-logo-clear" style="padding:6px 10px;border-radius:7px;border:1px solid var(--z-border);background:var(--z-subtle);color:var(--z-sec);font-size:12px;font-weight:700;cursor:pointer;">기본 텍스트 복원</button>' +
-'<div style="display:flex;gap:6px;">' +
-'<button type="button" id="z-cp-logo-cancel" style="padding:6px 12px;border-radius:7px;border:1px solid var(--z-border);background:var(--z-surface);color:var(--z-ink);font-size:12px;font-weight:600;cursor:pointer;">취소</button>' +
-'<button type="button" id="z-cp-logo-save" style="padding:6px 14px;border-radius:7px;border:0;background:var(--z-btn-solid-bg);color:var(--z-btn-solid-fg);font-size:12px;font-weight:700;cursor:pointer;">적용하기</button>' +
-'</div>' +
-'</div>' +
-'</div>';
-document.body.appendChild(modal);
-const inputEl = document.getElementById('z-cp-logo-url-input');
-const prevImg = document.getElementById('z-cp-logo-preview');
-const prevEmpty = document.getElementById('z-cp-logo-preview-empty');
-const syncPreview = () => {
-const u = inputEl.value.trim();
-if (u) { prevImg.src = u; prevImg.style.display = 'block'; prevEmpty.style.display = 'none'; }
-else { prevImg.style.display = 'none'; prevEmpty.style.display = 'inline'; }
-};
-inputEl.addEventListener('input', syncPreview);
-document.getElementById('z-cp-logo-close').onclick = () => { modal.style.display = 'none'; };
-document.getElementById('z-cp-logo-cancel').onclick = () => { modal.style.display = 'none'; };
-document.getElementById('z-cp-logo-clear').onclick = () => { inputEl.value = ''; syncPreview(); };
-document.getElementById('z-cp-logo-save').onclick = () => {
-const u = inputEl.value.trim();
-try {
-if (u) window.localStorage.setItem(COUPANG_LOGO_KEY, u);
-else window.localStorage.removeItem(COUPANG_LOGO_KEY);
-} catch (_) {}
-renderCoupangExternalLogo();
-modal.style.display = 'none';
-if (typeof showToast === 'function') showToast(u ? '좌측 브랜드 로고 URL이 적용되었습니다.' : '기본 로고 텍스트로 복원되었습니다.');
-};
-}
-const inputEl = document.getElementById('z-cp-logo-url-input');
-const prevImg = document.getElementById('z-cp-logo-preview');
-const prevEmpty = document.getElementById('z-cp-logo-preview-empty');
-let saved = '';
-try { saved = (window.localStorage.getItem(COUPANG_LOGO_KEY) || '').trim(); } catch (_) {}
-inputEl.value = saved;
-if (saved) { prevImg.src = saved; prevImg.style.display = 'block'; prevEmpty.style.display = 'none'; }
-else { prevImg.style.display = 'none'; prevEmpty.style.display = 'inline'; }
-modal.style.display = 'flex';
-}
 function syncSideLogoDockPosition() {
 const dock = document.getElementById('zalnet-side-logo-dock');
 if (!dock || !sideLogoAnchor) return;
@@ -16224,49 +16120,6 @@ dock.classList.remove('is-outer-left');
 if (sideLogoInlineHost && dock.parentElement !== sideLogoInlineHost) {
 sideLogoInlineHost.insertBefore(dock, sideLogoInlineHost.firstChild);
 }
-}
-}
-function mountSideLogoDock() {
-const oldBar = document.getElementById('zalnet-external-logo-bar');
-if (oldBar) oldBar.remove();
-if (document.getElementById('zalnet-side-logo-dock')) {
-syncSideLogoDockPosition();
-return;
-}
-const dock = document.createElement('div');
-dock.id = 'zalnet-side-logo-dock';
-dock.className = 'zalnet-side-logo-dock';
-if (SIDE_LOGO_MODE === 'beurer') {
-const logoBtn = document.getElementById('brand-logo-button');
-const anchor = document.querySelector('body > header > div > div:first-child');
-const inlineHost = anchor ? anchor.querySelector(':scope > div:first-child') : null;
-if (!logoBtn || !anchor) return;
-sideLogoAnchor = anchor;
-sideLogoInlineHost = inlineHost || anchor;
-anchor.classList.add('zalnet-side-logo-anchor');
-dock.appendChild(logoBtn);
-anchor.insertBefore(dock, anchor.firstChild);
-syncSideLogoDockPosition();
-} else if (SIDE_LOGO_MODE === 'coupang') {
-const anchor = document.querySelector('.container > header, body > header, header');
-const inlineHost = anchor ? (anchor.querySelector('.header-title-row') || anchor) : null;
-if (!anchor) return;
-const btn = document.createElement('button');
-btn.type = 'button';
-btn.id = 'zalnet-coupang-logo-btn';
-btn.title = '클릭하여 쿠팡 관리 브랜드 로고 URL 입력/변경';
-btn.innerHTML =
-'<img id="zalnet-coupang-logo-img" src="" alt="Brand Logo" class="hidden" style="display:none;" />' +
-'<span id="zalnet-coupang-logo-fallback" class="z-logo-fallback">COUPANG</span>' +
-'<span class="z-logo-hover">로고 URL</span>';
-btn.onclick = openCoupangLogoModal;
-sideLogoAnchor = anchor;
-sideLogoInlineHost = inlineHost;
-anchor.classList.add('zalnet-side-logo-anchor');
-dock.appendChild(btn);
-anchor.insertBefore(dock, anchor.firstChild);
-renderCoupangExternalLogo();
-syncSideLogoDockPosition();
 }
 }
 function stripLeadingSymbols(str) {
@@ -16360,7 +16213,7 @@ document.body.appendChild(wrap);
 syncToggleUI(getSavedPref());
 }
 function initZalnetSkin() {
-mountSideLogoDock();
+
 mountUnifiedSeriesHeader();
 attachLauncherCardEffects();
 mountThemeSwitcher();
@@ -16516,78 +16369,6 @@ function closeBrandLogoModal() {
 const modal = document.getElementById('zalnet-brand-logo-modal');
 if (modal) modal.style.display = 'none';
 }
-function openManagedLogoModal() {
-let modal = document.getElementById('zalnet-brand-logo-modal');
-if (!modal) {
-modal = document.createElement('div');
-modal.id = 'zalnet-brand-logo-modal';
-modal.className = 'zalnet-logo-modal-backdrop';
-modal.setAttribute('role', 'dialog');
-modal.setAttribute('aria-modal', 'true');
-modal.onclick = function(e) { if (e.target === modal) closeBrandLogoModal(); };
-modal.innerHTML =
-'<div class="zalnet-logo-modal-card">' +
-'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-'<strong style="font-size:14px;">' + APP_NAME + ' 브랜드 로고 이미지 URL 설정</strong>' +
-'<button type="button" id="z-v5-logo-close" style="background:transparent;border:0;color:var(--z-sec);padding:0 6px;width:28px;height:28px;">✕</button>' +
-'</div>' +
-'<div style="height:68px;border:1px solid var(--z-border);border-radius:8px;background:var(--z-subtle);display:flex;align-items:center;justify-content:center;padding:8px;">' +
-'<img id="z-v5-logo-preview" alt="Logo Preview" style="max-height:50px;max-width:100%;object-fit:contain;display:none;" />' +
-'<span id="z-v5-logo-preview-empty" style="font-size:12px;color:var(--z-muted);">이미지 URL을 비워두면 평상시 빈 공간으로 유지됩니다</span>' +
-'</div>' +
-'<input type="url" id="z-v5-logo-url-input" placeholder="https://... 브랜드 로고 이미지 URL 입력" style="width:100%;padding:8px 10px;border:1px solid var(--z-border);border-radius:7px;font-size:12px;background:var(--z-subtle);color:var(--z-ink);box-sizing:border-box;" />' +
-'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
-'<button type="button" id="z-v5-logo-clear" style="border:1px solid var(--z-border);background:var(--z-subtle);color:var(--z-sec);">로고 비우기</button>' +
-'<div style="display:flex;gap:6px;">' +
-'<button type="button" id="z-v5-logo-cancel" style="border:1px solid var(--z-border);background:var(--z-surface);color:var(--z-ink);">취소</button>' +
-'<button type="button" id="z-v5-logo-save" style="border:0;background:var(--z-btn-solid-bg);color:var(--z-btn-solid-fg);">적용하기</button>' +
-'</div>' +
-'</div>' +
-'</div>';
-document.body.appendChild(modal);
-const inputEl = document.getElementById('z-v5-logo-url-input');
-const prevImg = document.getElementById('z-v5-logo-preview');
-const prevEmpty = document.getElementById('z-v5-logo-preview-empty');
-const syncPrev = () => {
-const u = inputEl.value.trim();
-if (u) { prevImg.src = u; prevImg.style.display = 'block'; prevEmpty.style.display = 'none'; }
-else { prevImg.style.display = 'none'; prevEmpty.style.display = 'inline'; }
-};
-inputEl.addEventListener('input', syncPrev);
-document.getElementById('z-v5-logo-close').onclick = closeBrandLogoModal;
-document.getElementById('z-v5-logo-cancel').onclick = closeBrandLogoModal;
-document.getElementById('z-v5-logo-clear').onclick = () => { inputEl.value = ''; syncPrev(); };
-document.getElementById('z-v5-logo-save').onclick = () => {
-const u = inputEl.value.trim();
-try {
-if (u) window.localStorage.setItem(STORAGE_KEY, u);
-else window.localStorage.removeItem(STORAGE_KEY);
-} catch (_) {}
-renderManagedBrandLogo();
-closeBrandLogoModal();
-if (typeof showToast === 'function') {
-showToast(u ? '좌측 브랜드 로고 URL이 적용되었습니다.' : '브랜드 로고를 비웠습니다. (마우스 오버 시 재입력 가능)');
-}
-};
-window.addEventListener('keydown', (e) => {
-if (e.key === 'Escape' && modal.style.display === 'flex') {
-e.preventDefault();
-e.stopPropagation();
-closeBrandLogoModal();
-}
-}, true);
-}
-const inputEl = document.getElementById('z-v5-logo-url-input');
-const prevImg = document.getElementById('z-v5-logo-preview');
-const prevEmpty = document.getElementById('z-v5-logo-preview-empty');
-let saved = '';
-try { saved = (window.localStorage.getItem(STORAGE_KEY) || '').trim(); } catch (_) {}
-inputEl.value = saved;
-if (saved) { prevImg.src = saved; prevImg.style.display = 'block'; prevEmpty.style.display = 'none'; }
-else { prevImg.style.display = 'none'; prevEmpty.style.display = 'inline'; }
-modal.style.display = 'flex';
-setTimeout(() => { try { inputEl.focus(); } catch (_) {} }, 30);
-}
 function resolveLogoAnchor() {
 if (APP_ID === 'beurer') {
 const a = document.querySelector('body > header > div > div:first-child');
@@ -16635,37 +16416,9 @@ sideLogoInlineHost.insertBefore(dock, sideLogoInlineHost.firstChild);
 }
 }
 }
-function mountUniformLogoDock() {
-archiveLegacyLogoButtons();
-const { anchor, inlineHost } = resolveLogoAnchor();
-if (!anchor) return;
-sideLogoAnchor = anchor;
-sideLogoInlineHost = inlineHost || anchor;
-anchor.classList.add('zalnet-side-logo-anchor');
-const oldCoupangModal = document.getElementById('zalnet-coupang-logo-modal');
-if (oldCoupangModal) oldCoupangModal.remove();
-const oldDock = document.getElementById('zalnet-side-logo-dock');
-if (oldDock) oldDock.remove();
-const dock = document.createElement('div');
-dock.id = 'zalnet-side-logo-dock';
-dock.className = 'zalnet-side-logo-dock is-empty';
-const btn = document.createElement('button');
-btn.type = 'button';
-btn.id = 'zalnet-brand-logo-btn';
-btn.title = '클릭하여 브랜드 로고 이미지 URL 입력/변경';
-btn.innerHTML =
-'<img id="zalnet-brand-logo-img" alt="Brand Logo" style="display:none;" />' +
-'<span id="zalnet-brand-logo-prompt" class="z-empty-prompt">+ 로고 URL</span>' +
-'<span class="z-logo-hover">로고 URL</span>';
-btn.onclick = openManagedLogoModal;
-dock.appendChild(btn);
-anchor.insertBefore(dock, anchor.firstChild);
-renderManagedBrandLogo();
-syncDockResponsivePosition();
-}
 function runV5Unify() {
 unifyVersionBadge();
-mountUniformLogoDock();
+archiveLegacyLogoButtons();
 syncDockResponsivePosition();
 window.addEventListener('resize', syncDockResponsivePosition);
 }
@@ -17680,7 +17433,6 @@ syncDockResponsivePosition();
             '<div class="z-set-row"><span>안전재고 경고 일수</span><div style="display:inline-flex;align-items:center;gap:6px;"><input type="number" id="z-set-alert-days" min="3" max="90" style="width:68px;text-align:center;" /><span style="font-size:11px;">일 미만</span></div></div>' +
             '<div class="z-set-btn-grid">' +
               '<button type="button" id="z-set-sync-7d"><i class="fa-solid fa-arrows-rotate"></i> 최근 7일 판매량 동기화</button>' +
-              '<button type="button" id="z-set-logo-url"><i class="fa-solid fa-image"></i> 로고 URL 변경</button>' +
               '<button type="button" id="z-set-vendors"><i class="fa-solid fa-building"></i> 거래처 관리</button>' +
               '<button type="button" id="z-set-cats"><i class="fa-solid fa-palette"></i> 카테고리 관리</button>' +
             '</div>' +
@@ -17759,7 +17511,6 @@ syncDockResponsivePosition();
     }
 
     document.getElementById("z-set-sync-7d").addEventListener("click", () => { close(); if (typeof syncRecent7DaysToProductsWeeklySales === "function") syncRecent7DaysToProductsWeeklySales(); });
-    document.getElementById("z-set-logo-url").addEventListener("click", () => { close(); if (typeof openLogoUrlModal === "function") openLogoUrlModal(); });
     document.getElementById("z-set-vendors").addEventListener("click", () => { close(); const b = findActionBtnByText(/거래처\s*마스터\s*관리/); if (b) b.click(); });
     document.getElementById("z-set-cats").addEventListener("click", () => { close(); const b = findActionBtnByText(/카테고리\s*관리/); if (b) b.click(); });
 
@@ -20973,7 +20724,6 @@ function preferences(){
  summary.innerHTML='<span></span>';row(themes,'상단 요약 카드',summary);
  const brand=group(screen,'기본 정보');
  const date=$('header-last-updated-input');hint(date,'최종 작성일');row(brand,'최종 작성일',date);
- action(brand,'z-set-logo-url','로고 변경','image');
  const catalog=group(products,'상품 정보');
  action(catalog,'z-set-open-vendor-dir','거래처 및 구분 관리','store');
  action(catalog,'z-set-open-cat-modal','카테고리 및 색상','palette');
