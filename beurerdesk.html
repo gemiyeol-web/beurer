@@ -2,6 +2,9 @@
 <meta charset="utf-8">
 <style media="screen">
 @layer deskLayout {
+  #z-lg-rail .desk-menu-icon {width:18px!important;height:18px!important;flex:none!important;pointer-events:none}
+  #z-lg-rail #z-lg-rail-nav>button[data-mist-current] {color:var(--active)!important;-webkit-text-fill-color:var(--active)!important}
+  #z-lg-brand-name {font:780 21px/1.18 Pretendard,sans-serif!important;letter-spacing:-1px!important}
   html:root {
     --desk-frame-gap: clamp(14px, 1.4vw, 24px);
     --desk-content-gap: clamp(16px, 1.55vw, 26px);
@@ -115,6 +118,62 @@
     border-radius: var(--desk-card-radius) !important;
   }
   #z-lg-summary-drawer [data-z-lg-kpi-card] { padding: 12px var(--desk-card-padding) !important; }
+}
+
+@layer deskLayout {
+  html:root body :is(#z-lg-rail-head, .sd-brand) {
+    box-sizing:border-box!important;
+    height:40px!important;
+    min-height:40px!important;
+    flex:0 0 40px!important;
+    padding:0 3px 0 10px!important;
+    align-items:center!important;
+    gap:4px!important;
+  }
+  html:root.z-lg-rail-collapsed #z-lg-rail-head,
+  html:root body.sd-compact:has(#sales-navigation) .sd-brand {
+    padding:0!important;
+    gap:0!important;
+    justify-content:center!important;
+  }
+  html:root body #z-lg-rail-head { margin-bottom:7px!important; }
+  #z-lg-rail-top-slot { height:20px!important; min-height:20px!important; flex:0 0 20px!important; }
+  #z-lg-rail-top-slot .mist-section, #sales-navigation .sd-nav-group {
+    padding:0 12px!important;
+    height:21px!important;
+    line-height:21px!important;
+    font-size:12px!important;
+    font-weight:600!important;
+  }
+  #z-lg-rail-nav {padding:0!important}
+  html:root body :is(#z-lg-rail-nav,#sales-navigation)>button {
+    height:var(--desk-nav-height)!important;
+    width:100%!important;
+    max-width:100%!important;
+    border-radius:999px!important;
+  }
+  html:root body :is(#z-lg-rail-toggle,#sales-rail-toggle) {
+    display:grid!important;place-items:center!important;
+    color:inherit!important;border:0!important;background:transparent!important;
+    box-shadow:none!important;border-radius:50%!important;
+  }
+  html:root body :is(#z-lg-rail-toggle,#sales-rail-toggle):hover {background:#ffffff40!important}
+  html:root body :is(#z-lg-rail-toggle,#sales-rail-toggle)>svg {
+    width:18px!important;height:18px!important;pointer-events:none;
+  }
+  html:root body :is(#z-lg-rail .flow-lens,#sales-navigation .sd-lens) {
+    border-radius:999px!important;
+    background:linear-gradient(155deg,#ffffffb8,#ffffff50 52%,#f4f9ff99)!important;
+    box-shadow:inset 1px 1.5px 1px #fff,inset -1px -1.5px 1px #fffd,inset 0 -3px 7px #fff7,0 4px 11px #24395720!important;
+    backdrop-filter:blur(11px) saturate(145%)!important;
+    overflow:hidden!important;
+  }
+  html:root:is(.dark,.theme-dark,.zalnet-dark) body :is(#z-lg-rail .flow-lens,#sales-navigation .sd-lens) {
+    background:linear-gradient(155deg,#ffffff42,#b4ccff20 55%,#c5deff32)!important;
+    box-shadow:inset 1px 1.5px 1px #fff8,inset -1px -1.5px 1px #fff5,0 4px 11px #0003!important;
+  }
+  #z-lg-rail .flow-lens::before,#z-lg-rail .flow-lens::after {content:none!important}
+  #sales-navigation .sd-lens>span {position:absolute;inset:0;opacity:0;background:linear-gradient(112deg,transparent 27%,#fff7 47%,transparent 62%)}
 }
 </style><style>
 @layer deskLayout {
@@ -17705,7 +17764,7 @@ syncDockResponsivePosition();
             '<span id="z-lg-brand-ver">V4.23 · LIQUID GLASS</span>' +
           '</div>' +
         '</div>' +
-        '<button type="button" id="z-lg-rail-toggle" title="사이드바 접기/펼치기"><i class="fa-solid fa-bars-staggered"></i></button>' +
+        '<button type="button" id="z-lg-rail-toggle" title="사이드바 접기/펼치기" aria-controls="z-lg-rail-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' +
       '</div>' +
       '<div id="z-lg-rail-top-slot">' +
         '<button type="button" id="z-lg-summary-toggle" title="상단 요약 카드 표시/숨김">' +
@@ -17824,7 +17883,13 @@ syncDockResponsivePosition();
       }
     });
 
-    const applyRailState = collapsed => document.documentElement.classList.toggle("z-lg-rail-collapsed", collapsed);
+    const applyRailState = collapsed => {
+      document.documentElement.classList.toggle("z-lg-rail-collapsed", collapsed);
+      const toggle = document.getElementById("z-lg-rail-toggle");
+      toggle.title = collapsed ? "사이드바 펼치기" : "사이드바 접기";
+      toggle.setAttribute("aria-label", toggle.title);
+      toggle.setAttribute("aria-expanded", String(!collapsed));
+    };
     let savedCollapse = null;
     try { savedCollapse = localStorage.getItem(RAIL_KEY); } catch (_) {}
     applyRailState(savedCollapse===null ? window.innerWidth < 1130 : savedCollapse==='1');
@@ -20484,6 +20549,19 @@ function setup() {
  document.addEventListener('error',e=>replaceImage(e.target),true);
  document.querySelectorAll('img[data-beurer-thumb]').forEach(n=>{if(n.complete&&!n.naturalWidth)replaceImage(n)});
  const nav=by('z-lg-rail-nav');
+ const menuPaths = {
+   'tab-btn-viewer':'M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+   'tab-btn-compare':'M3 4h18v16H3z M12 4v16',
+   'tab-btn-ndelivery':'M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
+   'z-lg-nav-sales':'M3 3v17h18 M6 15l5-6 4 3 6-7',
+   'tab-btn-po':'M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h5',
+   'z-lg-nav-buy-po':'M2 5h13v12H8 M15 9h4l3 4v4h-2 M15 17h1 M2 9h7 M2 13h4 M8 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M20 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+   'tab-btn-manager':'M4 5h16 M4 12h16 M4 19h16 M8 3v4 M16 10v4 M10 17v4'
+ };
+ for(const [id,path] of Object.entries(menuPaths)){
+   const icon=by(id)?.querySelector('i');
+   if(icon) icon.outerHTML=`<svg class="desk-menu-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
+ }
  const lens=el('div','flow-lens','<span></span>');
  lens.setAttribute('aria-hidden','true');
  rail.append(lens);
@@ -20507,14 +20585,15 @@ function setup() {
    flight?.cancel(); glint?.cancel();
    Object.assign(lens.style,{width:r.width+'px',height:r.height+'px',transform:end});
    if(!travel||clipped||Math.abs(dy)<1)return;
-   const d=Math.sign(dy), stretch=Math.min(.64,.23+Math.abs(dy)*.0015);
-   const duration=Math.min(530,390+Math.abs(dy)*.45);
+   const duration=420;
+   const frame=(offsetY,sx,sy,offset)=>({
+     transform:translate(x,y+offsetY,sx,sy),offset,easing:'cubic-bezier(.29,.14,.22,1)'
+   });
    flight=lens.animate([
-     {transform:translate(x+dx,y+dy,prior.width/r.width,prior.height/r.height),easing:'cubic-bezier(.32,0,.62,.4)'},
-     {offset:.32,transform:translate(x+dx*.64,y+dy*.64,.95,1+stretch),easing:'cubic-bezier(.2,.5,.25,1)'},
-     {offset:.72,transform:translate(x,y-d*3,1.025,.915),easing:'ease-out'},
-     {offset:.88,transform:translate(x,y+d*.8,.995,1.035)},
-     {transform:end}
+     frame(dy,1,1,0),
+     frame(dy*.4,.96,1.19,.38),
+     frame(-Math.sign(dy)*Math.min(Math.abs(dy)*.07,5),1.018,.94,.72),
+     frame(0,1,1,1)
    ],{duration});
    glint=lens.firstChild.animate([{transform:'translateX(-110%)',opacity:0},{opacity:.95,offset:.46},{transform:'translateX(105%)',opacity:0}],{duration:duration+70,easing:'ease-out'});
  }
