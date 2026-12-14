@@ -1,4 +1,16 @@
-<!DOCTYPE html> <html lang="ko"> <head>
+<!DOCTYPE html> <html lang="ko"> <head><style media="screen">@layer deskStatus{
+#z-lg-rail-widget .z-rw-stat{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;padding:6px 8px!important;border:1px solid #ffffff62!important;background:linear-gradient(118deg,#ffffff38,#ffffff12)!important;border-radius:13px!important;box-shadow:inset 0 1px #ffffff30,0 2px 5px #20427009!important;font:600 12px Pretendard,sans-serif!important;--tone:#1756b6}
+#z-lg-rail-widget #z-rw-po-row{--tone:#6443ae;margin-top:4px!important}
+#z-lg-rail-widget .z-rw-stat::before{content:''!important;display:block!important;width:17px!important;height:17px!important;background:var(--tone)!important;mask:var(--icon) center/contain no-repeat!important;flex:none!important}
+#z-lg-rail-widget .z-rw-stat{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 3L2 21h20zM12 9v5m0 3v.2'/%3E%3C/svg%3E")}
+#z-lg-rail-widget #z-rw-po-row{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 4h3l3 12h10l2-9H7M10 20h.1M18 20h.1'/%3E%3C/svg%3E")}
+#z-lg-rail-widget .z-rw-stat b{margin-left:auto!important;padding:3px 7px!important;background:#ffffff94!important;color:var(--tone)!important;border-radius:14px!important;font:750 12px Pretendard,sans-serif!important;font-variant-numeric:tabular-nums!important}
+html:is(.dark,.zalnet-dark,.theme-dark) #z-lg-rail-widget .z-rw-stat{--tone:#a6d7ff}
+html:is(.dark,.zalnet-dark,.theme-dark) #z-lg-rail-widget #z-rw-po-row{--tone:#d9bcff}
+html:is(.dark,.zalnet-dark,.theme-dark) #z-lg-rail-widget .z-rw-stat b{background:#10204070!important}
+@media(max-height:800px){#z-lg-rail-widget .z-rw-stat{padding-block:3px!important}}
+#z-lg-rail-widget #z-rw-alert-row[data-alert="1"]{--tone:#ac3a18}html:is(.dark,.zalnet-dark,.theme-dark) #z-lg-rail-widget #z-rw-alert-row[data-alert="1"]{--tone:#ffb58f}#z-lg-rail-widget .z-rw-stat:hover{background:#ffffff50!important;cursor:pointer}
+}</style>
 <style>@layer deskNoLogo{html body :is(#zalnet-side-logo-dock,#zalnet-brand-logo-modal,#brand-logo-button,#btnLogoSlot,#zalnet-coupang-logo-modal){display:none!important}}</style>
 <meta charset="utf-8">
 <style id="zd-liquid-surfaces" media="screen">
