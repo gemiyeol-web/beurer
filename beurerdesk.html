@@ -158,6 +158,16 @@
     outline-offset: 1px;
   }
 }
+</style><style>
+@layer deskLayout {
+  html:root body :is(#z-lg-tools-btn, #sales-navigation [data-tab=settings]) > .desk-settings-icon {
+    display: block !important;
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px !important;
+    stroke-width: 1.8 !important;
+  }
+}
 </style>
 
 <!-- CPU_GUARD_JS_START -->
@@ -17723,7 +17733,7 @@ syncDockResponsivePosition();
       '</div>' +
       '<div id="z-lg-rail-foot">' +
         '<button type="button" id="z-lg-theme-btn" class="z-lg-rail-util" title="라이트/다크 전환"><i class="fa-solid fa-circle-half-stroke"></i><span id="z-lg-theme-lbl">다크 모드</span></button>' +
-        '<button type="button" id="z-lg-tools-btn" class="z-lg-rail-util" title="설정 · 백업 · 발주이력"><i class="fa-solid fa-gear"></i><span>설정</span></button>' +
+        '<button type="button" id="z-lg-tools-btn" class="z-lg-rail-util" title="설정 · 백업 · 발주이력"><svg class="desk-settings-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.73l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span>설정</span></button>' +
       '</div>';
 
     const stage = document.createElement("div");
