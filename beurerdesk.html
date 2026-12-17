@@ -1,22 +1,45 @@
 <!DOCTYPE html> <html lang="ko"> <head><style>@layer beurerFocus {
 #main-content :is(#viewer-product-list,#manager-product-list,#po-product-picker-list,#buy-po-product-picker-list) .v3-product-card{transition:background-color .13s,box-shadow .13s!important;backdrop-filter:none!important}
-#main-content :is(#viewer-product-list,#manager-product-list,#po-product-picker-list,#buy-po-product-picker-list) .v3-product-card:is(:hover,:focus-within,[data-selected-card="1"]){background:linear-gradient(125deg,#ff912522,#ffa04410),var(--pill, #ffffff75)!important;outline:1px solid #ff8727a6!important;outline-offset:-2px!important;box-shadow:inset 4px 0 #ff8929,inset 0 0 0 1000px #ffad4318!important}
-#main-content :is(#viewer-product-list,#manager-product-list,#po-product-picker-list,#buy-po-product-picker-list) .v3-product-card:hover{box-shadow:inset 4px 0 #ff7300,inset 0 0 0 1000px #ff9f383d!important}
+#main-content :is(#viewer-product-list,#manager-product-list,#po-product-picker-list,#buy-po-product-picker-list) .v3-product-card:is(:hover,:focus-within,[data-selected-card="1"]){background:linear-gradient(125deg,#ff912511,#ffa04408),var(--pill, #ffffff75)!important;outline:1px solid #ff87276b!important;outline-offset:-2px!important;box-shadow:inset 4px 0 #ffa05c,inset 0 0 0 1000px #ffad430d!important}
+#main-content :is(#viewer-product-list,#manager-product-list,#po-product-picker-list,#buy-po-product-picker-list) .v3-product-card:hover{box-shadow:inset 4px 0 #ff994f,inset 0 0 0 1000px #ff9f3824!important}
 #main-content :is(#po-step2-panel,#buy-po-step2-panel)>div:first-child{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:6px!important}
 #main-content :is(#po-step2-panel,#buy-po-step2-panel)>div:first-child>div{display:flex!important;align-items:center!important;gap:6px!important;margin:0!important}
 #main-content :is(#po-step2-panel,#buy-po-step2-panel)>div:first-child button{height:30px!important;min-height:30px!important;padding:0 11px!important;font-size:11px!important;white-space:nowrap!important;margin:0!important;border-radius:20px!important}
 #main-content #po-document-actions{height:auto!important}
-#quoteSheet{margin:auto!important;width:min(560px,95vw);max-height:85dvh;overflow:auto;padding:22px;color:var(--t,#172233);background:#f7fbfff2;backdrop-filter:blur(26px);border:1px solid #ffffff90;border-radius:24px;box-shadow:0 20px 80px #1426513d;font:13px/1.55 Pretendard,sans-serif}
-:is(.dark,.zalnet-dark,.theme-dark) #quoteSheet{background:#192239f5;color:#fff}
-#quoteSheet::backdrop{background:#11203e59;backdrop-filter:blur(6px)}
-#quoteSheet label{display:block;margin-top:12px;font-weight:650}
-#quoteSheet :is(input,textarea){display:block;width:100%;border-radius:12px;padding:9px;background:#90adce1a;border:1px solid #8599b15c;color:inherit;margin:4px 0;font-weight:500}
-#quoteSheet .qline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-#quoteSheet button{padding:8px 14px;border:1px solid #8599b15c;border-radius:30px;background:#94adc425;font-weight:700}
-#quoteSheet button:hover{filter:brightness(1.1)}
-#quoteSheet #quoteSave{background:#bc4a06;color:white}
-#quoteSheet img{width:258px;max-width:100%;margin:10px auto}
-#quoteSheet small{font-size:12px;opacity:.85}
+#quoteSheet{--qink:#182e4c!important;--qsub:#466183!important;--qborder:#ffffffc9!important;--qcard:#ffffff69!important;--qfield:#ffffff80!important;--qblue:#1854ba!important;box-sizing:border-box!important;margin:auto!important;padding:0!important;width:min(666px,95vw)!important;max-width:95vw!important;max-height:88dvh!important;color:var(--qink)!important;background:radial-gradient(ellipse at 96% 5%,#b6eff3db,transparent 56%),radial-gradient(ellipse at 2% 90%,#c4cafae8,transparent 65%),linear-gradient(130deg,#b2ddffef,#e7f4fff2 65%,#d5e6fff2)!important;backdrop-filter:blur(25px)!important;border:1px solid var(--qborder)!important;border-radius:20px!important;box-shadow:0 20px 70px #102e5b40!important;overflow:hidden!important;font:13px/1.5 Pretendard,"Malgun Gothic",sans-serif!important}
+:is(.dark,.zalnet-dark,.theme-dark) #quoteSheet{--qink:#f3f8ff!important;--qsub:#c0d3ea!important;--qblue:#99cdff!important;--qborder:#ffffff31!important;--qcard:#ffffff10!important;--qfield:#13244166!important;background:linear-gradient(130deg,#192f50f5,#1b4050ef 55%,#242c4ff5)!important;color-scheme:dark!important}
+#quoteSheet::backdrop{background:#12264247!important;backdrop-filter:blur(7px)!important}
+#quoteSheet *{box-sizing:border-box!important;min-width:0!important;margin:0!important;color:inherit!important;letter-spacing:normal!important}
+#quoteForm{display:flex!important;flex-direction:column!important;max-height:calc(88dvh - 2px)!important}
+#quoteSheet :is(.qline,.qbar,.qtools){display:flex!important;gap:8px!important;align-items:center!important;flex-wrap:wrap!important}
+#quoteSheet .qline{justify-content:space-between!important}
+#quoteSheet .qbar{padding:11px 17px!important;flex:none!important;border-bottom:1px solid var(--qborder)!important;background:#ffffff14!important}
+#quoteSheet .qdots{height:12px!important;width:12px!important;border-radius:50%!important;background:#ff655e!important;box-shadow:19px 0 #ffbf42,38px 0 #4acb7a!important;margin-right:43px!important}
+#quoteSheet #quoteHead{font-size:15px!important;font-weight:760!important}
+#quoteSheet small{display:block!important;font-size:12px!important;color:var(--qsub)!important}
+#quoteSheet .qbody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;overflow:auto!important;padding:14px!important;scrollbar-width:thin!important}
+#quoteSheet section{display:grid!important;gap:12px!important;padding:15px!important;background:var(--qcard)!important;border:1px solid var(--qborder)!important;border-radius:16px!important}
+#quoteSheet .qpair{display:grid!important;grid-template-columns:170px 1fr!important;gap:12px!important}
+#quoteSheet label{display:block!important;font-weight:700!important}
+#quoteSheet :is(input:not([type=file]),textarea){display:block!important;width:100%!important;height:36px!important;padding:8px 12px!important;background:var(--qfield)!important;border:1px solid var(--qborder)!important;border-radius:12px!important;font:500 13px/1.65 Pretendard,"Malgun Gothic",sans-serif!important;box-shadow:inset 0 1px 3px #12284712!important}
+#quoteSheet label input{margin-top:6px!important}
+#quoteSheet #quoteNote{height:134px!important;min-height:116px!important;resize:vertical!important;padding:10px 12px!important}
+#quoteSheet #quoteTotals{color:var(--qblue)!important;font-weight:750!important}
+#quoteSheet button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:0 13px!important;min-height:31px!important;background:var(--qcard)!important;border:1px solid var(--qborder)!important;border-radius:32px!important;cursor:pointer!important;font:650 12px Pretendard,"Malgun Gothic",sans-serif!important;box-shadow:0 2px 6px #25486d13!important}
+#quoteSheet button:hover{background:var(--qfield)!important;filter:brightness(1.05)!important}
+#quoteSheet :focus-visible{outline:2px solid #4184fe!important;outline-offset:1px!important}
+#quoteSheet .qbar button{margin-left:auto!important}
+#quoteSheet .qbar button[aria-label]{width:31px!important;padding:0!important}
+#quoteSheet .qcompany{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important}
+#quoteSheet .qcompany small{margin:4px 0 10px!important}
+#quoteSheet img{width:240px!important;max-width:100%!important;height:auto!important;border-radius:6px!important;padding:5px!important;background:white!important}
+#quoteSheet [hidden],#quoteSheet #quoteMessage:empty{display:none!important}
+#quoteSheet .qbottom{border-top:1px solid var(--qborder)!important;border-bottom:none!important}
+#quoteSheet #quoteSave{background:#2866ec!important;color:white!important;min-height:36px!important;padding:0 20px!important;box-shadow:0 3px 10px #2766ea33!important}
+@media(max-width:520px){#quoteSheet .qpair{grid-template-columns:1fr!important}#quoteSheet #quoteNote{height:212px!important}#quoteSheet .qbar:first-child small{display:none!important}#quoteSheet .qbody{padding:8px!important}#quoteSheet .qtools button{padding:0 8px!important}}
+#main-content #po-document-actions button{background:linear-gradient(145deg,#ffffffac,#ffffff56)!important;opacity:1!important;backdrop-filter:none!important;filter:none!important;box-shadow:var(--rim),var(--tab-shadow)!important;border:0!important}
+:is(.dark,.zalnet-dark,.theme-dark) #main-content #po-document-actions button{background:#ffffff18!important}
+#main-content #po-document-actions button:hover{background:var(--over)!important}
 }</style><style id="desk-order-controls">@layer deskOrders{
 html:root body #z-lg-shell #z-lg-rail,html:root body #z-lg-shell #z-lg-stage{transition:none!important}
 html:root body #z-lg-rail :is(button,span){transition-property:color,background-color,box-shadow!important}
@@ -1007,7 +1030,7 @@ scheduleReveal();
 setTimeout(reveal, 700);
 })();
 </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>BeurerDesk · 보이러 관리 V4.25</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>BeurerDesk · 보이러 관리 V4.26</title>
   
   
 <style id="local-base">*, ::before, ::after {
@@ -7918,7 +7941,7 @@ html:root #main-content #view-compare #compare-matrix-container tr.diff-highligh
 </style>
 </head><body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col"> <a class="skip-to-content" href="#main-content">본문으로 건너뛰기</a><div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div> <div id="quick-nav-overlay" class="quick-nav-backdrop hidden" aria-hidden="true" onclick="if(event.target===this)closeQuickNav()"><section class="quick-nav-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-nav-title"><div class="quick-nav-search-wrap"><span class="quick-nav-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div class="flex-1 min-w-0"><div id="quick-nav-title" class="text-xs font-bold text-slate-500 mb-0.5">빠른 이동</div><input id="quick-nav-input" class="quick-nav-search" type="text" autocomplete="off" placeholder="화면이나 작업 검색..." aria-label="화면이나 작업 검색" oninput="renderQuickNav()" onkeydown="onQuickNavKeydown(event)"></div><button type="button" onclick="closeQuickNav()" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold" aria-label="빠른 이동 닫기">Esc</button></div><div id="quick-nav-results" class="quick-nav-results" role="listbox" aria-label="이동할 화면"></div><div class="quick-nav-footer"><span>↑ ↓ 이동 · Enter 선택 · Esc 닫기</span><span>화면을 선택하면 관련 검색창으로 이동합니다</span></div></section></div> <div id="custom-modal" onclick="if(event.target===this)closeModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4"> <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-slate-100 transform transition-all"> <div class="flex justify-between items-center pb-3 border-b border-slate-100"> <h3 id="modal-title" class="text-lg font-bold text-slate-800">알림</h3> <button onclick="closeModal()" class="ui-close-btn text-slate-400 hover:text-slate-600 rounded-lg"> <i class="fa-solid fa-xmark text-base"></i> </button> </div> <div id="modal-body" class="py-4 text-slate-600 max-h-[75vh] overflow-y-auto"></div> <div id="modal-footer" class="flex justify-end gap-2 pt-3 border-t border-slate-100"> <button onclick="closeModal()" class="px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">닫기</button> </div> </div> </div> <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-2.5 pb-2.5 space-y-2"> <div class="flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-3"> <button type="button" id="brand-logo-button" disabled aria-hidden="true" title="클릭하여 보이러 로고 이미지 URL 입력/변경" class="group relative h-9 min-w-[60px] px-1.5 rounded-xl bg-transparent border-0 flex items-center justify-center cursor-pointer transition overflow-hidden"> <img id="brand-logo-img" src="" alt="Beurer Logo" class="max-h-7 max-w-[120px] object-contain hidden"> <span id="brand-logo-fallback" class="text-beurer-500 font-extrabold text-xl tracking-tight px-1">beurer</span> <div class="absolute inset-0 bg-slate-900/75 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center text-white text-[10px] font-bold transition"> <i class="fa-solid fa-link mr-1"></i>로고 URL
 </div> </button> <div> <div class="flex items-center gap-2 flex-wrap"> <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">보이러 상품·물류 통합 관리 허브</h1> <span class="bg-gradient-to-r from-slate-900 to-indigo-950 text-amber-400 text-[11px] px-2 py-0.5 rounded-full font-extrabold tracking-wide shadow-sm border border-slate-700">
-V4.25
+V4.26
 </span>  </div> </div> </div> <div class="flex flex-wrap items-center gap-1.5"> <button type="button" id="quick-nav-open" onclick="openQuickNav()" class="quick-nav-trigger ui-header-control bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-extrabold transition" title="빠른 화면 이동 (Ctrl+K)" aria-haspopup="dialog" aria-controls="quick-nav-overlay"><i class="fa-solid fa-wand-magic-sparkles"></i></button> <div class="ui-header-control bg-amber-50/90 border border-amber-200 shadow-2xs" title="최종 작성일자를 클릭하여 직접 수정할 수 있습니다"> <i class="fa-regular fa-calendar-check text-amber-600 text-xs"></i> <span class="text-[11px] font-bold text-amber-900 whitespace-nowrap">최종 작성일:</span> <input type="date" id="header-last-updated-input" onchange="saveLastUpdatedDate(this.value)"
 class="bg-white border border-amber-300 font-extrabold text-slate-900 focus:outline-none focus:border-amber-500 cursor-pointer"> </div> <button onclick="openOrderHistoryModal()" title="최근 발주 내역 조회 및 다시 불러오기" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold transition shadow-2xs"> <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> 발주이력
 </button> <button onclick="exportJsonData()" title="전체 데이터 JSON 백업 다운로드" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition shadow-2xs"> <i class="fa-solid fa-file-arrow-down"></i> 백업
@@ -8028,7 +8051,7 @@ class="w-full pl-8 pr-7 py-1 bg-slate-50 border border-slate-200 rounded-lg text
 상세 주문 건별 내역 목록 (BOM 매칭 상품명 적용)
 </h3> <span id="sales-records-total-label" class="ui-status-pill font-bold text-slate-600 bg-white border border-slate-200">조회 0건</span> </div> <div class="flex items-center gap-2"> <span class="text-xs text-slate-500">페이지당:</span> <select id="sales-records-page-size" onchange="changeSalesPageSize(this.value)" class="ui-toolbar-select bg-white border border-slate-200 font-bold text-slate-700"> <option value="25">25건씩</option> <option value="50">50건씩</option> <option value="100">100건씩</option> </select> </div> </div> <div class="overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100 text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200"> <th class="py-3 px-3 text-center w-12">No.</th> <th onclick="toggleSalesRecordsSort('date')" class="sortable-th py-3 px-3" title="클릭하여 주문일시순 정렬"> <div class="flex items-center gap-1"><span>주문일시</span> <span id="sales-records-sort-date" class="text-indigo-600"><i class="fa-solid fa-sort-up"></i></span></div> </th> <th class="py-3 px-3">주문번호</th> <th class="py-3 px-3">BOM 코드</th> <th class="py-3 px-3">품목코드</th> <th class="py-3 px-4">상품명 (BOM매칭 / 파일품목명)</th> <th class="py-3 px-2 text-center">주문/출고</th> <th onclick="toggleSalesRecordsSort('sales')" class="sortable-th py-3 px-3 text-right bg-indigo-50/60 hover:bg-indigo-100/80 text-indigo-950 font-extrabold border-l border-indigo-100 whitespace-nowrap" title="클릭하여 순매출액 높은순/낮은순 정렬"> <div class="flex items-center justify-end gap-1"><span>순매출액 (VAT포함)</span> <span id="sales-records-sort-sales" class="text-slate-400"><i class="fa-solid fa-sort"></i></span></div> </th> <th class="py-3 px-3 text-center">배송구분 / 배송방법</th> <th class="py-3 px-3 text-center">주문상태</th> </tr> </thead> <tbody id="sales-records-table-body" class="divide-y divide-slate-100 text-xs"></tbody> </table> </div> <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs"> <div id="sales-pagination-info" class="text-slate-500">1 - 25 of 0 건</div> <div class="flex items-center gap-1.5"> <button type="button" onclick="goToSalesPage(salesCurrentPage - 1)" id="btn-sales-prev-page" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed"> <i class="fa-solid fa-chevron-left"></i> 이전
 </button> <span id="sales-page-num" class="ui-toolbar-control bg-white border border-slate-200 font-bold text-slate-900">1 / 1</span> <button type="button" onclick="goToSalesPage(salesCurrentPage + 1)" id="btn-sales-next-page" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
-다음 <i class="fa-solid fa-chevron-right"></i> </button> </div> </div> </div> </div> </div> </div> <div id="view-po" class="tab-view hidden space-y-4"> <div class="bg-white px-4 py-2 rounded-2xl border-2 border-violet-200 shadow-sm flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-2 flex-wrap"> <span class="ui-status-pill bg-violet-700 text-white font-extrabold shadow-2xs"> <i class="fa-solid fa-file-invoice"></i> 매입/공급 발주서 통합 허브 V4.25
+다음 <i class="fa-solid fa-chevron-right"></i> </button> </div> </div> </div> </div> </div> </div> <div id="view-po" class="tab-view hidden space-y-4"> <div class="bg-white px-4 py-2 rounded-2xl border-2 border-violet-200 shadow-sm flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-2 flex-wrap"> <span class="ui-status-pill bg-violet-700 text-white font-extrabold shadow-2xs"> <i class="fa-solid fa-file-invoice"></i> 매입/공급 발주서 통합 허브 V4.26
 </span> <div class="ui-subtab-group bg-slate-100"> <button type="button" onclick="switchPoSubTab('supply')" id="po-subtab-btn-supply" class="font-extrabold transition bg-violet-600 text-white shadow-2xs"> <i class="fa-solid fa-truck-field"></i> 공급 발주서 작성하기
 </button> <button type="button" onclick="switchPoSubTab('purchase')" id="po-subtab-btn-purchase" class="font-extrabold transition text-slate-600 hover:text-slate-900"> <i class="fa-solid fa-boxes-packing"></i> 매입 발주서 작성하기
 <span id="buy-po-count-badge" class="bg-teal-600 text-white text-[9.5px] px-1.5 py-0.2 rounded-full">0</span> </button> </div> </div> <div class="flex items-center gap-1.5"> <button type="button" onclick="openVendorDirectoryModal()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-extrabold transition"> <i class="fa-solid fa-building-user text-indigo-600"></i> 거래처 목록·구분(일반/공구/폐쇄몰) 관리
@@ -8052,9 +8075,9 @@ oninput="renderPoProductPicker(); showSearchAutocomplete('po-picker-search', 'po
 onfocus="showSearchAutocomplete('po-picker-search', 'po-ac-list', 'po')"
 placeholder="제품명 일부, 품목코드 검색..."
 class="w-full pl-8 pr-7 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-violet-500"> <button type="button" onclick="clearSearchInputWithAc('po-picker-search', 'po-ac-list', () => renderPoProductPicker())" class="ui-close-btn absolute right-1 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"> <i class="fa-solid fa-circle-xmark"></i> </button> <div id="po-ac-list" class="autocomplete-dropdown hidden"></div> </div> </div> <div id="po-product-picker-list" class="space-y-2 max-h-[720px] overflow-y-auto pr-1"></div> </div> <div id="po-step3-panel" class="lg:col-span-8 bg-white rounded-2xl border border-violet-200 shadow-sm overflow-hidden transition-all"> <div class="px-4 py-3 bg-violet-50/70 border-b border-violet-200 flex flex-wrap items-center justify-between gap-2.5"> <div> <div class="flex items-center gap-2 flex-wrap"> <button type="button" onclick="togglePoStep2()" id="btn-expand-po-step2" class="hidden bg-slate-900 hover:bg-slate-800 text-white font-bold transition shadow-2xs"> <i class="fa-solid fa-angles-right"></i> <span>STEP 2 제품선택 창 펼치기</span> </button> <span class="ui-status-pill bg-violet-600 text-white font-extrabold">STEP 3</span> <h3 class="text-sm sm:text-base font-bold text-slate-900">
-발주 내역 · <span id="po-active-vendor-label" class="text-violet-700 underline">미지정 (전체)</span> </h3> </div> <p class="text-[11px] text-slate-500 mt-0.5">적용 매입가(일반/공구/폐쇄몰)를 선택하거나 <strong>숫자 입력창에 임의 매입가(VAT별도)를 직접 입력</strong>할 수 있습니다.</p> </div> <div class="flex flex-wrap items-center gap-1.5" id="po-document-actions"><button type="button" onclick="copyVendorQuoteToClipboard()" class="po-wb-btn bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300" title="고객 전달용 견적서 복사 (매입가·마진 제외)"><i class="fa-regular fa-copy"></i> 견적서 복사</button><button type="button" onclick="exportVendorQuoteExcel()" class="po-wb-btn bg-emerald-600 hover:bg-emerald-700 text-white" title="고객 전달용 견적서 엑셀 다운로드 (매입가·마진 제외)"><i class="fa-solid fa-file-invoice-dollar"></i> 견적서 엑셀</button><button type="button" class="po-wb-btn" onclick="openSupplyPdf()"><i class="fa-solid fa-file-pdf"></i> 견적서 PDF</button><button onclick="exportVendorPoInternalExcel()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold transition" title="매입가·공급가·마진율이 모두 포함된 내부 정산용 엑셀 다운로드"> <i class="fa-solid fa-table-list text-indigo-600"></i> 단가·마진 포함 내부용 엑셀
+발주 내역 · <span id="po-active-vendor-label" class="text-violet-700 underline">미지정 (전체)</span> </h3> </div> <p class="text-[11px] text-slate-500 mt-0.5">적용 매입가(일반/공구/폐쇄몰)를 선택하거나 <strong>숫자 입력창에 임의 매입가(VAT별도)를 직접 입력</strong>할 수 있습니다.</p> </div> <div class="flex flex-wrap items-center gap-1.5" id="po-document-actions"><button type="button" onclick="copyVendorQuoteToClipboard()" class="po-wb-btn" title="고객 전달용 견적서 복사 (매입가·마진 제외)"><i class="fa-regular fa-copy"></i> 견적서 복사</button><button type="button" onclick="exportVendorQuoteExcel()" class="po-wb-btn" title="고객 전달용 견적서 엑셀 다운로드 (매입가·마진 제외)"><i class="fa-solid fa-file-invoice-dollar"></i> 견적서 엑셀</button><button type="button" class="po-wb-btn" onclick="openSupplyPdf()"><i class="fa-solid fa-file-pdf"></i> 견적서 PDF</button><button onclick="exportVendorPoInternalExcel()" class="po-wb-btn" title="매입가·공급가·마진율이 모두 포함된 내부 정산용 엑셀 다운로드"> <i class="fa-solid fa-table-list text-indigo-600"></i> 단가·마진 포함 내부용 엑셀
 
-</button> </div> </div> <div class="overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100/90 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase"> <th class="py-3 px-2.5 text-center w-10">순번</th> <th class="py-3 px-3">품목코드 / 품목명 (엑셀 출력 1·2)</th> <th class="py-3 px-3 bg-slate-100 text-slate-900 border-l border-slate-200">① 일반 매입가 (기준 고정)</th> <th class="py-3 px-3 bg-sky-50/60 text-sky-950 border-l border-sky-100">② 적용 매입가 (선택 또는 임의입력)</th> <th class="py-3 px-3 bg-indigo-50/60 text-indigo-950 border-l border-indigo-100">지정 거래처 공급가 (비고별 선택·VAT포함)</th> <th class="py-3 px-3 text-right bg-emerald-50/60 text-emerald-950 border-l border-emerald-100">단품 마진액 (마진율)</th> <th class="py-3 px-3 text-right bg-violet-50/70 text-violet-950 border-l border-violet-200">발주 수량 (엑셀 출력 3)</th> <th class="py-3 px-2 text-center w-10">제외</th> </tr> </thead> <tbody id="po-cart-table-body" class="divide-y divide-slate-200 text-sm"></tbody> </table> </div> <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"> <div id="po-summary-stats" class="font-bold text-slate-700 leading-relaxed">선택 품목: 0종 | 총 발주 수량: 0개</div> <div class="text-slate-400 whitespace-nowrap">파일명 예시: <span id="po-filename-preview" class="font-mono text-slate-600">보이러_발주서_거래처_2026-10-29.xlsx</span></div> </div> </div> </div> </div> <div id="po-sub-purchase" class="hidden space-y-3.5"> <div class="bg-gradient-to-r from-teal-900 via-emerald-800 to-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-2"> <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">V4.25 매입발주</span> <h2 class="text-sm sm:text-base font-bold flex items-center gap-1.5"> <i class="fa-solid fa-file-excel text-emerald-300"></i> <span>매입 발주서 작성하기</span> <i class="fa-regular fa-circle-question text-emerald-200 text-xs"></i> </h2>  </div> <div class="flex flex-wrap items-center gap-1.5"> <button type="button" onclick="downloadBuyPoOrderTemplate()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold transition" title="매입 발주서 자동취합용 표준 주문서 엑셀 양식 다운로드"> <i class="fa-solid fa-file-lines text-emerald-300"></i> 주문서 양식
+</button> </div> </div> <div class="overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100/90 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase"> <th class="py-3 px-2.5 text-center w-10">순번</th> <th class="py-3 px-3">품목코드 / 품목명 (엑셀 출력 1·2)</th> <th class="py-3 px-3 bg-slate-100 text-slate-900 border-l border-slate-200">① 일반 매입가 (기준 고정)</th> <th class="py-3 px-3 bg-sky-50/60 text-sky-950 border-l border-sky-100">② 적용 매입가 (선택 또는 임의입력)</th> <th class="py-3 px-3 bg-indigo-50/60 text-indigo-950 border-l border-indigo-100">지정 거래처 공급가 (비고별 선택·VAT포함)</th> <th class="py-3 px-3 text-right bg-emerald-50/60 text-emerald-950 border-l border-emerald-100">단품 마진액 (마진율)</th> <th class="py-3 px-3 text-right bg-violet-50/70 text-violet-950 border-l border-violet-200">발주 수량 (엑셀 출력 3)</th> <th class="py-3 px-2 text-center w-10">제외</th> </tr> </thead> <tbody id="po-cart-table-body" class="divide-y divide-slate-200 text-sm"></tbody> </table> </div> <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"> <div id="po-summary-stats" class="font-bold text-slate-700 leading-relaxed">선택 품목: 0종 | 총 발주 수량: 0개</div> <div class="text-slate-400 whitespace-nowrap">파일명 예시: <span id="po-filename-preview" class="font-mono text-slate-600">보이러_발주서_거래처_2026-10-29.xlsx</span></div> </div> </div> </div> </div> <div id="po-sub-purchase" class="hidden space-y-3.5"> <div class="bg-gradient-to-r from-teal-900 via-emerald-800 to-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-2"> <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">V4.26 매입발주</span> <h2 class="text-sm sm:text-base font-bold flex items-center gap-1.5"> <i class="fa-solid fa-file-excel text-emerald-300"></i> <span>매입 발주서 작성하기</span> <i class="fa-regular fa-circle-question text-emerald-200 text-xs"></i> </h2>  </div> <div class="flex flex-wrap items-center gap-1.5"> <button type="button" onclick="downloadBuyPoOrderTemplate()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold transition" title="매입 발주서 자동취합용 표준 주문서 엑셀 양식 다운로드"> <i class="fa-solid fa-file-lines text-emerald-300"></i> 주문서 양식
 </button> <label for="buy-po-excel-input" class="buy-po-upload-action" tabindex="0" role="button" title="선택 거래처와 채널 주문을 자동 취합합니다" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('buy-po-excel-input').click();}"> <i class="fa-solid fa-file-arrow-up"></i> 주문서 엑셀 업로드
 <input type="file" id="buy-po-excel-input" accept=".xlsx,.xls,.csv" multiple onchange="handleBuyPoOrderExcelUpload(event)" class="hidden"> </label> <button type="button" onclick="openUnmatchedStashModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold transition"> <i class="fa-solid fa-box-archive text-amber-300"></i> 미매칭 보관함
 <span id="unmatched-stash-badge" class="bg-rose-500 text-white text-[9.5px] px-1.5 py-0.2 rounded-full font-extrabold">0</span> </button> <button type="button" onclick="confirmResetAction('buyPoAll')" class="bg-rose-500 hover:bg-rose-600 text-white font-bold shadow-2xs transition"> <i class="fa-solid fa-rotate-left"></i> 초기화
@@ -8081,8 +8104,8 @@ class="w-full pl-8 pr-7 py-1 bg-slate-50 border border-slate-200 rounded-lg text
 </button> <button type="button" id="buy-view-btn-subtotal" onclick="switchBuyPoTablePreview('subtotal')" class="font-extrabold text-slate-600 hover:text-slate-900">
 2번 시트: 거래처별 소계 (6열 · 거래처 추가/편집)
 </button> </div> </div> <div id="buy-po-preview-summary-wrap" class="px-4 overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold text-slate-700 uppercase"> <th class="py-3 px-3">1. 품목코드</th> <th class="py-3 px-3">2. 품명</th> <th class="py-3 px-3 text-right bg-slate-200/70 text-slate-900 border-l border-slate-300">3. 원공급가 (일반매입가·고정)</th> <th class="py-3 px-3 text-right bg-teal-50 text-teal-950 border-l border-teal-200" id="buy-summary-th-channel">4. 적용 매입가 (임의수정 가능)</th> <th class="py-3 px-3 text-right bg-amber-50/70 text-amber-950 border-l border-amber-200">5. 총 수량 (최근7일 판매참고)</th> <th class="py-3 px-2.5 text-center w-24">거래처추가/삭제</th> </tr> </thead> <tbody id="buy-po-summary-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody> </table> </div> <div id="buy-po-preview-subtotal-wrap" class="hidden px-4 overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold text-slate-700 uppercase"> <th class="py-3 px-3 bg-indigo-50/70 text-indigo-950">1. 거래처 (빈칸 직접입력 및 +거래처 행 추가)</th> <th class="py-3 px-3">2. 품목코드</th> <th class="py-3 px-3">3. 품명</th> <th class="py-3 px-3 text-right bg-slate-200/70 text-slate-900 border-l border-slate-300">4. 원공급가 (일반매입가)</th> <th class="py-3 px-3 text-right bg-teal-50 text-teal-950 border-l border-teal-200" id="buy-subtotal-th-channel">5. 적용 매입가 (임의수정 가능)</th> <th class="py-3 px-3 text-right bg-amber-50/70 text-amber-950 border-l border-amber-200">6. 수량</th> <th class="py-3 px-2.5 text-center w-20">추가/삭제</th> </tr> </thead> <tbody id="buy-po-subtotal-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody> </table> </div> <div class="mx-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"> <div id="buy-po-summary-stats" class="font-bold text-slate-700">총계 품목: 0종 | 소계 행수: 0건 | 총 발주 수량: 0개</div> <div class="flex items-center gap-2"> <span class="text-[11px] text-slate-400 mr-1">파일명: <strong id="buy-po-filename-preview" class="font-mono text-teal-800">보이러_매입발주서_N배송_20261029.xlsx</strong></span> <button type="button" onclick="exportBuyPoMultiSheetExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-2xs transition"> <i class="fa-solid fa-file-arrow-down"></i> 1번시트(총계)·2번시트(소계) 엑셀 다운로드
-</button> </div> </div> </div> </div> </div> </div> </main> <footer class="bg-white border-t border-slate-200 mt-8 py-4"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2"> <div class="flex items-center gap-2"> <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-400 font-bold text-[11px]">V4.25</span> <span>© Beurer Korea Product, E-Commerce Price & N-Delivery Integrated Fulfillment System V4.25. 브라우저 자동 저장(LocalStorage) 및 엑셀/JSON 연동 지원.</span> </div> <div class="flex items-center gap-4"> <span>공식 수입원: (주)보이러코리아</span> <span>A/S 문의: 02-515-0117</span> </div> </div> </footer>
-<script>const APP_VERSION='V4.25';
+</button> </div> </div> </div> </div> </div> </div> </main> <footer class="bg-white border-t border-slate-200 mt-8 py-4"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2"> <div class="flex items-center gap-2"> <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-400 font-bold text-[11px]">V4.26</span> <span>© Beurer Korea Product, E-Commerce Price & N-Delivery Integrated Fulfillment System V4.26. 브라우저 자동 저장(LocalStorage) 및 엑셀/JSON 연동 지원.</span> </div> <div class="flex items-center gap-4"> <span>공식 수입원: (주)보이러코리아</span> <span>A/S 문의: 02-515-0117</span> </div> </div> </footer>
+<script>const APP_VERSION='V4.26';
 const STORAGE_KEY_PRODUCTS='beurer_pms_products_v3_2';
 /* LG_V42_PRODS_GETTER */ window.__getLiveProducts=function(){try{return Array.isArray(products)?products:[];}catch(_){return [];}};
 const STORAGE_KEY_CATEGORIES='beurer_pms_categories_v3_2';
@@ -10560,7 +10583,7 @@ const bodyHtml=`
 <div class="pt-3 border-t border-slate-200 flex items-center justify-between bg-rose-50/70 p-3.5 rounded-xl border border-rose-200 gap-2">
 <div>
 <strong class="text-xs font-extrabold text-rose-900 block"><i class="fa-solid fa-triangle-exclamation mr-1"></i>전체 시스템 통합 초기화 (Factory Reset)</strong>
-<span class="text-[11px] text-rose-700">모든 탭의 자료를 완전히 비우고 V4.25 초기 빈 상태로 한 번에 초기화합니다.</span>
+<span class="text-[11px] text-rose-700">모든 탭의 자료를 완전히 비우고 V4.26 초기 빈 상태로 한 번에 초기화합니다.</span>
 </div>
 <button onclick="confirmResetAction('factoryReset')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold shadow-2xs whitespace-nowrap"><i class="fa-solid fa-triangle-exclamation"></i> 전체 통합 초기화 실행</button>
 </div>
@@ -10659,7 +10682,7 @@ onConfirm:`resetSyncedSalesQtyForScope('${escJs(extraParam)}');`
 },
 factoryReset:{
 title:'⚠️ 전체 시스템 통합 초기화 (Factory Reset) 최종 확인',
-desc:`등록된 모든 상품(<strong>${products.length}종</strong>), N배송 재고/납품 설정, 누적 매출 데이터(<strong>${(salesRecords||[]).length.toLocaleString()}건</strong>), 거래처 및 발주 내역을 <strong>모두 완전히 삭제하고 V4.25 초기 상태로 되돌리시겠습니까?</strong>`,
+desc:`등록된 모든 상품(<strong>${products.length}종</strong>), N배송 재고/납품 설정, 누적 매출 데이터(<strong>${(salesRecords||[]).length.toLocaleString()}건</strong>), 거래처 및 발주 내역을 <strong>모두 완전히 삭제하고 V4.26 초기 상태로 되돌리시겠습니까?</strong>`,
 keepNote:'이 작업은 되돌릴 수 없습니다! 반드시 필요 시 상단 [백업] 버튼으로 JSON 백업 파일을 먼저 저장해 주세요.',
 btnText:'네, 시스템 전체를 완전히 초기화합니다',
 onConfirm:`executeResetData();`
@@ -14965,36 +14988,6 @@ customPrices:{...buyPoCustomPrices}
 });
 }
 }
-async function exportVendorPoToExcel(){
-const selectedList=supplyCartItems();
-if(selectedList.length===0)return showToast('발주서에 담긴 품목이 없습니다. 좌측에서 납품할 제품을 먼저 선택해 주세요.','warning');
-selectedList.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko',{numeric:true}));
-let totalQty=0;
-const historyItems=[];
-const rows=selectedList.map(p=>{
-const qty=Number(poCart[p.id])||0;
-totalQty+=qty;
-const costInfo=getPoProductPurchaseInfo(p);
-const supplyInfo=getPoProductSupplyInfo(p,selectedPoVendor);
-historyItems.push({
-prodId:p.id,
-itemCode:p.itemCode||'',
-name:p.name||'',
-qty,
-costBasis:costInfo.basis,
-customPurchaseExVat:costInfo.basis==='CUSTOM'?costInfo.exVat: undefined,
-supplyPrice:supplyInfo.price
-});
-return{
-'품목코드':p.itemCode||'',
-'품목명':p.name||'',
-'수량':qty
-};
-});
-const safeVendorFile=(selectedPoVendor||'거래처').replace(/[\/\\?%*:|"<>]/g,'_');
-const saveRes=await downloadExcelFile(rows,selectedPoVendor||'발주서',`보이러_발주서_${safeVendorFile}_${todayStr()}.xlsx`,[32,30,14],`'${selectedPoVendor}' 발주서 엑셀(제품명 오름차순, 총 ${rows.length}종)이 저장 및 발주이력에 기록되었습니다!`);
-if(saveRes!=='cancelled')recordOrderHistory('거래처발주',selectedPoVendor||'미지정거래처',historyItems,totalQty);
-}
 async function exportVendorPoInternalExcel(){
 const selectedList=supplyCartItems();
 if(selectedList.length===0)return showToast('발주서에 담긴 품목이 없습니다.','warning');
@@ -15251,7 +15244,7 @@ alertThresholdDays=7;
 closeModal();
 initApp();
 markManagerDirty(false);
-showToast('전체 시스템이 V4.25 초기 상태로 초기화되었습니다.');
+showToast('전체 시스템이 V4.26 초기 상태로 초기화되었습니다.');
 }
 const DEFAULT_N_SALES_RECORDS=[];
 let salesRecords=[];
@@ -16975,7 +16968,7 @@ syncDockResponsivePosition();
   const FALLBACK_DOTS = ["#f97316", "#0ea5e9", "#10b981", "#8b5cf6", "#e11d48", "#f59e0b", "#06b6d4", "#6366f1"];
   const KILL_PILL_RE = /^(?:주문\s*매출\s*엑셀\s*누적\s*\(월[·•.]배송구분별\s*교체\)|판매자\s*상품코드\s*우선\s*매칭\s*[·•.]\s*N배송\s*재고연동은\s*N배송만|N배송\s*납품\s*관리\s*[—\-–]\s*파렛트\(PLT\)\s*단위\s*추천수량\s*&\s*리드타임\s*일괄\s*시뮬레이터)$/i;
 
-  let normBusy = false, normDeb = 0;
+  let normDeb = 0;
   const origHeaderActionMap = {};
   const excelSelIds = new Set();
 
@@ -17217,99 +17210,6 @@ syncDockResponsivePosition();
     const dt = document.getElementById("header-last-updated-input");
     const rwDt = document.getElementById("z-rw-date");
     if (dt && rwDt && dt.value) rwDt.textContent = "UPDATED " + dt.value;
-  }
-
-  function normalizeInteractiveUI() { /* LG_V33_NORM_UI_HOOK */ if (window.__LG_V33_NORM_UI__) { return window.__LG_V33_NORM_UI__(); } 
-    if (normBusy) return;
-    normBusy = true;
-    try {
-      const mainEl = document.getElementById("main-content");
-      styleCategoryChips();
-      decorateCardCategoryBadges(mainEl);
-      whitenProductImageFrames(mainEl);
-
-      const roots = [
-        mainEl,
-        document.getElementById("custom-modal"),
-        document.getElementById("quick-nav-overlay"),
-        document.getElementById("z-lg-settings-modal"),
-        document.getElementById("z-lg-excel-modal")
-      ].filter(Boolean);
-
-      roots.forEach(root => {
-        root.querySelectorAll("span, div").forEach(el => {
-          if (el.closest("button") || el.tagName === "BUTTON" || el.id === "brand-logo-fallback" || el.classList.contains("z-lg-cat-dot") || el.getAttribute("data-z-lg-orig-dot") === "1" || el.getAttribute("data-z-lg-img-frame") === "1") return;
-          const tx = (el.textContent || "").replace(/\s+/g, " ").trim();
-          if (el.children.length <= 1 && KILL_PILL_RE.test(tx)) {
-            el.setAttribute("data-z-lg-kill-pill", "1");
-            return;
-          }
-          if (el.children.length <= 2 && tx.length > 0 && tx.length <= 36) {
-            const cls = String(el.className || "");
-            const cs = getComputedStyle(el);
-            const bg = cs.backgroundColor || "";
-            const isColoredPill = /(?:rounded-full|rounded-xl|rounded-lg)/.test(cls) && (
-              /(?:bg-emerald|bg-green|bg-blue|bg-indigo|bg-purple|bg-orange|bg-amber|bg-teal|bg-cyan|bg-sky|bg-beurer|bg-gradient)/.test(cls) ||
-              (/rgb\(\s*(\d+),\s*(\d+),\s*(\d+)/.test(bg) && (() => { const m = bg.match(/rgb\(\s*(\d+),\s*(\d+),\s*(\d+)/); return m && (Math.max(+m[1],+m[2],+m[3]) - Math.min(+m[1],+m[2],+m[3]) > 35); })())
-            );
-            if (isColoredPill && !el.querySelector("input, select, button, table")) {
-              el.setAttribute("data-z-lg-mono-pill", "1");
-              el.style.removeProperty("background");
-              el.style.removeProperty("background-color");
-              el.style.removeProperty("background-image");
-              el.style.removeProperty("color");
-              el.style.removeProperty("border-color");
-            }
-          }
-        });
-
-        root.querySelectorAll("div[style], section[style], header[style]").forEach(box => {
-          if (box.closest("button") || box.closest("a") || box.id === "z-lg-settings-modal" || box.id === "z-lg-excel-modal" || box.getAttribute("data-z-lg-img-frame") === "1") return;
-          const st = box.style.background || box.style.backgroundColor || box.style.backgroundImage || "";
-          if (/gradient|rgb\(/i.test(st)) {
-            box.style.removeProperty("background");
-            box.style.removeProperty("background-color");
-            box.style.removeProperty("background-image");
-            box.style.removeProperty("border-left");
-            box.style.removeProperty("border-left-color");
-            box.setAttribute("data-z-lg-banner-fix", "1");
-          }
-        });
-
-        root.querySelectorAll("button, a[class*='bg-'], a[class*='btn'], a[class*='rounded-']").forEach(b => {
-          if (b.id === "brand-logo-button" || b.id === "quick-nav-open" || b.getAttribute("role") === "switch" || b.getAttribute("data-z-lg-cat-chip") === "1") return;
-          const cls = String(b.className || "");
-          const tx = (b.textContent || "").replace(/\s+/g, " ").trim();
-          const stBg = b.style.backgroundColor || b.style.background || "";
-          const isDanger = /\b(?:bg-red-|bg-rose-|text-red-6|text-rose-6)/.test(cls) || /^(?:삭제|초기화|자료\s*초기화|전체\s*삭제|비우기|품목\s*삭제)$/.test(tx);
-          const hasSubPanelSync = b.hasAttribute("data-z-lg-sub-active");
-          const isActiveOrPrimary = !isDanger && b.tagName === "BUTTON" && (
-            (hasSubPanelSync ? b.getAttribute("data-z-lg-sub-active") === "1" : (
-              b.classList.contains("active") ||
-              b.classList.contains("is-active") ||
-              b.getAttribute("aria-selected") === "true" ||
-              b.getAttribute("aria-pressed") === "true" ||
-              /\b(?:bg-slate-900|bg-slate-800|bg-zinc-900|bg-neutral-900|bg-black|bg-beurer-500|bg-beurer-600|bg-blue-600|bg-blue-500|bg-indigo-600|bg-indigo-500|bg-emerald-600|bg-emerald-500|bg-green-600|bg-teal-600|bg-cyan-600|bg-purple-600|bg-violet-600|bg-orange-500|bg-orange-600|bg-amber-500|bg-amber-600|bg-sky-600)\b/.test(cls)
-            ))
-          );
-
-          if (stBg) { b.style.removeProperty("background"); b.style.removeProperty("background-color"); b.style.removeProperty("background-image"); }
-          if (b.style.color) b.style.removeProperty("color");
-          if (b.style.borderColor) b.style.removeProperty("border-color");
-          if (b.style.height) b.style.removeProperty("height");
-          if (b.style.maxHeight) b.style.removeProperty("max-height");
-
-          if (isDanger) { b.setAttribute("data-z-lg-danger", "1"); b.removeAttribute("data-z-lg-primary"); }
-          else if (isActiveOrPrimary) { b.setAttribute("data-z-lg-primary", "1"); b.removeAttribute("data-z-lg-danger"); }
-          else { b.removeAttribute("data-z-lg-primary"); b.removeAttribute("data-z-lg-danger"); }
-
-          if (!tx || tx.length <= 2) b.setAttribute("data-z-lg-icon-btn", "1");
-          else b.removeAttribute("data-z-lg-icon-btn");
-        });
-      });
-    } finally {
-      normBusy = false;
-    }
   }
 
   function groupSegmentedTabs() {
@@ -17744,7 +17644,7 @@ syncDockResponsivePosition();
         '<div id="z-lg-brand-cluster">' +
           '<div id="z-lg-brand-meta">' +
             '<span id="z-lg-brand-name">Beurer<b>Desk</b></span>' +
-            '<span id="z-lg-brand-ver">V4.25 · LIQUID GLASS</span>' +
+            '<span id="z-lg-brand-ver">V4.26 · LIQUID GLASS</span>' +
           '</div>' +
         '</div>' +
         '<button type="button" id="z-lg-rail-toggle" title="사이드바 접기/펼치기" aria-controls="z-lg-rail-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' +
@@ -17862,7 +17762,7 @@ syncDockResponsivePosition();
 
     document.addEventListener("click", e => {
       if (e.target && e.target.closest && e.target.closest("button")) {
-        setTimeout(() => { syncActiveState(); normalizeInteractiveUI(); }, 30);
+        setTimeout(() => { syncActiveState();  }, 30);
       }
     });
 
@@ -17930,7 +17830,7 @@ railFade=rail.animate([{opacity:.84},{opacity:1}],{duration:125,easing:'ease-out
       const stockAlert = document.getElementById("stock-alert-days");
       const setAlert = document.getElementById("z-set-alert-days");
       if (stockAlert && setAlert) setAlert.value = stockAlert.value || "14";
-      if (bd) { bd.classList.add("open"); normalizeInteractiveUI(); }
+      if (bd) { bd.classList.add("open");  }
     });
 
     addPointerGlow(rail);
@@ -17938,19 +17838,16 @@ railFade=rail.animate([{opacity:.84},{opacity:1}],{duration:125,easing:'ease-out
 
     syncThemeFromParent();
     syncActiveState();
-    normalizeInteractiveUI();
-    setTimeout(() => { syncActiveState(); normalizeInteractiveUI(); }, 200);
-    setTimeout(() => { syncActiveState(); normalizeInteractiveUI(); }, 850);
+    
+    setTimeout(() => { syncActiveState();  }, 200);
+    setTimeout(() => { syncActiveState();  }, 850);
 
     if (typeof MutationObserver !== "undefined") {
       new MutationObserver(() => {
-        if (normBusy) return;
+        
         clearTimeout(normDeb);
-        normDeb = setTimeout(() => { syncActiveState(); groupSegmentedTabs(); normalizeInteractiveUI(); }, 40);
+        normDeb = setTimeout(() => { syncActiveState(); groupSegmentedTabs();  }, 40);
       }).observe(mainEl, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
-
-      const modal = document.getElementById("custom-modal");
-      if (modal) new MutationObserver(() => setTimeout(normalizeInteractiveUI, 35)).observe(modal, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
 
       ["kpi-alert-count", "po-count-badge", "buy-po-count-badge"].forEach(id => {
         const node = document.getElementById(id);
@@ -18067,7 +17964,7 @@ railFade=rail.animate([{opacity:.84},{opacity:1}],{duration:125,easing:'ease-out
     ].filter(Boolean);
 
     roots.forEach((root) => {
-      root.querySelectorAll('button').forEach((b) => {
+      (root.id==='main-content'?root.querySelector('.tab-view:not(.hidden)')||root:root).querySelectorAll('button').forEach((b) => {
         if (b.id === 'brand-logo-button' || b.id === 'quick-nav-open' || b.getAttribute('role') === 'switch' || b.getAttribute('data-z-lg-cat-chip') === '1' || b.classList.contains('ui-close-btn') || b.classList.contains('v3-compare-chip-close') || b.classList.contains('ui-text-btn')) return;
 
         const tokens = String(b.className || '').split(/\s+/);
@@ -18093,7 +17990,6 @@ railFade=rail.animate([{opacity:.84},{opacity:1}],{duration:125,easing:'ease-out
       });
     });
   }
-  window.__LG_V33_NORM_UI__ = safeNormalizeInteractiveUI;
 
   /* ===================================================================
    * [2] 설정 모달(#z-lg-settings-modal) 통합: 마스터/카테고리/양식/초기화 한곳에 모으기
@@ -18257,11 +18153,6 @@ railFade=rail.animate([{opacity:.84},{opacity:1}],{duration:125,easing:'ease-out
         vendorRow.appendChild(actions);
         supplyStep1.dataset.v33Structured = '1';
       }
-    }
-    const poSupply = document.getElementById('po-sub-supply');
-    if (poSupply) {
-      const dlBtns = Array.from(poSupply.querySelectorAll('button')).filter((b) => String(b.getAttribute('onclick') || '').includes('exportVendorPoToExcel()'));
-      for (let i = 1; i < dlBtns.length; i++) dlBtns[i].classList.add('v31-hidden');
     }
     const poPurchase = document.getElementById('po-sub-purchase');
     if (poPurchase) {
@@ -20514,7 +20405,6 @@ railFade=rail.animate([{opacity:.84},{opacity:1}],{duration:125,easing:'ease-out
   'use strict';
 
   // v3.3의 구 버튼 정규화가 클릭마다 data-z-lg-primary를 다시 붙여 깜빡이는 현상 차단
-  window.__LG_V33_NORM_UI__ = function () {};
 
   function stripStaleLegacyAttrs() {
     document.querySelectorAll('.v48-droplet-pill > button, .v41-seg-pill > button, .v41-nd-seg-capsule > button, .v43-vendor-cat-row > button, #z-lg-rail-nav > button').forEach((btn) => {
@@ -21283,20 +21173,20 @@ html:root body #z-lg-rail #bd-theme-switch button svg *{stroke:currentColor!impo
 </style>
 <dialog id="quoteSheet" aria-labelledby="quoteHead">
 <form id="quoteForm">
-<div class="qline"><strong id="quoteHead" style="font-size:19px">공급 견적서 PDF</strong><button type="button" onclick="this.closest('dialog').close()">닫기</button></div>
-<div class="qline"><label>견적일<input required type="date" id="quoteDay"></label><label style="flex:1">받는 분<input required maxlength="65" id="quoteTo" placeholder="거래처 또는 수신인"></label></div>
-<p id="quoteTotals" style="margin:14px 0 4px;font-weight:700"></p>
-<small>현재 공급가와 수량을 적용합니다. 매입가와 마진은 표시하지 않습니다.</small>
-<label>비고<textarea id="quoteNote" rows="6" maxlength="1200"></textarea></label>
-<div class="qline"><button type="button" id="quoteRemember">비고 기본값으로 저장</button><small id="quoteMessage" role="status"></small></div>
-<label>회사 정보 · 직인<input type="file" accept="image/png,image/jpeg" id="quoteCompany"></label>
-<small>회사 정보와 직인이 있는 표 이미지를 한 번 등록하면 이 기기에서 재사용합니다.</small>
-<img alt="견적서 회사 정보" id="quoteLogo" hidden>
-<div class="qline" style="margin-top:14px"><small>수신인과 비고를 확인해 주세요.</small><button id="quoteSave">PDF 다운로드</button></div>
+<div class="qbar"><span class="qdots" aria-hidden="true"></span><strong id="quoteHead">공급 견적서 PDF</strong><small>ZalnetDesk</small><button type="button" aria-label="닫기" onclick="this.closest('dialog').close()">✕</button></div>
+<div class="qbody">
+<section><div class="qpair"><label>견적일<input required type="date" id="quoteDay"></label><label>받는 분<input required maxlength="65" id="quoteTo" placeholder="거래처 또는 수신인"></label></div>
+<div class="qline"><strong id="quoteTotals"></strong><small>매입가·마진 제외</small></div></section>
+<section><div class="qline"><label for="quoteNote">비고</label><div class="qtools"><button type="button" id="quoteReset">기본 문구 불러오기</button><button type="button" id="quoteRemember">기본값으로 저장</button></div></div>
+<textarea id="quoteNote" rows="5" maxlength="1200" spellcheck="false"></textarea></section>
+<section class="qcompany"><div><strong>회사 정보 · 직인</strong><small>등록한 이미지는 이 기기에 저장됩니다.</small><button type="button" id="quotePick">이미지 선택</button><input type="file" accept="image/png,image/jpeg" id="quoteCompany" hidden></div>
+<img alt="견적서 회사 정보" id="quoteLogo" hidden></section>
+</div>
+<div class="qbar qbottom"><small id="quoteMessage" role="status">수신인과 비고를 확인해 주세요.</small><button id="quoteSave">PDF 다운로드</button></div>
 </form></dialog><script>
 (function(){
 const el=id=>document.getElementById(id), dialog=el('quoteSheet'),logo=el('quoteLogo'),msg=el('quoteMessage');
-const original='',noteDefault='1. 대금 결제일은 별도 협의합니다.\n2. 재고는 지정된 장소로 전체 재고 납품되며 무료배송 기준입니다.';
+const original='',noteDefault="ㆍ본 견적은 대량 구매 시에만 적용되며, 발행일로부터 7일간 유효합니다.\nㆍ제품 상태 : 미사용 정품 새 제품\nㆍ보증 조건 : 보이러코리아 공식 A/S 보증 규정 동일 적용\nㆍ결제 조건 : 발주 금액 100% 선입금 확인 후 출고\nㆍ배송 조건 : 지정 물류센터 일괄 납품";
 function read(k,f){try{return localStorage.getItem('beurer_quote_'+k)??f}catch{return f}}
 function remember(k,v){try{localStorage.setItem('beurer_quote_'+k,v);msg.textContent='저장했습니다.'}catch{msg.textContent='저장 공간을 확인하세요.'}}
 function items(){
@@ -21309,11 +21199,14 @@ function items(){
 window.openSupplyPdf=()=>{
  const rows=items();if(!rows.length)return showToast('STEP 2에서 상품을 먼저 선택하세요.','warning');
  el('quoteDay').value=todayStr();el('quoteTo').value=selectedPoVendor||'';
- el('quoteNote').value=read('note',noteDefault);
+ const savedNote=read('note',noteDefault);
+el('quoteNote').value=savedNote==='1. 대금 결제일은 별도 협의합니다.\n2. 재고는 지정된 장소로 전체 재고 납품되며 무료배송 기준입니다.'?noteDefault:savedNote;
  el('quoteTotals').textContent=rows.length+'개 품목 · VAT 포함 '+rows.reduce((n,r)=>n+Number(r[6].replaceAll(',','')),0).toLocaleString()+'원';
- msg.textContent='';const saved=read('company',original);if(saved)logo.src=saved;logo.hidden=!saved;
- dialog.showModal()
+ msg.textContent='수신인과 비고를 확인해 주세요.';const saved=read('company',original);if(saved)logo.src=saved;logo.hidden=!saved;el('quotePick').textContent=saved?'이미지 변경':'이미지 선택';
+ dialog.showModal();dialog.querySelector('.qbody').scrollTop=0
 };
+el('quotePick').onclick=()=>el('quoteCompany').click();
+el('quoteReset').onclick=()=>{el('quoteNote').value=noteDefault;msg.textContent='기본 문구를 불러왔습니다.'};
 el('quoteRemember').onclick=()=>remember('note',el('quoteNote').value);
 el('quoteCompany').onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
@@ -21322,7 +21215,7 @@ el('quoteCompany').onchange=async e=>{
  c.width=Math.min(1200,img.width);c.height=Math.round(c.width*img.height/img.width);
  if(c.height>c.width||c.height<c.width/4)throw Error();
  c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();
- logo.src=c.toDataURL();logo.hidden=false;remember('company',logo.src)
+ logo.src=c.toDataURL();logo.hidden=false;el('quotePick').textContent='이미지 변경';remember('company',logo.src)
  }catch{msg.textContent='가로형 회사 정보 표 이미지를 선택하세요.'}
 };
 function quotePages(rows){
