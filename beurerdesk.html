@@ -1030,7 +1030,7 @@ scheduleReveal();
 setTimeout(reveal, 700);
 })();
 </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>BeurerDesk · 보이러 관리 V4.26</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>BeurerDesk · 보이러 관리 V4.27</title>
   
   
 <style id="local-base">*, ::before, ::after {
@@ -7941,7 +7941,7 @@ html:root #main-content #view-compare #compare-matrix-container tr.diff-highligh
 </style>
 </head><body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col"> <a class="skip-to-content" href="#main-content">본문으로 건너뛰기</a><div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div> <div id="quick-nav-overlay" class="quick-nav-backdrop hidden" aria-hidden="true" onclick="if(event.target===this)closeQuickNav()"><section class="quick-nav-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-nav-title"><div class="quick-nav-search-wrap"><span class="quick-nav-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div class="flex-1 min-w-0"><div id="quick-nav-title" class="text-xs font-bold text-slate-500 mb-0.5">빠른 이동</div><input id="quick-nav-input" class="quick-nav-search" type="text" autocomplete="off" placeholder="화면이나 작업 검색..." aria-label="화면이나 작업 검색" oninput="renderQuickNav()" onkeydown="onQuickNavKeydown(event)"></div><button type="button" onclick="closeQuickNav()" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold" aria-label="빠른 이동 닫기">Esc</button></div><div id="quick-nav-results" class="quick-nav-results" role="listbox" aria-label="이동할 화면"></div><div class="quick-nav-footer"><span>↑ ↓ 이동 · Enter 선택 · Esc 닫기</span><span>화면을 선택하면 관련 검색창으로 이동합니다</span></div></section></div> <div id="custom-modal" onclick="if(event.target===this)closeModal()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4"> <div class="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-2xl border border-slate-100 transform transition-all"> <div class="flex justify-between items-center pb-3 border-b border-slate-100"> <h3 id="modal-title" class="text-lg font-bold text-slate-800">알림</h3> <button onclick="closeModal()" class="ui-close-btn text-slate-400 hover:text-slate-600 rounded-lg"> <i class="fa-solid fa-xmark text-base"></i> </button> </div> <div id="modal-body" class="py-4 text-slate-600 max-h-[75vh] overflow-y-auto"></div> <div id="modal-footer" class="flex justify-end gap-2 pt-3 border-t border-slate-100"> <button onclick="closeModal()" class="px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition">닫기</button> </div> </div> </div> <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 pt-2.5 pb-2.5 space-y-2"> <div class="flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-3"> <button type="button" id="brand-logo-button" disabled aria-hidden="true" title="클릭하여 보이러 로고 이미지 URL 입력/변경" class="group relative h-9 min-w-[60px] px-1.5 rounded-xl bg-transparent border-0 flex items-center justify-center cursor-pointer transition overflow-hidden"> <img id="brand-logo-img" src="" alt="Beurer Logo" class="max-h-7 max-w-[120px] object-contain hidden"> <span id="brand-logo-fallback" class="text-beurer-500 font-extrabold text-xl tracking-tight px-1">beurer</span> <div class="absolute inset-0 bg-slate-900/75 opacity-0 group-hover:opacity-100 rounded-xl flex items-center justify-center text-white text-[10px] font-bold transition"> <i class="fa-solid fa-link mr-1"></i>로고 URL
 </div> </button> <div> <div class="flex items-center gap-2 flex-wrap"> <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900">보이러 상품·물류 통합 관리 허브</h1> <span class="bg-gradient-to-r from-slate-900 to-indigo-950 text-amber-400 text-[11px] px-2 py-0.5 rounded-full font-extrabold tracking-wide shadow-sm border border-slate-700">
-V4.26
+V4.27
 </span>  </div> </div> </div> <div class="flex flex-wrap items-center gap-1.5"> <button type="button" id="quick-nav-open" onclick="openQuickNav()" class="quick-nav-trigger ui-header-control bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-extrabold transition" title="빠른 화면 이동 (Ctrl+K)" aria-haspopup="dialog" aria-controls="quick-nav-overlay"><i class="fa-solid fa-wand-magic-sparkles"></i></button> <div class="ui-header-control bg-amber-50/90 border border-amber-200 shadow-2xs" title="최종 작성일자를 클릭하여 직접 수정할 수 있습니다"> <i class="fa-regular fa-calendar-check text-amber-600 text-xs"></i> <span class="text-[11px] font-bold text-amber-900 whitespace-nowrap">최종 작성일:</span> <input type="date" id="header-last-updated-input" onchange="saveLastUpdatedDate(this.value)"
 class="bg-white border border-amber-300 font-extrabold text-slate-900 focus:outline-none focus:border-amber-500 cursor-pointer"> </div> <button onclick="openOrderHistoryModal()" title="최근 발주 내역 조회 및 다시 불러오기" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold transition shadow-2xs"> <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> 발주이력
 </button> <button onclick="exportJsonData()" title="전체 데이터 JSON 백업 다운로드" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold transition shadow-2xs"> <i class="fa-solid fa-file-arrow-down"></i> 백업
@@ -8051,7 +8051,7 @@ class="w-full pl-8 pr-7 py-1 bg-slate-50 border border-slate-200 rounded-lg text
 상세 주문 건별 내역 목록 (BOM 매칭 상품명 적용)
 </h3> <span id="sales-records-total-label" class="ui-status-pill font-bold text-slate-600 bg-white border border-slate-200">조회 0건</span> </div> <div class="flex items-center gap-2"> <span class="text-xs text-slate-500">페이지당:</span> <select id="sales-records-page-size" onchange="changeSalesPageSize(this.value)" class="ui-toolbar-select bg-white border border-slate-200 font-bold text-slate-700"> <option value="25">25건씩</option> <option value="50">50건씩</option> <option value="100">100건씩</option> </select> </div> </div> <div class="overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100 text-[11px] font-bold text-slate-600 uppercase border-b border-slate-200"> <th class="py-3 px-3 text-center w-12">No.</th> <th onclick="toggleSalesRecordsSort('date')" class="sortable-th py-3 px-3" title="클릭하여 주문일시순 정렬"> <div class="flex items-center gap-1"><span>주문일시</span> <span id="sales-records-sort-date" class="text-indigo-600"><i class="fa-solid fa-sort-up"></i></span></div> </th> <th class="py-3 px-3">주문번호</th> <th class="py-3 px-3">BOM 코드</th> <th class="py-3 px-3">품목코드</th> <th class="py-3 px-4">상품명 (BOM매칭 / 파일품목명)</th> <th class="py-3 px-2 text-center">주문/출고</th> <th onclick="toggleSalesRecordsSort('sales')" class="sortable-th py-3 px-3 text-right bg-indigo-50/60 hover:bg-indigo-100/80 text-indigo-950 font-extrabold border-l border-indigo-100 whitespace-nowrap" title="클릭하여 순매출액 높은순/낮은순 정렬"> <div class="flex items-center justify-end gap-1"><span>순매출액 (VAT포함)</span> <span id="sales-records-sort-sales" class="text-slate-400"><i class="fa-solid fa-sort"></i></span></div> </th> <th class="py-3 px-3 text-center">배송구분 / 배송방법</th> <th class="py-3 px-3 text-center">주문상태</th> </tr> </thead> <tbody id="sales-records-table-body" class="divide-y divide-slate-100 text-xs"></tbody> </table> </div> <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs"> <div id="sales-pagination-info" class="text-slate-500">1 - 25 of 0 건</div> <div class="flex items-center gap-1.5"> <button type="button" onclick="goToSalesPage(salesCurrentPage - 1)" id="btn-sales-prev-page" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed"> <i class="fa-solid fa-chevron-left"></i> 이전
 </button> <span id="sales-page-num" class="ui-toolbar-control bg-white border border-slate-200 font-bold text-slate-900">1 / 1</span> <button type="button" onclick="goToSalesPage(salesCurrentPage + 1)" id="btn-sales-next-page" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
-다음 <i class="fa-solid fa-chevron-right"></i> </button> </div> </div> </div> </div> </div> </div> <div id="view-po" class="tab-view hidden space-y-4"> <div class="bg-white px-4 py-2 rounded-2xl border-2 border-violet-200 shadow-sm flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-2 flex-wrap"> <span class="ui-status-pill bg-violet-700 text-white font-extrabold shadow-2xs"> <i class="fa-solid fa-file-invoice"></i> 매입/공급 발주서 통합 허브 V4.26
+다음 <i class="fa-solid fa-chevron-right"></i> </button> </div> </div> </div> </div> </div> </div> <div id="view-po" class="tab-view hidden space-y-4"> <div class="bg-white px-4 py-2 rounded-2xl border-2 border-violet-200 shadow-sm flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-2 flex-wrap"> <span class="ui-status-pill bg-violet-700 text-white font-extrabold shadow-2xs"> <i class="fa-solid fa-file-invoice"></i> 매입/공급 발주서 통합 허브 V4.27
 </span> <div class="ui-subtab-group bg-slate-100"> <button type="button" onclick="switchPoSubTab('supply')" id="po-subtab-btn-supply" class="font-extrabold transition bg-violet-600 text-white shadow-2xs"> <i class="fa-solid fa-truck-field"></i> 공급 발주서 작성하기
 </button> <button type="button" onclick="switchPoSubTab('purchase')" id="po-subtab-btn-purchase" class="font-extrabold transition text-slate-600 hover:text-slate-900"> <i class="fa-solid fa-boxes-packing"></i> 매입 발주서 작성하기
 <span id="buy-po-count-badge" class="bg-teal-600 text-white text-[9.5px] px-1.5 py-0.2 rounded-full">0</span> </button> </div> </div> <div class="flex items-center gap-1.5"> <button type="button" onclick="openVendorDirectoryModal()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-extrabold transition"> <i class="fa-solid fa-building-user text-indigo-600"></i> 거래처 목록·구분(일반/공구/폐쇄몰) 관리
@@ -8077,9 +8077,9 @@ placeholder="제품명 일부, 품목코드 검색..."
 class="w-full pl-8 pr-7 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:outline-none focus:border-violet-500"> <button type="button" onclick="clearSearchInputWithAc('po-picker-search', 'po-ac-list', () => renderPoProductPicker())" class="ui-close-btn absolute right-1 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"> <i class="fa-solid fa-circle-xmark"></i> </button> <div id="po-ac-list" class="autocomplete-dropdown hidden"></div> </div> </div> <div id="po-product-picker-list" class="space-y-2 max-h-[720px] overflow-y-auto pr-1"></div> </div> <div id="po-step3-panel" class="lg:col-span-8 bg-white rounded-2xl border border-violet-200 shadow-sm overflow-hidden transition-all"> <div class="px-4 py-3 bg-violet-50/70 border-b border-violet-200 flex flex-wrap items-center justify-between gap-2.5"> <div> <div class="flex items-center gap-2 flex-wrap"> <button type="button" onclick="togglePoStep2()" id="btn-expand-po-step2" class="hidden bg-slate-900 hover:bg-slate-800 text-white font-bold transition shadow-2xs"> <i class="fa-solid fa-angles-right"></i> <span>STEP 2 제품선택 창 펼치기</span> </button> <span class="ui-status-pill bg-violet-600 text-white font-extrabold">STEP 3</span> <h3 class="text-sm sm:text-base font-bold text-slate-900">
 발주 내역 · <span id="po-active-vendor-label" class="text-violet-700 underline">미지정 (전체)</span> </h3> </div> <p class="text-[11px] text-slate-500 mt-0.5">적용 매입가(일반/공구/폐쇄몰)를 선택하거나 <strong>숫자 입력창에 임의 매입가(VAT별도)를 직접 입력</strong>할 수 있습니다.</p> </div> <div class="flex flex-wrap items-center gap-1.5" id="po-document-actions"><button type="button" onclick="copyVendorQuoteToClipboard()" class="po-wb-btn" title="고객 전달용 견적서 복사 (매입가·마진 제외)"><i class="fa-regular fa-copy"></i> 견적서 복사</button><button type="button" onclick="exportVendorQuoteExcel()" class="po-wb-btn" title="고객 전달용 견적서 엑셀 다운로드 (매입가·마진 제외)"><i class="fa-solid fa-file-invoice-dollar"></i> 견적서 엑셀</button><button type="button" class="po-wb-btn" onclick="openSupplyPdf()"><i class="fa-solid fa-file-pdf"></i> 견적서 PDF</button><button onclick="exportVendorPoInternalExcel()" class="po-wb-btn" title="매입가·공급가·마진율이 모두 포함된 내부 정산용 엑셀 다운로드"> <i class="fa-solid fa-table-list text-indigo-600"></i> 단가·마진 포함 내부용 엑셀
 
-</button> </div> </div> <div class="overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100/90 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase"> <th class="py-3 px-2.5 text-center w-10">순번</th> <th class="py-3 px-3">품목코드 / 품목명 (엑셀 출력 1·2)</th> <th class="py-3 px-3 bg-slate-100 text-slate-900 border-l border-slate-200">① 일반 매입가 (기준 고정)</th> <th class="py-3 px-3 bg-sky-50/60 text-sky-950 border-l border-sky-100">② 적용 매입가 (선택 또는 임의입력)</th> <th class="py-3 px-3 bg-indigo-50/60 text-indigo-950 border-l border-indigo-100">지정 거래처 공급가 (비고별 선택·VAT포함)</th> <th class="py-3 px-3 text-right bg-emerald-50/60 text-emerald-950 border-l border-emerald-100">단품 마진액 (마진율)</th> <th class="py-3 px-3 text-right bg-violet-50/70 text-violet-950 border-l border-violet-200">발주 수량 (엑셀 출력 3)</th> <th class="py-3 px-2 text-center w-10">제외</th> </tr> </thead> <tbody id="po-cart-table-body" class="divide-y divide-slate-200 text-sm"></tbody> </table> </div> <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"> <div id="po-summary-stats" class="font-bold text-slate-700 leading-relaxed">선택 품목: 0종 | 총 발주 수량: 0개</div> <div class="text-slate-400 whitespace-nowrap">파일명 예시: <span id="po-filename-preview" class="font-mono text-slate-600">보이러_발주서_거래처_2026-10-29.xlsx</span></div> </div> </div> </div> </div> <div id="po-sub-purchase" class="hidden space-y-3.5"> <div class="bg-gradient-to-r from-teal-900 via-emerald-800 to-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-2"> <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">V4.26 매입발주</span> <h2 class="text-sm sm:text-base font-bold flex items-center gap-1.5"> <i class="fa-solid fa-file-excel text-emerald-300"></i> <span>매입 발주서 작성하기</span> <i class="fa-regular fa-circle-question text-emerald-200 text-xs"></i> </h2>  </div> <div class="flex flex-wrap items-center gap-1.5"> <button type="button" onclick="downloadBuyPoOrderTemplate()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold transition" title="매입 발주서 자동취합용 표준 주문서 엑셀 양식 다운로드"> <i class="fa-solid fa-file-lines text-emerald-300"></i> 주문서 양식
+</button> </div> </div> <div class="overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100/90 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase"> <th class="py-3 px-2.5 text-center w-10">순번</th> <th class="py-3 px-3">품목코드 / 품목명 (엑셀 출력 1·2)</th> <th class="py-3 px-3 bg-slate-100 text-slate-900 border-l border-slate-200">① 일반 매입가 (기준 고정)</th> <th class="py-3 px-3 bg-sky-50/60 text-sky-950 border-l border-sky-100">② 적용 매입가 (선택 또는 임의입력)</th> <th class="py-3 px-3 bg-indigo-50/60 text-indigo-950 border-l border-indigo-100">지정 거래처 공급가 (비고별 선택·VAT포함)</th> <th class="py-3 px-3 text-right bg-emerald-50/60 text-emerald-950 border-l border-emerald-100">단품 마진액 (마진율)</th> <th class="py-3 px-3 text-right bg-violet-50/70 text-violet-950 border-l border-violet-200">발주 수량 (엑셀 출력 3)</th> <th class="py-3 px-2 text-center w-10">제외</th> </tr> </thead> <tbody id="po-cart-table-body" class="divide-y divide-slate-200 text-sm"></tbody> </table> </div> <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"> <div id="po-summary-stats" class="font-bold text-slate-700 leading-relaxed">선택 품목: 0종 | 총 발주 수량: 0개</div> <div class="text-slate-400 whitespace-nowrap">파일명 예시: <span id="po-filename-preview" class="font-mono text-slate-600">보이러_발주서_거래처_2026-10-29.xlsx</span></div> </div> </div> </div> </div> <div id="po-sub-purchase" class="hidden space-y-3.5"> <div class="bg-gradient-to-r from-teal-900 via-emerald-800 to-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-2.5"> <div class="flex items-center gap-2"> <span class="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-0.5 rounded-full">V4.27 매입발주</span> <h2 class="text-sm sm:text-base font-bold flex items-center gap-1.5"> <i class="fa-solid fa-file-excel text-emerald-300"></i> <span>매입 발주서 작성하기</span> <i class="fa-regular fa-circle-question text-emerald-200 text-xs"></i> </h2>  </div> <div class="flex flex-wrap items-center gap-1.5"> <button type="button" onclick="downloadBuyPoOrderTemplate()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold transition" title="매입 발주서 자동취합용 표준 주문서 엑셀 양식 다운로드"> <i class="fa-solid fa-file-lines text-emerald-300"></i> 주문서 양식
 </button> <label for="buy-po-excel-input" class="buy-po-upload-action" tabindex="0" role="button" title="선택 거래처와 채널 주문을 자동 취합합니다" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('buy-po-excel-input').click();}"> <i class="fa-solid fa-file-arrow-up"></i> 주문서 엑셀 업로드
-<input type="file" id="buy-po-excel-input" accept=".xlsx,.xls,.csv" multiple onchange="handleBuyPoOrderExcelUpload(event)" class="hidden"> </label> <button type="button" onclick="openUnmatchedStashModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold transition"> <i class="fa-solid fa-box-archive text-amber-300"></i> 미매칭 보관함
+<input type="file" id="buy-po-excel-input" accept=".xlsx,.xls,.csv" multiple onchange="handleBuyPoOrderExcelUpload(event)" class="hidden"> </label> <button type="button" id="buy-po-paste-btn" onclick="openBuyPoPasteModal()" class="font-bold transition"><i class="fa-solid fa-paste"></i> 엑셀 표 붙여넣기</button> <button type="button" onclick="openUnmatchedStashModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold transition"> <i class="fa-solid fa-box-archive text-amber-300"></i> 미매칭 보관함
 <span id="unmatched-stash-badge" class="bg-rose-500 text-white text-[9.5px] px-1.5 py-0.2 rounded-full font-extrabold">0</span> </button> <button type="button" onclick="confirmResetAction('buyPoAll')" class="bg-rose-500 hover:bg-rose-600 text-white font-bold shadow-2xs transition"> <i class="fa-solid fa-rotate-left"></i> 초기화
 </button> <button type="button" onclick="exportBuyPoMultiSheetExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-2xs transition"> <i class="fa-solid fa-file-arrow-down"></i> 매입 발주서 다운로드 (1.총계 / 2.소계)
 </button> </div> </div> <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-teal-200 shadow-sm space-y-2.5"> <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3"> <div class="flex flex-wrap items-center gap-2"> <span class="ui-status-pill bg-teal-700 text-white font-extrabold">STEP 1</span> <h3 class="text-sm font-bold text-slate-900">매입 발주서 적용 채널 단가 선택</h3> <div class="ui-subtab-group bg-slate-100 border border-slate-200 flex-wrap"> <button type="button" id="buy-ch-btn-ndelivery" onclick="setBuyPoChannelPriceType('NDELIVERY')" class="font-extrabold transition bg-teal-600 text-white shadow-2xs">
@@ -8104,8 +8104,8 @@ class="w-full pl-8 pr-7 py-1 bg-slate-50 border border-slate-200 rounded-lg text
 </button> <button type="button" id="buy-view-btn-subtotal" onclick="switchBuyPoTablePreview('subtotal')" class="font-extrabold text-slate-600 hover:text-slate-900">
 2번 시트: 거래처별 소계 (6열 · 거래처 추가/편집)
 </button> </div> </div> <div id="buy-po-preview-summary-wrap" class="px-4 overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold text-slate-700 uppercase"> <th class="py-3 px-3">1. 품목코드</th> <th class="py-3 px-3">2. 품명</th> <th class="py-3 px-3 text-right bg-slate-200/70 text-slate-900 border-l border-slate-300">3. 원공급가 (일반매입가·고정)</th> <th class="py-3 px-3 text-right bg-teal-50 text-teal-950 border-l border-teal-200" id="buy-summary-th-channel">4. 적용 매입가 (임의수정 가능)</th> <th class="py-3 px-3 text-right bg-amber-50/70 text-amber-950 border-l border-amber-200">5. 총 수량 (최근7일 판매참고)</th> <th class="py-3 px-2.5 text-center w-24">거래처추가/삭제</th> </tr> </thead> <tbody id="buy-po-summary-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody> </table> </div> <div id="buy-po-preview-subtotal-wrap" class="hidden px-4 overflow-x-auto"> <table class="w-full text-left border-collapse"> <thead> <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-extrabold text-slate-700 uppercase"> <th class="py-3 px-3 bg-indigo-50/70 text-indigo-950">1. 거래처 (빈칸 직접입력 및 +거래처 행 추가)</th> <th class="py-3 px-3">2. 품목코드</th> <th class="py-3 px-3">3. 품명</th> <th class="py-3 px-3 text-right bg-slate-200/70 text-slate-900 border-l border-slate-300">4. 원공급가 (일반매입가)</th> <th class="py-3 px-3 text-right bg-teal-50 text-teal-950 border-l border-teal-200" id="buy-subtotal-th-channel">5. 적용 매입가 (임의수정 가능)</th> <th class="py-3 px-3 text-right bg-amber-50/70 text-amber-950 border-l border-amber-200">6. 수량</th> <th class="py-3 px-2.5 text-center w-20">추가/삭제</th> </tr> </thead> <tbody id="buy-po-subtotal-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody> </table> </div> <div class="mx-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs"> <div id="buy-po-summary-stats" class="font-bold text-slate-700">총계 품목: 0종 | 소계 행수: 0건 | 총 발주 수량: 0개</div> <div class="flex items-center gap-2"> <span class="text-[11px] text-slate-400 mr-1">파일명: <strong id="buy-po-filename-preview" class="font-mono text-teal-800">보이러_매입발주서_N배송_20261029.xlsx</strong></span> <button type="button" onclick="exportBuyPoMultiSheetExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-2xs transition"> <i class="fa-solid fa-file-arrow-down"></i> 1번시트(총계)·2번시트(소계) 엑셀 다운로드
-</button> </div> </div> </div> </div> </div> </div> </main> <footer class="bg-white border-t border-slate-200 mt-8 py-4"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2"> <div class="flex items-center gap-2"> <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-400 font-bold text-[11px]">V4.26</span> <span>© Beurer Korea Product, E-Commerce Price & N-Delivery Integrated Fulfillment System V4.26. 브라우저 자동 저장(LocalStorage) 및 엑셀/JSON 연동 지원.</span> </div> <div class="flex items-center gap-4"> <span>공식 수입원: (주)보이러코리아</span> <span>A/S 문의: 02-515-0117</span> </div> </div> </footer>
-<script>const APP_VERSION='V4.26';
+</button> </div> </div> </div> </div> </div> </div> </main> <footer class="bg-white border-t border-slate-200 mt-8 py-4"> <div class="max-w-[1600px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2"> <div class="flex items-center gap-2"> <span class="px-2 py-0.5 rounded bg-slate-800 text-amber-400 font-bold text-[11px]">V4.27</span> <span>© Beurer Korea Product, E-Commerce Price & N-Delivery Integrated Fulfillment System V4.27. 브라우저 자동 저장(LocalStorage) 및 엑셀/JSON 연동 지원.</span> </div> <div class="flex items-center gap-4"> <span>공식 수입원: (주)보이러코리아</span> <span>A/S 문의: 02-515-0117</span> </div> </div> </footer>
+<script>const APP_VERSION='V4.27';
 const STORAGE_KEY_PRODUCTS='beurer_pms_products_v3_2';
 /* LG_V42_PRODS_GETTER */ window.__getLiveProducts=function(){try{return Array.isArray(products)?products:[];}catch(_){return [];}};
 const STORAGE_KEY_CATEGORIES='beurer_pms_categories_v3_2';
@@ -10583,7 +10583,7 @@ const bodyHtml=`
 <div class="pt-3 border-t border-slate-200 flex items-center justify-between bg-rose-50/70 p-3.5 rounded-xl border border-rose-200 gap-2">
 <div>
 <strong class="text-xs font-extrabold text-rose-900 block"><i class="fa-solid fa-triangle-exclamation mr-1"></i>전체 시스템 통합 초기화 (Factory Reset)</strong>
-<span class="text-[11px] text-rose-700">모든 탭의 자료를 완전히 비우고 V4.26 초기 빈 상태로 한 번에 초기화합니다.</span>
+<span class="text-[11px] text-rose-700">모든 탭의 자료를 완전히 비우고 V4.27 초기 빈 상태로 한 번에 초기화합니다.</span>
 </div>
 <button onclick="confirmResetAction('factoryReset')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold shadow-2xs whitespace-nowrap"><i class="fa-solid fa-triangle-exclamation"></i> 전체 통합 초기화 실행</button>
 </div>
@@ -10682,7 +10682,7 @@ onConfirm:`resetSyncedSalesQtyForScope('${escJs(extraParam)}');`
 },
 factoryReset:{
 title:'⚠️ 전체 시스템 통합 초기화 (Factory Reset) 최종 확인',
-desc:`등록된 모든 상품(<strong>${products.length}종</strong>), N배송 재고/납품 설정, 누적 매출 데이터(<strong>${(salesRecords||[]).length.toLocaleString()}건</strong>), 거래처 및 발주 내역을 <strong>모두 완전히 삭제하고 V4.26 초기 상태로 되돌리시겠습니까?</strong>`,
+desc:`등록된 모든 상품(<strong>${products.length}종</strong>), N배송 재고/납품 설정, 누적 매출 데이터(<strong>${(salesRecords||[]).length.toLocaleString()}건</strong>), 거래처 및 발주 내역을 <strong>모두 완전히 삭제하고 V4.27 초기 상태로 되돌리시겠습니까?</strong>`,
 keepNote:'이 작업은 되돌릴 수 없습니다! 반드시 필요 시 상단 [백업] 버튼으로 JSON 백업 파일을 먼저 저장해 주세요.',
 btnText:'네, 시스템 전체를 완전히 초기화합니다',
 onConfirm:`executeResetData();`
@@ -14502,9 +14502,38 @@ statsEl.innerHTML=`
 `;
 }
 }
+function openBuyPoPasteModal(){
+ openModal('매입 주문서 표 붙여넣기',
+ '<p class="text-sm mb-3">엑셀에서 열 제목과 주문 행을 함께 복사하고 아래에 붙여넣으세요.</p>'+
+ '<label for="buy-po-paste-area" class="block text-xs font-bold mb-2">품목코드 또는 품명과 수량이 필요합니다. 거래처는 선택 사항입니다.</label>'+
+ '<textarea id="buy-po-paste-area" rows="10" spellcheck="false" wrap="off" class="w-full p-3 border border-slate-300 rounded-xl font-mono text-xs" style="height:clamp(132px,32vh,300px);resize:vertical;tab-size:14" placeholder="거래처&#9;품목코드&#9;품명&#9;수량"></textarea>'+
+ '<p class="text-xs mt-2">거래처별로 같은 품목의 수량을 합산합니다. 매칭된 품목이 있으면 기존 매입 발주 목록을 교체하고, 미매칭 품목은 보관함에 저장합니다.</p>'+
+ '<p id="buy-po-paste-error" role="alert" class="text-sm font-bold mt-2 text-rose-600"></p>',
+ '<button type="button" onclick="closeModal()" class="bg-slate-100 text-slate-700 font-bold">취소</button><button type="button" onclick="importBuyPoPaste()" class="bg-emerald-600 text-white font-bold">주문서 반영</button>');
+ const area=document.getElementById('buy-po-paste-area');
+ area.oninput=()=>document.getElementById('buy-po-paste-error').textContent='';
+ area.focus();
+}
+function importBuyPoPaste(){
+ const area=document.getElementById('buy-po-paste-area');
+ const fail=msg=>{document.getElementById('buy-po-paste-error').textContent=msg;area.focus()};
+ const value=area.value.replace(/^\uFEFF/,'');
+ if(!value.trim())return fail('먼저 엑셀 표를 붙여넣어 주세요.');
+ let rows;
+ try{
+  const wb=XLSX.read(value,{type:'string',raw:true,FS:value.includes('\t')?'\t':','});
+  rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});
+ }catch(err){return fail('표를 읽지 못했습니다. 엑셀에서 셀 범위를 다시 복사해 주세요.')}
+ if(rows.length<2)return fail('열 제목과 주문 데이터를 함께 붙여넣어 주세요.');
+ processBuyPoOrders([],rows,fail);
+}
 function handleBuyPoOrderExcelUpload(event){
-const files=Array.from(event.target.files||[]);
-if(files.length===0)return;
+ const files=Array.from(event.target.files||[]);
+ if(!files.length)return;
+ event.target.value='';
+ processBuyPoOrders(files);
+}
+function processBuyPoOrders(files,pastedRows,fail){
 syncVendorDirectoryFromProducts();
 let processedFiles=0;
 let matchedRowsCount=0;
@@ -14514,14 +14543,7 @@ const newEntriesMap=new Map();
 const newlyUnmatchedList=[];
 const detectedVendorsSet=new Set();
 const rawVendorCounts=new Map();
-files.forEach(file=>{
-const reader=new FileReader();
-reader.onload=function(e){
-try{
-const wb=XLSX.read(new Uint8Array(e.target.result),{ type:'array'});
-wb.SheetNames.forEach(sheetName=>{
-const sheet=wb.Sheets[sheetName];
-const rawRows=XLSX.utils.sheet_to_json(sheet,{defval:'',header:1});
+function collectSheet(rawRows){
 if(!rawRows||rawRows.length<2)return;
 let headerIdx=-1;
 for(let i=0;i<Math.min(25,rawRows.length);i++){
@@ -14571,6 +14593,10 @@ h.includes('총수량')||h==='qty'||h.includes('수량')
 qtyCols.push(idx);
 }
 });
+if(pastedRows){
+ if(!codeCols.length&&!nameCols.length)return fail('품목코드 또는 품명 열을 확인해 주세요.');
+ if(!qtyCols.length)return fail('수량 열을 포함해 주세요.');
+}
 if(codeCols.length===0&&nameCols.length===0&&headers.length >= 2){
 codeCols.push(0);
 nameCols.push(1);
@@ -14695,12 +14721,8 @@ unmatchedSkuStash.unshift(stashItem);
 newlyUnmatchedList.push(stashItem);
 }
 }
-});
-}catch(err){
-console.error(err);
 }
-processedFiles++;
-if(processedFiles===files.length){
+function finishOrders(){
 if(newEntriesMap.size>0){
 buyPoEntries=[];
 newEntriesMap.forEach(val=>{
@@ -14751,7 +14773,10 @@ if(skippedZeroPriceCount>0)extraNotes.push(`${getBuyPoChannelConfig().shortLabel
 if(skippedNegativeOrZeroCount>0)extraNotes.push(`음수/0수량 ${skippedNegativeOrZeroCount}건 제외`);
 if(unmatchedRowsCount>0)extraNotes.push(`미매칭 품목 ${unmatchedRowsCount}건 보관함 저장`);
 const noteStr=extraNotes.length>0?` (${extraNotes.join(" · ")})`: "";
-if(visibleEntries.length>0){
+if(pastedRows&&!matchedRowsCount){
+ openUnmatchedStashModal();
+ showToast('매칭된 품목이 없어 기존 발주 목록은 유지했습니다. 미매칭 '+unmatchedRowsCount+'건을 보관함에 저장했습니다.','warning');
+}else if(visibleEntries.length>0){
   showToast(`엑셀 거래처 매칭 취합 완료! (인식 거래처 ${vendorCount}곳 · 취합 ${visibleEntries.length}건 / 총 ${visibleQtySum.toLocaleString()}개)${noteStr}`);
 }else if(skippedZeroPriceCount>0){
   showToast(`선택한 거래처의 매칭 품목 ${skippedZeroPriceCount}건이 모두 [${getBuyPoChannelConfig().shortLabel} 매입가 0원(미등록)] 상태라 취합에서 제외되었습니다.`,"warning");
@@ -14763,10 +14788,34 @@ if(visibleEntries.length>0){
 }
 if(aliasProposals.length>0)openVendorAliasSuggestionModal(aliasProposals);
 }
+if(pastedRows){
+ collectSheet(pastedRows);
+ if(!matchedRowsCount&&!unmatchedRowsCount){
+  if(!document.getElementById('buy-po-paste-error').textContent)fail('품목과 1개 이상의 유효한 수량이 있는 주문 행을 확인해 주세요.');
+  return;
+ }
+ closeModal();
+ finishOrders();
+ return;
+}
+files.forEach(file=>{
+const reader=new FileReader();
+reader.onload=function(e){
+try{
+const wb=XLSX.read(new Uint8Array(e.target.result),{ type:'array'});
+wb.SheetNames.forEach(sheetName=>{
+const sheet=wb.Sheets[sheetName];
+const rawRows=XLSX.utils.sheet_to_json(sheet,{defval:'',header:1});
+collectSheet(rawRows);
+});
+}catch(err){
+console.error(err);
+}
+processedFiles++;
+if(processedFiles===files.length)finishOrders();
 };
 reader.readAsArrayBuffer(file);
 });
-event.target.value='';
 }
 function registerAllUnmatchedStashToMaster(){
 if(!unmatchedSkuStash||unmatchedSkuStash.length===0)return;
@@ -15244,7 +15293,7 @@ alertThresholdDays=7;
 closeModal();
 initApp();
 markManagerDirty(false);
-showToast('전체 시스템이 V4.26 초기 상태로 초기화되었습니다.');
+showToast('전체 시스템이 V4.27 초기 상태로 초기화되었습니다.');
 }
 const DEFAULT_N_SALES_RECORDS=[];
 let salesRecords=[];
@@ -17644,7 +17693,7 @@ syncDockResponsivePosition();
         '<div id="z-lg-brand-cluster">' +
           '<div id="z-lg-brand-meta">' +
             '<span id="z-lg-brand-name">Beurer<b>Desk</b></span>' +
-            '<span id="z-lg-brand-ver">V4.26 · LIQUID GLASS</span>' +
+            '<span id="z-lg-brand-ver">V4.27 · LIQUID GLASS</span>' +
           '</div>' +
         '</div>' +
         '<button type="button" id="z-lg-rail-toggle" title="사이드바 접기/펼치기" aria-controls="z-lg-rail-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' +
