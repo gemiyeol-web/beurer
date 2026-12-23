@@ -1,0 +1,316 @@
+
+/* =====================================================================
+ * [1] 파란색 Primary 버튼 -> 모노크롬 그래파이트 리퀴드 글래스 통일
+ * ===================================================================== */
+:root,
+html:not(.theme-dark):not(.dark):not(.zalnet-dark) {
+  --tg-primary-bg: linear-gradient(180deg, rgba(52, 61, 76, 0.92) 0%, rgba(30, 37, 48, 0.96) 100%);
+  --tg-primary-bg-h: linear-gradient(180deg, rgba(64, 75, 93, 0.95) 0%, rgba(39, 48, 62, 0.98) 100%);
+  --tg-primary-bd: rgba(15, 23, 42, 0.36);
+  --tg-primary-shadow: 0 4px 12px rgba(15, 23, 42, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --tg-primary-ink: #ffffff;
+
+  /* 세그먼트 트랙 대비 강화 (활성 탭이 또렷하게 보이도록) */
+  --v42-seg-track: rgba(15, 23, 42, 0.06);
+  --v42-seg-active: #ffffff;
+  --v42-seg-active-bd: rgba(15, 23, 42, 0.12);
+  --v42-seg-active-sh: 0 2px 8px rgba(15, 23, 42, 0.11), inset 0 1px 0 #ffffff;
+
+  /* PNG 제품 이미지 스튜디오 배경 */
+  --v42-png-stage-bg: radial-gradient(circle at 50% 36%, #f8fafc 0%, #eaeff5 100%);
+  --v42-png-stage-bd: rgba(15, 23, 42, 0.08);
+  --v42-png-stage-inset: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --v42-png-shadow: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.13));
+  --v42-png-thumb-shadow: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.12));
+}
+
+html:is(.theme-dark, .dark, .zalnet-dark) {
+  --tg-primary-bg: linear-gradient(180deg, rgba(241, 245, 249, 0.94) 0%, rgba(203, 213, 225, 0.88) 100%);
+  --tg-primary-bg-h: linear-gradient(180deg, #ffffff 0%, rgba(226, 232, 240, 0.94) 100%);
+  --tg-primary-bd: rgba(255, 255, 255, 0.45);
+  --tg-primary-shadow: 0 4px 14px rgba(0, 0, 0, 0.34), inset 0 1px 0 #ffffff;
+  --tg-primary-ink: #0f172a;
+
+  --v42-seg-track: rgba(0, 0, 0, 0.28);
+  --v42-seg-active: rgba(255, 255, 255, 0.20);
+  --v42-seg-active-bd: rgba(255, 255, 255, 0.24);
+  --v42-seg-active-sh: 0 2px 10px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+
+  --v42-png-stage-bg: radial-gradient(circle at 50% 36%, rgba(56, 68, 88, 0.62) 0%, rgba(28, 36, 52, 0.78) 100%);
+  --v42-png-stage-bd: rgba(255, 255, 255, 0.11);
+  --v42-png-stage-inset: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --v42-png-shadow: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.48));
+  --v42-png-thumb-shadow: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.40));
+}
+
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a)[data-v37-role="primary"],
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button[data-v37-role="primary"] {
+  background-color: transparent !important;
+  background-image: var(--tg-primary-bg) !important;
+  border: 1px solid var(--tg-primary-bd) !important;
+  box-shadow: var(--tg-primary-shadow) !important;
+  color: var(--tg-primary-ink) !important;
+  -webkit-text-fill-color: var(--tg-primary-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a)[data-v37-role="primary"]:hover,
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button[data-v37-role="primary"]:hover {
+  background-image: var(--tg-primary-bg-h) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a)[data-v37-role="primary"] :is(i, svg, span),
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button[data-v37-role="primary"] :is(i, svg, span) {
+  color: var(--tg-primary-ink) !important;
+  -webkit-text-fill-color: var(--tg-primary-ink) !important;
+}
+
+/* 카드 선택 하이라이트도 모노크롬 그래파이트 + 은은한 포인트로 통일 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-product-card[data-selected-card="1"] {
+  border: 1.5px solid #475569 !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.11), inset 3.5px 0 0 #334155 !important;
+}
+html:is(.theme-dark, .dark, .zalnet-dark) body #z-lg-stage#z-lg-stage #main-content#main-content .v3-product-card[data-selected-card="1"] {
+  border-color: rgba(226, 232, 240, 0.55) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34), inset 3.5px 0 0 #e2e8f0 !important;
+}
+
+/* =====================================================================
+ * [2] 제품 비교 '전체 카테고리' & '전체 서브 타이틀' 셀렉트 폭 고정 (길이 점프 차단)
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage #main-content#main-content #compare-cat-filter {
+  width: 136px !important;
+  min-width: 136px !important;
+  max-width: 136px !important;
+  flex: 0 0 136px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #compare-subtitle-filter {
+  width: 168px !important;
+  min-width: 168px !important;
+  max-width: 168px !important;
+  flex: 0 0 168px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* =====================================================================
+ * [3] 제품 이미지 커졌다 작아짐 차단 + PNG용 스튜디오 배경 & 고정 규격
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage #main-content#main-content [data-z-lg-img-frame="1"],
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-img-white-box,
+html body #z-lg-stage#z-lg-stage #main-content#main-content [data-z-lg-img-frame="1"] img,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-img-white-box img,
+html body #z-lg-stage#z-lg-stage #main-content#main-content img.v3-img-self-white,
+html body #z-lg-stage#z-lg-stage #main-content#main-content #preview-thumb-img {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* 스튜디오 배경 프레임 (PNG 투명 배경과 자연스럽게 어우러지는 소프트 쿨그레이/다크슬레이트) */
+html body #z-lg-stage#z-lg-stage #main-content#main-content [data-z-lg-img-frame="1"],
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-img-white-box {
+  background: var(--v42-png-stage-bg) !important;
+  background-color: transparent !important;
+  border: 1px solid var(--v42-png-stage-bd) !important;
+  box-shadow: var(--v42-png-stage-inset) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+/* <img> 자체 배경 투명화 -> PNG 누끼 완전 호환 + 스튜디오 입체 그림자 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content [data-z-lg-img-frame="1"] img,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-img-white-box img,
+html body #z-lg-stage#z-lg-stage #main-content#main-content #preview-thumb-img {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  object-fit: contain !important;
+  filter: var(--v42-png-shadow) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content img.v3-img-self-white {
+  background: var(--v42-png-stage-bg) !important;
+  background-color: transparent !important;
+  border: 1px solid var(--v42-png-stage-bd) !important;
+  border-radius: 10px !important;
+  padding: 4px !important;
+  object-fit: contain !important;
+  filter: var(--v42-png-thumb-shadow) !important;
+  box-sizing: border-box !important;
+}
+
+/* 영역별 고정 치수 (동적 large/thumb 패딩 전환으로 인한 크기 점프 원천 봉쇄) */
+/* 3-A. 제품 비교표 헤더 제품 이미지 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content #compare-matrix-container thead th [data-z-lg-img-frame="1"],
+html body #z-lg-stage#z-lg-stage #main-content#main-content #compare-matrix-container thead th .v3-img-white-box {
+  width: 126px !important;
+  height: 112px !important;
+  min-width: 126px !important;
+  min-height: 112px !important;
+  padding: 8px !important;
+  border-radius: 14px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #compare-matrix-container thead th [data-z-lg-img-frame="1"] img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 110px !important;
+  max-height: 96px !important;
+}
+/* 3-B. 상품 뷰어 상세 대형 이미지 (더 크게, 흔들림 없이 고정) */
+html body #z-lg-stage#z-lg-stage #main-content#main-content #viewer-detail-panel [data-z-lg-img-frame="1"] {
+  min-height: 232px !important;
+  padding: 14px !important;
+  border-radius: 16px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #viewer-detail-panel [data-z-lg-img-frame="1"] img {
+  width: 100% !important;
+  height: 204px !important;
+  max-height: 204px !important;
+}
+/* 3-C. 상품 관리 에디터 대표 이미지 미리보기 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content #manager-editor-container [data-z-lg-img-frame="1"] {
+  height: 164px !important;
+  min-height: 164px !important;
+  padding: 10px !important;
+  border-radius: 14px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #manager-editor-container #preview-thumb-img {
+  width: 100% !important;
+  height: 144px !important;
+  max-height: 144px !important;
+}
+/* 3-D. 좌측 제품 카드 썸네일 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-product-card [data-z-lg-img-frame="1"] {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  padding: 4px !important;
+  border-radius: 10px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-product-card [data-z-lg-img-frame="1"] img {
+  width: 100% !important;
+  height: 100% !important;
+  filter: var(--v42-png-thumb-shadow) !important;
+}
+
+/* =====================================================================
+ * [4] N배송 관리 세그먼트 캡슐 (1번 재고관리 / 2번 납품관리) 활성 대비 보강
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-seg-capsule,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-seg-pill {
+  background-color: var(--v42-seg-track) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-surface-bd) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-seg-capsule > button[data-z-lg-sub-active="1"],
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-seg-pill > button[data-v37-role="active"] {
+  background: var(--v42-seg-active) !important;
+  border: 1px solid var(--v42-seg-active-bd) !important;
+  box-shadow: var(--v42-seg-active-sh) !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+
+/* =====================================================================
+ * [5 & 6] 숨기기 버그(5-ID 명시도 충돌) 해결 + STEP 2/3 간격 & 여백 완전 정비
+ * ===================================================================== */
+/* [핵심 버그 수정] .hidden 이 붙은 STEP 2 패널을 확실하게 숨김 (기존 5-ID display:flex 덮어쓰기 해제) */
+html body #z-lg-stage#z-lg-stage #main-content#main-content #po-step2-panel.hidden,
+html body #z-lg-stage#z-lg-stage #main-content#main-content #buy-po-step2-panel.hidden {
+  display: none !important;
+}
+
+/* STEP 2 + STEP 3 그리드: 깔끔한 16px 간격 & 모든 직계 자식 마진 초기화 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid {
+  display: grid !important;
+  gap: 16px !important;
+  column-gap: 16px !important;
+  row-gap: 16px !important;
+  align-items: start !important;
+  margin-top: 14px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid > * {
+  margin: 0 !important;
+}
+/* STEP 2가 숨겨졌을 때 STEP 3만 100% 전체 폭 확장 */
+@media (min-width: 1024px) {
+  html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid:has(> #po-step2-panel.hidden) > div:not(#po-step2-panel),
+  html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid:has(> #buy-po-step2-panel.hidden) > div:not(#buy-po-step2-panel) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* 공급 발주서 & 매입 발주서 STEP 3 컨테이너: 넉넉한 여백과 안정적 호흡 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v36-po-step3-panel,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid > div:not(#po-step2-panel):not(#buy-po-step2-panel) {
+  padding: 20px 22px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  border-radius: var(--tg-r-shell, 24px) !important;
+}
+/* STEP 3 상단 제목 바: 아래 구분선 + 여유 여백 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid > div:not(#po-step2-panel):not(#buy-po-step2-panel) > div:first-child {
+  padding: 0 0 12px 0 !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--tg-surface-bd) !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+/* 공급 STEP 3 KPI 4카드 & 견적서 툴바 여유 여백 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v36-po-kpi-grid {
+  gap: 12px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v36-po-kpi-card {
+  padding: 14px 16px !important;
+  min-height: 82px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v36-po-quote-bar {
+  padding: 14px 16px !important;
+  gap: 10px 12px !important;
+}
+/* 견적서 복사 / 견적서 엑셀 버튼 바가 툴바·테이블과 붙지 않도록 간격 확보 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v36-po-step3-panel > div:has(button[onclick*="Quote"], button[onclick*="quote"]) {
+  gap: 8px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid > div:not(#po-step2-panel):not(#buy-po-step2-panel) .overflow-x-auto {
+  padding: 0 !important;
+  border-radius: var(--tg-r-inner, 12px) !important;
+  border: 1px solid var(--tg-surface-bd) !important;
+  background: var(--tg-surface-sub) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid > div:not(#po-step2-panel):not(#buy-po-step2-panel) table :is(th, td) {
+  padding: 11px 12px !important;
+}
+/* STEP 3 하단 요약 바 여백 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v36-po-step3-panel > div:last-child {
+  padding: 12px 16px !important;
+  border-radius: var(--tg-r-inner, 12px) !important;
+  background: var(--tg-surface-sub) !important;
+  border: 1px solid var(--tg-surface-bd) !important;
+}
+
+/* 매입 제품 선택 검색 드롭다운이 STEP 2 카드에 잘리지 않도록 오버플로우 허용 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content #buy-po-step2-panel,
+html body #z-lg-stage#z-lg-stage #main-content#main-content #po-step2-panel {
+  overflow: visible !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #buy-po-ac-list {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: calc(100% + 6px) !important;
+  width: 100% !important;
+  min-width: 280px !important;
+  z-index: 99999 !important;
+}

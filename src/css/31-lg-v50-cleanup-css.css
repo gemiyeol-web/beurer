@@ -1,0 +1,126 @@
+
+/* =====================================================================
+ * [1] 클릭 시 레거시 Tailwind 배경·테두리·포커스 링 깜빡임 원천 차단
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label):focus,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label):active,
+html body #z-lg-rail#z-lg-rail#z-lg-rail button:focus,
+html body #z-lg-rail#z-lg-rail#z-lg-rail button:active {
+  outline: none !important;
+  --tw-ring-shadow: 0 0 #0000 !important;
+  --tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
+/* 물방울 트랙 & 사이드바 내부 버튼: 클릭 직후 원본이 어떤 레거시 bg-* 클래스를 붙여도 0ms 투명 고정 */
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(.v48-droplet-pill, .v41-seg-pill, .v41-nd-seg-capsule, .v43-vendor-cat-row) > button,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(.v48-droplet-pill, .v41-seg-pill, .v41-nd-seg-capsule, .v43-vendor-cat-row) > button:is(:hover, :focus, :active, [class*="bg-"], [data-z-lg-primary], [data-z-lg-sub-active], [data-v37-role]),
+html body #z-lg-rail#z-lg-rail#z-lg-rail #z-lg-rail-nav > button,
+html body #z-lg-rail#z-lg-rail#z-lg-rail #z-lg-rail-nav > button:is(:focus, :active, [class*="bg-"], [data-z-lg-active="1"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body #z-lg-rail#z-lg-rail#z-lg-rail #z-lg-rail-nav > button:not([data-z-lg-active="1"]):hover {
+  background: rgba(15, 23, 42, 0.045) !important;
+}
+html:is(.theme-dark, .dark, .zalnet-dark) body #z-lg-rail#z-lg-rail#z-lg-rail #z-lg-rail-nav > button:not([data-z-lg-active="1"]):hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* 공유 유리 액션 캡슐 내부 버튼: 클릭 시 레거시 배경/테두리 번쩍임 차단 */
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(.v37-unified-actions:not(:has(input[type="text"])), .v31-uniform-bar, .v35-detail-action-group) > :is(button, a, label):not([data-v37-role="primary"]):not([data-v37-role="danger"]) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(.v37-unified-actions:not(:has(input[type="text"])), .v31-uniform-bar, .v35-detail-action-group) > :is(button, a, label):not([data-v37-role="primary"]):not([data-v37-role="danger"]):hover {
+  background: var(--tg-item-hover, rgba(15, 23, 42, 0.065)) !important;
+}
+
+/* 클릭 직후 JS 재분류 전(0~30ms) 레거시 Tailwind 원색(teal/sky/indigo/violet/emerald/amber/naver/slate-900) 번쩍임 차단 */
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content button:is(.bg-teal-600, .bg-sky-600, .bg-indigo-600, .bg-violet-600, .bg-emerald-600, .bg-amber-400, .bg-naver-500, .bg-slate-900, .bg-slate-800):not([data-v37-role="primary"]):not([data-v37-role="danger"]):not([data-v37-role="active"]):not([data-z-lg-cat-chip="1"]):not(.ui-close-btn):not(.v3-compare-chip-close):not(.v43-cat-pill) {
+  background-color: transparent !important;
+  background-image: var(--v37-neutral-bg) !important;
+  border: 1px solid var(--v37-neutral-bd) !important;
+  box-shadow: var(--v37-btn-shadow) !important;
+  color: var(--tg-ink, #111827) !important;
+  -webkit-text-fill-color: var(--tg-ink, #111827) !important;
+  border-radius: 999px !important;
+}
+
+/* 선택된 거래처 칩 / 비고 필터 칩도 v4.8 연한 물방울 톤으로 통일 (클릭 시 어두운 레거시 튐 방지) */
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(#buy-po-vendor-quick-chips .v43-vendor-drawer, #po-vendor-chips, #po-vendor-note-filter-bar) > button:is([data-v37-role="active"], .bg-slate-900, .bg-teal-600, .bg-indigo-600, .bg-violet-600, .bg-emerald-600):not(.v43-drawer-mini-btn) {
+  background-color: transparent !important;
+  background-image: var(--v48-drop-bg) !important;
+  border: 1px solid var(--v48-drop-bd) !important;
+  box-shadow: var(--v48-drop-sh) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-radius: 999px !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(#buy-po-vendor-quick-chips .v43-vendor-drawer, #po-vendor-chips, #po-vendor-note-filter-bar) > button:is([data-v37-role="active"], .bg-slate-900, .bg-teal-600, .bg-indigo-600, .bg-violet-600, .bg-emerald-600):not(.v43-drawer-mini-btn) :is(i, svg, span) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* =====================================================================
+ * [2] 토스트 메시지 레거시 CSS 및 이중 테두리 완전 제거 (단일 v4.8 유리 캡슐)
+ * ===================================================================== */
+/* 바깥 토스트 컨테이너 래퍼: 유리·테두리·그림자·배경 전면 제거 */
+html body :is(#toast-container#toast-container, #toast-wrap#toast-wrap, [id*="toast"][id*="toast"]:has(> div), [role="status"][role="status"]:has(> div), [role="alert"][role="alert"]:has(> div)) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* 실제 개별 토스트 알림: 레거시 rounded-xl / bg-slate-900 제거 -> 단일 프로스트 유리 캡슐 */
+html body :is(#toast-container#toast-container > div, #toast-wrap#toast-wrap > div, [id*="toast"][id*="toast"]:not(:has(> div)), .toast.toast:not(:has(> div)), [role="status"][role="status"]:not(:has(> div)), [role="alert"][role="alert"]:not(:has(> div))) {
+  background-color: transparent !important;
+  background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.88) 0%, rgba(244, 247, 252, 0.72) 100%) !important;
+  backdrop-filter: blur(20px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.90) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 0 0 0.75px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff !important;
+  padding: 10px 18px !important;
+  color: #0f172a !important;
+  -webkit-text-fill-color: #0f172a !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  line-height: 1.35 !important;
+}
+html:is(.theme-dark, .dark, .zalnet-dark) body :is(#toast-container#toast-container > div, #toast-wrap#toast-wrap > div, [id*="toast"][id*="toast"]:not(:has(> div)), .toast.toast:not(:has(> div)), [role="status"][role="status"]:not(:has(> div)), [role="alert"][role="alert"]:not(:has(> div))) {
+  background-image: linear-gradient(165deg, rgba(36, 48, 66, 0.88) 0%, rgba(20, 28, 42, 0.78) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+}
+/* 토스트 내부 요소에 묻은 레거시 테두리·배경 정리 */
+html body :is(#toast-container#toast-container > div, #toast-wrap#toast-wrap > div, [id*="toast"][id*="toast"]:not(:has(> div)), .toast.toast:not(:has(> div))) > :is(span, p, div) {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}

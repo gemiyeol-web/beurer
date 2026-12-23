@@ -1,0 +1,36 @@
+
+@layer deskLayout {
+  #po-sub-purchase .v37-unified-actions:has(.buy-po-upload-action) {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  #po-sub-purchase .v37-unified-actions:has(.buy-po-upload-action) > :is(button,.buy-po-upload-action):not(.v37-hidden) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-height: var(--desk-control-height) !important;
+    border: 1px solid var(--desk-history-edge) !important;
+    border-radius: var(--desk-control-radius) !important;
+    padding: 5px 11px !important;
+    background: var(--desk-history-fill) !important;
+    box-shadow: 0 1px 4px #15386216 !important;
+    color: var(--desk-history-color) !important;
+    font-size: 12px !important;
+    font-weight: 650 !important;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  #po-sub-purchase .v37-unified-actions:has(.buy-po-upload-action) > :is(button,.buy-po-upload-action):hover {
+    background: var(--desk-history-hover) !important;
+  }
+  #po-sub-purchase .v37-unified-actions:has(.buy-po-upload-action) > :is(button,.buy-po-upload-action):focus-visible {
+    outline: 2px solid var(--desk-focus) !important;
+    outline-offset: 1px;
+  }
+}

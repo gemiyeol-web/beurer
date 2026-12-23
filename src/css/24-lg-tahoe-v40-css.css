@@ -1,0 +1,304 @@
+
+/* =====================================================================
+ * macOS Tahoe Liquid Glass (WWDC 2025) 공식 규격 정밀 CSS 레이어
+ * - 기존 구조/배치/기능/스크립트 100% 유지, 최소 침습 스타일 정교화
+ * ===================================================================== */
+
+:root,
+html:not(.theme-dark):not(.dark):not(.zalnet-dark) {
+  /* Concentricity Tokens (R - P) */
+  --tg-r-shell: 24px;
+  --tg-p-shell: 12px;
+  --tg-r-inner: 12px;   /* 24 - 12 */
+  --tg-r-micro: 8px;    /* 12 - 4  */
+  --tg-r-pill: 999px;
+
+  /* Layer 1: Floating Liquid Glass Chrome (Sidebar, Toolbars, Modals, Toasts) */
+  --tg-glass-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.72) 0%, rgba(246, 248, 252, 0.50) 58%, rgba(255, 255, 255, 0.64) 100%);
+  --tg-glass-capsule: linear-gradient(165deg, rgba(255, 255, 255, 0.76) 0%, rgba(244, 247, 251, 0.54) 100%);
+  --tg-glass-modal: linear-gradient(165deg, rgba(255, 255, 255, 0.86) 0%, rgba(246, 248, 252, 0.74) 100%);
+  --tg-glass-bd: rgba(255, 255, 255, 0.78);
+  --tg-glass-bd-outer: rgba(15, 23, 42, 0.11);
+  --tg-glass-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.96), inset 0 -0.5px 0 rgba(15, 23, 42, 0.06);
+  --tg-glass-shadow: 0 10px 28px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --tg-glass-capsule-shadow: 0 6px 20px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05);
+
+  /* Layer 2: Crisp Content Surfaces (No heavy blur -> clean visual hierarchy) */
+  --tg-surface: rgba(255, 255, 255, 0.92);
+  --tg-surface-sub: rgba(248, 250, 252, 0.94);
+  --tg-surface-sticky: #f8fafc;
+  --tg-surface-diff: #f1f5f9;
+  --tg-surface-bd: rgba(15, 23, 42, 0.09);
+  --tg-surface-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+
+  /* Adaptive Text Contrast */
+  --tg-ink: #111827;
+  --tg-ink-2: #374151;
+  --tg-ink-muted: #5b6472;
+
+  /* Control Hover & Active inside Shared Capsule */
+  --tg-item-hover: rgba(15, 23, 42, 0.065);
+  --tg-item-active-bg: #ffffff;
+  --tg-item-active-bd: rgba(15, 23, 42, 0.08);
+  --tg-item-active-shadow: 0 2px 8px rgba(15, 23, 42, 0.10), inset 0 1px 0 #ffffff;
+
+  /* Tint Prominence Hierarchy */
+  /* 1) Primary: Solid Apple System Accent */
+  --tg-primary-bg: linear-gradient(180deg, #1a85ff 0%, #0071f3 100%);
+  --tg-primary-bg-h: linear-gradient(180deg, #3293ff 0%, #0a7cff 100%);
+  --tg-primary-bd: rgba(0, 96, 214, 0.42);
+  --tg-primary-shadow: 0 4px 12px rgba(0, 113, 243, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+
+  /* 2) Secondary / Destructive: Restrained Translucent Tint -> Intensifies on Hover */
+  --tg-danger-bg: rgba(225, 29, 72, 0.085);
+  --tg-danger-bg-h: rgba(225, 29, 72, 0.16);
+  --tg-danger-bd: rgba(225, 29, 72, 0.22);
+  --tg-danger-ink: #be123c;
+
+  /* 3) Non-interactive Flat Label */
+  --tg-flat-tag-bg: rgba(15, 23, 42, 0.055);
+  --tg-flat-nd-on-bg: rgba(5, 150, 105, 0.10);
+  --tg-flat-nd-on-ink: #047857;
+  --tg-flat-nd-off-bg: rgba(100, 116, 139, 0.09);
+  --tg-flat-nd-off-ink: #5b6472;
+
+  /* Soft Scroll Edge Veil */
+  --tg-edge-veil: linear-gradient(to bottom, rgba(228, 231, 238, 0.62) 0%, rgba(228, 231, 238, 0.22) 55%, transparent 100%);
+}
+
+html:is(.theme-dark, .dark, .zalnet-dark) {
+  --tg-glass-bg: linear-gradient(168deg, rgba(36, 46, 64, 0.72) 0%, rgba(20, 28, 42, 0.56) 58%, rgba(30, 40, 56, 0.66) 100%);
+  --tg-glass-capsule: linear-gradient(165deg, rgba(44, 56, 76, 0.74) 0%, rgba(24, 33, 48, 0.60) 100%);
+  --tg-glass-modal: linear-gradient(165deg, rgba(30, 40, 58, 0.88) 0%, rgba(16, 23, 36, 0.82) 100%);
+  --tg-glass-bd: rgba(255, 255, 255, 0.18);
+  --tg-glass-bd-outer: rgba(255, 255, 255, 0.14);
+  --tg-glass-rim: inset 0 1px 0.5px rgba(255, 255, 255, 0.24), inset 0 -0.5px 0 rgba(0, 0, 0, 0.35);
+  --tg-glass-shadow: 0 14px 36px rgba(0, 0, 0, 0.44), 0 2px 8px rgba(0, 0, 0, 0.26);
+  --tg-glass-capsule-shadow: 0 8px 24px rgba(0, 0, 0, 0.36), 0 1px 4px rgba(0, 0, 0, 0.22);
+
+  --tg-surface: rgba(21, 28, 40, 0.93);
+  --tg-surface-sub: rgba(15, 22, 34, 0.90);
+  --tg-surface-sticky: #161f2e;
+  --tg-surface-diff: #1e293b;
+  --tg-surface-bd: rgba(255, 255, 255, 0.10);
+  --tg-surface-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+
+  --tg-ink: #f8fafc;
+  --tg-ink-2: #cbd5e1;
+  --tg-ink-muted: #94a3b8;
+
+  --tg-item-hover: rgba(255, 255, 255, 0.10);
+  --tg-item-active-bg: rgba(255, 255, 255, 0.19);
+  --tg-item-active-bd: rgba(255, 255, 255, 0.20);
+  --tg-item-active-shadow: 0 2px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+
+  --tg-primary-bg: linear-gradient(180deg, #2b95ff 0%, #0a84ff 100%);
+  --tg-primary-bg-h: linear-gradient(180deg, #45a3ff 0%, #1c8fff 100%);
+  --tg-primary-bd: rgba(147, 197, 253, 0.36);
+  --tg-primary-shadow: 0 4px 14px rgba(10, 132, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+
+  --tg-danger-bg: rgba(251, 113, 133, 0.13);
+  --tg-danger-bg-h: rgba(251, 113, 133, 0.24);
+  --tg-danger-bd: rgba(251, 113, 133, 0.28);
+  --tg-danger-ink: #fda4af;
+
+  --tg-flat-tag-bg: rgba(255, 255, 255, 0.08);
+  --tg-flat-nd-on-bg: rgba(52, 211, 153, 0.16);
+  --tg-flat-nd-on-ink: #6ee7b7;
+  --tg-flat-nd-off-bg: rgba(148, 163, 184, 0.12);
+  --tg-flat-nd-off-ink: #94a3b8;
+
+  --tg-edge-veil: linear-gradient(to bottom, rgba(11, 16, 28, 0.68) 0%, rgba(11, 16, 28, 0.24) 55%, transparent 100%);
+}
+
+/* =====================================================================
+ * [규격 1] 계층 분리(Hierarchy): 최상위 크롬만 Liquid Glass, 본문/테이블/폼 블러 제거
+ * ===================================================================== */
+
+/* 1-A. 최상위 Liquid Glass 레이어: 사이드바 · 모달 · 드롭다운 메뉴 · 토스트 */
+html body #z-lg-rail#z-lg-rail {
+  border-radius: var(--tg-r-shell) !important;
+  padding: var(--tg-p-shell) !important;
+  background-color: transparent !important;
+  background-image: var(--tg-glass-bg) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  border: 1px solid var(--tg-glass-bd) !important;
+  box-shadow: var(--tg-glass-shadow), var(--tg-glass-rim) !important;
+}
+html body :is(#z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal, #custom-modal#custom-modal > div, #quick-nav-overlay#quick-nav-overlay > div) {
+  border-radius: var(--tg-r-shell) !important;
+  background-color: transparent !important;
+  background-image: var(--tg-glass-modal) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid var(--tg-glass-bd) !important;
+  box-shadow: var(--tg-glass-shadow), var(--tg-glass-rim) !important;
+}
+html body :is([role="status"], [role="alert"], .toast, [id*="toast"]) {
+  border-radius: var(--tg-r-pill) !important;
+  background-image: var(--tg-glass-capsule) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border: 1px solid var(--tg-glass-bd) !important;
+  box-shadow: var(--tg-glass-shadow), var(--tg-glass-rim) !important;
+}
+
+/* 1-B. 일반 본문 영역 · 카드 · 테이블 셀 · 입력 폼: 과도한 블러 제거 -> 선명한 콘텐츠 레이어 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  .v35-viewer-list-panel,
+  #viewer-detail-panel,
+  #viewer-detail-panel .v33-detail-card,
+  .v37-unified-card,
+  .v37-sales-filter-card,
+  #manager-editor-container,
+  #manager-editor-container > div:last-child > div,
+  .v36-po-step3-panel,
+  #compare-matrix-container,
+  #ndelivery-sub-delivery > div:first-child,
+  #sales-view-trend > div,
+  #sales-view-product > div,
+  #sales-view-records > div
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: var(--tg-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-surface-bd) !important;
+  border-radius: var(--tg-r-shell) !important;
+  box-shadow: var(--tg-surface-shadow) !important;
+}
+/* 제품 카드 · KPI 카드 · 견적 바 · 테이블 1열(.sticky-col) · 입력 폼: 블러 제거 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  .v3-product-card,
+  .v36-po-kpi-card,
+  .v36-po-quote-bar,
+  #buy-po-vendor-quick-chips > div,
+  table tr > th:first-child,
+  table tr > td:first-child,
+  .sticky-col,
+  .diff-highlight-sticky,
+  input,
+  select,
+  textarea
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content table tr > th:first-child,
+html body #z-lg-stage#z-lg-stage #main-content#main-content table tr > td:first-child,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .sticky-col {
+  background: var(--tg-surface-sticky) !important;
+  background-image: none !important;
+  border-right: 1px solid var(--tg-surface-bd) !important;
+  box-shadow: 2px 0 6px rgba(15, 23, 42, 0.03) !important;
+  color: var(--tg-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #compare-matrix-container tr.diff-highlight > th:first-child,
+html body #z-lg-stage#z-lg-stage #main-content#main-content #compare-matrix-container .diff-highlight-sticky {
+  background: var(--tg-surface-diff) !important;
+  box-shadow: inset 3px 0 0 #ea580c, 2px 0 6px rgba(15, 23, 42, 0.03) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-product-card {
+  background: var(--tg-surface-sub) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-surface-bd) !important;
+  border-radius: var(--tg-r-inner) !important;
+  box-shadow: none !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-product-card:hover {
+  background: var(--tg-surface) !important;
+  border-color: rgba(15, 23, 42, 0.22) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-product-card[data-selected-card="1"] {
+  background: var(--tg-surface) !important;
+  border: 1.5px solid #0071f3 !important;
+  box-shadow: 0 4px 14px rgba(0, 113, 243, 0.12), inset 3px 0 0 #0071f3 !important;
+}
+html:is(.theme-dark, .dark, .zalnet-dark) body #z-lg-stage#z-lg-stage #main-content#main-content .v3-product-card[data-selected-card="1"] {
+  border-color: #0a84ff !important;
+  box-shadow: 0 4px 16px rgba(10, 132, 255, 0.22), inset 3px 0 0 #0a84ff !important;
+}
+
+/* =====================================================================
+ * [규격 2] 비상호작용(Non-interactive) 요소 유리 · 테두리 · 그림자 제거
+ * ===================================================================== */
+html body #z-lg-rail #z-lg-brand-ver,
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  .ui-status-pill:not(button):not(a):not(label),
+  .v3-cat-badge,
+  .v35-status-nd,
+  span.ui-action-btn,
+  #viewer-list-count,
+  #sales-product-count-label,
+  #sales-records-total-label,
+  button.ui-text-btn
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+/* STEP 1·2 / 건수 표시 등 읽기 전용 라벨: 유리 캡슐 대신 깔끔한 플랫 틴트 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .ui-status-pill:not(button):not(a):not(label):not(.v35-status-nd) {
+  background-color: var(--tg-flat-tag-bg) !important;
+  border: none !important;
+  border-radius: 6px !important;
+  color: var(--tg-ink-2) !important;
+  -webkit-text-fill-color: var(--tg-ink-2) !important;
+  font-weight: 700 !important;
+  cursor: default !important;
+}
+/* 카테고리 배지: 시그니처 8px 도트 유지하되 유리 광택·그림자·버튼 테두리 제거 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-cat-badge {
+  background-color: var(--tg-flat-tag-bg) !important;
+  border: none !important;
+  border-radius: var(--tg-r-pill) !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+  cursor: default !important;
+}
+/* N배송 운영/미운영 & 판매페이지 없음: 플랫 상태 표시 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v35-status-nd[data-nd="1"] {
+  background-color: var(--tg-flat-nd-on-bg) !important;
+  border: none !important;
+  border-radius: var(--tg-r-pill) !important;
+  color: var(--tg-flat-nd-on-ink) !important;
+  -webkit-text-fill-color: var(--tg-flat-nd-on-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v35-status-nd[data-nd="0"],
+html body #z-lg-stage#z-lg-stage #main-content#main-content span.ui-action-btn {
+  background-color: var(--tg-flat-nd-off-bg) !important;
+  border: none !important;
+  border-radius: var(--tg-r-pill) !important;
+  color: var(--tg-flat-nd-off-ink) !important;
+  -webkit-text-fill-color: var(--tg-flat-nd-off-ink) !important;
+}
+
+/* =====================================================================
+ * [규격 3 & 4] 컨트롤 그룹핑(단일 유리 캡슐 999px) & 동심원 곡률(R - P) 통일
+ * ===================================================================== */
+
+/* 3-A. 연관 액션 버튼 그룹 & 세그먼트 컨트롤 -> 단일 Liquid Glass 캡슐 공유 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  .v37-unified-actions:not(:empty):not(:has(input[type="text"])),
+  .v31-uniform-bar:not(:empty),
+  .v35-detail-action-group:not(:empty),
+  .ui-subtab-group:not(:empty),
+  [data-z-lg-seg="1"]:not(:empty)
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 3px !important;
+  padding: 4px !important;
+  border-radius: var(--tg-r-pill) !important;
+  background-color: transparent !important;
+  background-image: var(--tg-glass-capsule) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border: 1px solid var(--tg-glass-bd-outer) !important;
+  box-shadow: var(--tg-glass-capsule-shadow), var(--tg-glass-rim) !important;
+}
+
+/* 단일 캡슐 내부 버튼: 동심원 999px + 평상시 투명 유리 공유, 호버 시 내부 하이라이트 */

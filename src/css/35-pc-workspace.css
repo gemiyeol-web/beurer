@@ -1,0 +1,133 @@
+
+@layer mist{
+/* PC workspace, with a persistent navigation rail even in a narrow host window. */
+html:root{--space:clamp(12px,1.42vw,25px);--pad:clamp(14px,1.55vw,26px);--curve:29px;--bar:70px}
+
+html:root body{min-width:960px!important;overflow-x:visible!important}
+html:root{overflow-x:auto!important;scroll-padding-top:calc(var(--bar) + 12px)}
+html:root body #z-lg-shell{display:flex!important;flex-flow:row nowrap!important;overflow:visible!important}
+html:root body #z-lg-shell #z-lg-stage{overflow:visible!important;flex:1 1 0%!important}
+html:root body #z-lg-rail{display:flex!important;flex-direction:column!important;visibility:visible!important;pointer-events:auto!important;position:sticky!important;transform:none!important;width:var(--side)!important;min-width:var(--side)!important}
+html:root #z-lg-stage .mist-heading{position:sticky!important;top:0!important;z-index:37!important;min-height:var(--bar)!important;isolation:isolate}
+#z-lg-stage .mist-heading:before{content:"";position:absolute;inset:0 calc(-1 * var(--pad)) 0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .17s ease;
+ background:color-mix(in srgb,var(--solid) 73%,transparent);backdrop-filter:saturate(1.35) blur(25px);box-shadow:inset 0 -1px var(--edge),0 6px 15px #1d34430c}
+#z-lg-stage .mist-heading.is-pinned:before{opacity:1}
+#z-lg-stage .mist-heading .mist-arrows{display:flex!important}
+#z-lg-stage .mist-arrows button:enabled{cursor:pointer}
+#z-lg-stage .mist-arrows button:enabled:hover{color:var(--active)!important;background:var(--pill)!important;box-shadow:var(--rim)!important}
+#z-lg-rail #z-lg-rail-nav>button{white-space:nowrap!important}
+html.z-lg-rail-collapsed #z-lg-rail #z-lg-rail-nav>button :is(#po-count-badge,#compare-count-badge,.v3-rail-badge){
+ position:absolute!important;right:-2px!important;top:-1px!important;min-width:16px!important;height:16px!important;
+ padding:0 4px!important;line-height:16px!important;font-size:10px!important;background:var(--solid)!important;box-shadow:var(--rim),var(--tab-shadow)!important
+}
+#main-content #view-po .v41-po-main-grid{
+ display:grid!important;grid-template-columns:clamp(276px,23vw,366px) minmax(0,1fr)!important;gap:15px!important;
+ align-items:start!important;overflow:visible!important
+}
+#main-content #view-po .v41-po-main-grid>:is(#po-step2-panel,#buy-po-step2-panel){
+ grid-column:1!important;position:sticky!important;top:calc(var(--bar) + 10px)!important;
+ max-height:calc(100dvh - var(--bar) - var(--space) - 12px)!important;min-height:0!important;
+ padding:15px!important;align-self:start!important;height:auto!important;overflow:auto!important
+}
+#main-content #view-po .v41-po-main-grid>:is(#po-step2-panel,#buy-po-step2-panel).hidden{display:none!important}
+#main-content #view-po .v41-po-main-grid>:is(#po-step3-panel,#buy-po-step3-panel){
+ grid-column:2!important;min-width:0!important;align-self:start!important;min-height:0!important;height:auto!important;padding:16px!important
+}
+#main-content #view-po .v41-po-main-grid:has(>:is(#po-step2-panel,#buy-po-step2-panel).hidden)>:is(#po-step3-panel,#buy-po-step3-panel){grid-column:1/-1!important}
+#main-content :is(#po-step2-panel,#buy-po-step2-panel) .v3-product-card img{width:48px!important;height:48px!important;min-width:48px!important;max-width:48px!important;min-height:48px!important;max-height:48px!important}
+#main-content :is(#po-step2-panel,#buy-po-step2-panel) .v3-product-card h4{white-space:normal!important;overflow-wrap:anywhere;font-size:13px!important}
+#main-content :is(#po-step2-panel,#buy-po-step2-panel) .v3-product-card{padding:10px!important}
+#main-content #view-po :is(#po-step3-panel,#buy-po-step3-panel)>div:first-child{background:transparent!important;padding:0 0 12px!important}
+#main-content #po-step3-panel .po-wb-kpis{gap:8px!important;margin:0 0 10px!important}
+#main-content #po-step3-panel .po-wb-kpi{padding:11px!important;min-height:0!important;border:0!important;background:var(--sheet)!important;box-shadow:var(--rim),var(--tab-shadow)!important;border-radius:16px!important}
+#main-content #po-step3-panel .po-wb-bar{padding:0!important;background:transparent!important;box-shadow:none!important;border:none!important;margin:0 0 8px!important}
+#main-content #po-step3-panel .po-wb-group{padding:10px!important;border-radius:15px!important;box-shadow:var(--rim)!important;background:var(--sub)!important;gap:7px!important}
+#main-content #po-step3-panel .po-wb-group+.po-wb-group{margin-top:7px!important}
+#main-content #po-step3-panel #po-quote-workbench{margin:0!important}
+#main-content #po-step3-panel .po-sub-meta{gap:3px!important;margin-top:3px!important}
+@container order (min-width:600px){
+ #main-content #po-step3-panel .po-wb-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #main-content #po-step3-panel .po-wb-kpi-val{font-size:clamp(14px,2.2cqi,17px)!important}
+ #main-content #po-step3-panel #po-kpi-margin{gap:2px!important}
+ #main-content #po-step3-panel #po-kpi-margin>span:last-child{padding-inline:3px!important}
+}
+@container order (min-width:595px) and (max-width:1019.99px){
+ #main-content #po-cart-table-body .po-ux-row{
+  grid-template-columns:24px minmax(0,1fr) minmax(0,1.19fr) 120px 32px!important;
+  grid-template-areas:"idx name name base del" "cost cost offer units units" "profit profit offer units units"!important;
+  gap:7px 10px!important;padding:14px!important;margin:9px 0!important;align-items:start!important
+ }
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(3){
+  display:block!important;text-align:right!important;align-self:center;border:0!important;padding:0!important
+ }
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(3)::before{content:"기준 매입가";font-size:11px}
+ #main-content #po-cart-table-body .po-ux-row>td:is(:nth-child(4),:nth-child(5),:nth-child(7)){
+  padding-top:8px!important;border-top:1px solid var(--line)!important
+ }
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(6){border:0!important;display:flex!important;align-items:center;flex-wrap:wrap!important;gap:3px 7px!important;padding:0!important}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(6)::before{margin-bottom:0!important}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(7)>div:last-child{margin-top:9px!important}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(2)>div:first-child{font-size:14px!important}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(8){align-self:center!important}
+ #main-content #po-cart-table-body .po-inline-group input[aria-label="목표 마진율"]{width:56px!important}
+ #main-content #po-cart-table-body .po-inline-group input[aria-label="공급가 (VAT 포함)"]{width:90px!important}
+}
+@media(max-height:800px){
+ html:root{--bar:61px;--space:13px;--pad:18px}
+ #z-lg-rail #z-lg-rail-head{padding-block:7px 10px!important}
+ #z-lg-summary-drawer [data-z-lg-kpi-card]{height:82px!important;padding:11px 14px!important}
+ #z-lg-summary-drawer [data-z-lg-kpi-grid]{padding-bottom:9px!important}
+}
+@media(max-width:1200px){
+ html:root{--space:11px;--pad:14px}
+ #main-content #view-po .v41-po-main-grid{grid-template-columns:266px minmax(0,1fr)!important;gap:10px!important}
+}
+@media(max-height:640px){
+ html:root #z-lg-rail{overflow-y:auto!important}
+ html:root #z-lg-rail #z-lg-rail-nav{flex:none!important;min-height:max-content!important}
+}
+@media(prefers-reduced-motion:reduce){#z-lg-stage .mist-heading:before{transition:none!important}}
+
+#z-lg-stage .mist-heading.is-pinned:before{background:color-mix(in srgb,var(--solid) 95%,transparent)}
+#main-content #po-step3-panel .po-wb-bar{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;
+ background:var(--sub)!important;box-shadow:var(--rim)!important;border-radius:16px!important;padding:10px!important;margin-bottom:0!important
+}
+#main-content #po-step3-panel .po-wb-bar>.po-wb-group{display:contents!important}
+#main-content #po-step3-panel>.overflow-x-auto:has(#po-cart-table-body){margin-top:5px!important;padding:0!important}
+#main-content #po-step3-panel .po-wb-bar button{white-space:nowrap!important}
+@container order (min-width:1020px){
+ #main-content #po-step3-panel table:has(#po-cart-table-body){
+  width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0 6px!important;
+  border:0!important;background:none!important;box-shadow:none!important
+ }
+ #main-content #po-step3-panel table:has(#po-cart-table-body) :is(td,th){
+  min-width:0!important;padding:9px 6px!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:anywhere!important;
+  position:static!important;line-height:1.4!important;border:0!important;background:transparent!important;box-shadow:none!important;vertical-align:middle!important
+ }
+ #main-content #po-step3-panel table:has(#po-cart-table-body) th{font-size:11.5px!important;color:var(--secondary)!important;font-weight:700!important}
+ #main-content #po-step3-panel :is(.po-ux-row,thead[data-po-ux-v2] tr){border-radius:16px!important;box-shadow:var(--rim),var(--lift)!important;background:var(--sheet)!important}
+ #main-content #po-step3-panel thead[data-po-ux-v2] tr th:nth-child(1){width:3.4%!important}
+ #main-content #po-step3-panel thead[data-po-ux-v2] tr th:nth-child(2){width:16.1%!important}
+ #main-content #po-step3-panel thead[data-po-ux-v2] tr th:nth-child(3){width:9%!important}
+ #main-content #po-step3-panel thead[data-po-ux-v2] tr th:nth-child(4){width:20%!important}
+ #main-content #po-step3-panel thead[data-po-ux-v2] tr th:nth-child(5){width:22%!important}
+ #main-content #po-step3-panel thead[data-po-ux-v2] tr th:nth-child(6){width:10%!important}
+ #main-content #po-step3-panel thead[data-po-ux-v2] tr th:nth-child(7){width:14.5%!important}
+ #main-content #po-step3-panel thead[data-po-ux-v2] tr th:nth-child(8){width:5%!important}
+ #main-content #po-step3-panel #po-cart-table-body td:nth-child(6)>div{flex-wrap:wrap!important}
+ #main-content #po-step3-panel #po-cart-table-body td:nth-child(7) .po-inline-group{gap:3px!important;flex-wrap:nowrap!important}
+ #main-content #po-step3-panel #po-cart-table-body td:nth-child(4) input{width:82px!important}
+ #main-content #po-step3-panel #po-cart-table-body td:nth-child(5) input:first-child{width:83px!important}
+ #main-content #po-step3-panel #po-cart-table-body td:nth-child(7) input{width:55px!important}
+}
+
+@media(max-width:1130px){
+ html:root #z-lg-stage .mist-heading .mist-quick kbd{display:none!important}
+ #main-content #po-step3-panel .po-wb-group{padding:7px!important}
+}
+
+
+
+
+}

@@ -1,0 +1,252 @@
+
+/* =====================================================================
+ * [0] 라이트 / 다크 시맨틱 리퀴드 글래스 토큰
+ * ===================================================================== */
+html:root {
+  --v37-input-bg: #ffffff;
+  --v37-input-bd: rgba(15, 23, 42, 0.28);
+  --v37-input-bd-h: rgba(15, 23, 42, 0.44);
+  --v37-input-focus-bd: #4660c4;
+  --v37-input-focus-ring: rgba(70, 96, 196, 0.18);
+  --v37-card-bd: rgba(15, 23, 42, 0.16);
+  --v37-subcard-bg: rgba(248, 250, 252, 0.86);
+  --v37-subcard-bd: rgba(15, 23, 42, 0.14);
+
+  /* 업로드 · 다운로드 통합 리퀴드 글래스 버튼 표면 */
+  --v37-io-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 245, 249, 0.56) 55%, rgba(255, 255, 255, 0.76) 100%);
+  --v37-io-bg-h: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 232, 240, 0.72) 55%, rgba(255, 255, 255, 0.90) 100%);
+  --v37-io-bd: rgba(15, 23, 42, 0.20);
+  --v37-io-bd-h: rgba(15, 23, 42, 0.36);
+  --v37-io-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 1px rgba(15, 23, 42, 0.05);
+  --v37-io-upload-icon: #2563eb;
+  --v37-io-download-icon: #059669;
+
+  /* 선택 · 활성 하이라이트 전용 (슬레이트 차콜) */
+  --v37-active-bg: linear-gradient(180deg, #5a697c, #475569);
+  --v37-active-bg-h: linear-gradient(180deg, #64748b, #526176);
+  --v37-active-bd: rgba(30, 41, 59, 0.36);
+
+  /* 저장 · 신규 등록 · 수정 · 적용 (소프트 인디고 블루) */
+  --v37-primary-bg: linear-gradient(180deg, #526bd1, #3f57bc);
+  --v37-primary-bg-h: linear-gradient(180deg, #5f78de, #4a63ca);
+  --v37-primary-bd: rgba(49, 71, 166, 0.45);
+
+  /* 삭제 · 초기화 · 제외 (소프트 로즈 글래스) */
+  --v37-danger-bg: linear-gradient(155deg, rgba(255, 241, 242, 0.90), rgba(255, 228, 230, 0.72));
+  --v37-danger-bg-h: linear-gradient(155deg, rgba(255, 228, 230, 0.96), rgba(254, 205, 211, 0.86));
+  --v37-danger-bd: rgba(225, 29, 72, 0.34);
+  --v37-danger-ink: #be123c;
+
+  /* 일반 보조 버튼 (클린 프로스트 글래스) */
+  --v37-neutral-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(243, 246, 250, 0.66));
+  --v37-neutral-bg-h: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(230, 237, 245, 0.84));
+  --v37-neutral-bd: rgba(15, 23, 42, 0.20);
+  --v37-neutral-bd-h: rgba(15, 23, 42, 0.36);
+  --v37-btn-shadow: 0 2px 6px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+  /* 코드 복사 · 즐겨찾기 · 플랫 상태 태그 */
+  --v37-copy-bg: linear-gradient(180deg, #f8fafc, #edf2f7);
+  --v37-copy-bg-h: linear-gradient(180deg, #eff6ff, #e2e8f0);
+  --v37-copy-bd: rgba(51, 65, 85, 0.26);
+  --v37-fav-on-bg: linear-gradient(180deg, #fffbeb, #fef3c7);
+  --v37-fav-on-bd: rgba(217, 119, 6, 0.45);
+  --v37-fav-on-ink: #92400e;
+  --v37-tag-bg: rgba(241, 245, 249, 0.78);
+  --v37-tag-bd: rgba(15, 23, 42, 0.13);
+  --v37-nd-on-bg: rgba(16, 185, 129, 0.10);
+  --v37-nd-on-bd: rgba(5, 150, 105, 0.32);
+  --v37-nd-on-ink: #047857;
+  --v37-nd-off-bg: rgba(148, 163, 184, 0.10);
+  --v37-nd-off-bd: rgba(100, 116, 139, 0.28);
+  --v37-nd-off-ink: #64748b;
+}
+
+html:root:is(.theme-dark, .dark, .zalnet-dark) {
+  --v37-input-bg: rgba(15, 23, 42, 0.88);
+  --v37-input-bd: rgba(255, 255, 255, 0.24);
+  --v37-input-bd-h: rgba(255, 255, 255, 0.40);
+  --v37-input-focus-bd: #60a5fa;
+  --v37-input-focus-ring: rgba(96, 165, 250, 0.22);
+  --v37-card-bd: rgba(255, 255, 255, 0.18);
+  --v37-subcard-bg: rgba(15, 23, 42, 0.56);
+  --v37-subcard-bd: rgba(255, 255, 255, 0.15);
+
+  --v37-io-bg: linear-gradient(155deg, rgba(51, 65, 85, 0.78) 0%, rgba(30, 41, 59, 0.58) 55%, rgba(51, 65, 85, 0.72) 100%);
+  --v37-io-bg-h: linear-gradient(155deg, rgba(71, 85, 105, 0.88) 0%, rgba(51, 65, 85, 0.72) 55%, rgba(71, 85, 105, 0.82) 100%);
+  --v37-io-bd: rgba(255, 255, 255, 0.24);
+  --v37-io-bd-h: rgba(255, 255, 255, 0.40);
+  --v37-io-shadow: 0 3px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --v37-io-upload-icon: #60a5fa;
+  --v37-io-download-icon: #34d399;
+
+  --v37-active-bg: linear-gradient(180deg, #4b5c73, #374659);
+  --v37-active-bg-h: linear-gradient(180deg, #5a6d87, #43556b);
+  --v37-active-bd: rgba(255, 255, 255, 0.28);
+
+  --v37-primary-bg: linear-gradient(180deg, #4e69d4, #3a52b8);
+  --v37-primary-bg-h: linear-gradient(180deg, #5e78e3, #4861ca);
+  --v37-primary-bd: rgba(147, 197, 253, 0.34);
+
+  --v37-danger-bg: linear-gradient(155deg, rgba(225, 29, 72, 0.26), rgba(190, 18, 60, 0.18));
+  --v37-danger-bg-h: linear-gradient(155deg, rgba(225, 29, 72, 0.38), rgba(190, 18, 60, 0.28));
+  --v37-danger-bd: rgba(251, 113, 133, 0.44);
+  --v37-danger-ink: #fecdd3;
+
+  --v37-neutral-bg: linear-gradient(160deg, rgba(51, 65, 85, 0.80), rgba(30, 41, 59, 0.72));
+  --v37-neutral-bg-h: linear-gradient(160deg, rgba(71, 85, 105, 0.88), rgba(51, 65, 85, 0.82));
+  --v37-neutral-bd: rgba(255, 255, 255, 0.22);
+  --v37-neutral-bd-h: rgba(255, 255, 255, 0.38);
+  --v37-btn-shadow: 0 2px 6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  --v37-copy-bg: linear-gradient(180deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.84));
+  --v37-copy-bg-h: linear-gradient(180deg, rgba(51, 65, 85, 0.92), rgba(30, 41, 59, 0.90));
+  --v37-copy-bd: rgba(148, 163, 184, 0.30);
+  --v37-fav-on-bg: linear-gradient(180deg, rgba(120, 53, 15, 0.65), rgba(92, 40, 12, 0.58));
+  --v37-fav-on-bd: rgba(251, 191, 36, 0.48);
+  --v37-fav-on-ink: #fde68a;
+  --v37-tag-bg: rgba(30, 41, 59, 0.55);
+  --v37-tag-bd: rgba(255, 255, 255, 0.14);
+  --v37-nd-on-bg: rgba(16, 185, 129, 0.18);
+  --v37-nd-on-bd: rgba(52, 211, 153, 0.38);
+  --v37-nd-on-ink: #6ee7b7;
+  --v37-nd-off-bg: rgba(148, 163, 184, 0.10);
+  --v37-nd-off-bd: rgba(148, 163, 184, 0.24);
+  --v37-nd-off-ink: #94a3b8;
+}
+
+/* [하단 하얀색 바(footer) 완전 삭제 + 절대 숨김 보장 (4-ID 최고 명시도)] */
+footer,
+body > footer,
+#z-lg-stage footer,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .hidden,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v31-hidden,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v34-hidden,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v37-hidden {
+  display: none !important;
+}
+
+/* =====================================================================
+ * [1] 전 화면 버튼 시맨틱 리퀴드 글래스 체계 (4-ID 최고 명시도 -> v3.3 완전 제압)
+ * ===================================================================== */
+/* [업로드 · 다운로드 통합 리퀴드 글래스 표면] */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label):is([data-v37-role="io-upload"], [data-v37-role="io-download"]),
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, a, label):is([data-v37-role="io-upload"], [data-v37-role="io-download"]) {
+  background-color: transparent !important;
+  background-image: var(--v37-io-bg) !important;
+  backdrop-filter: blur(14px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+  border: 1px solid var(--v37-io-bd) !important;
+  box-shadow: var(--v37-io-shadow) !important;
+  color: var(--v33-ink, #0f172a) !important;
+  -webkit-text-fill-color: var(--v33-ink, #0f172a) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label):is([data-v37-role="io-upload"], [data-v37-role="io-download"]):hover,
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, a, label):is([data-v37-role="io-upload"], [data-v37-role="io-download"]):hover {
+  background-image: var(--v37-io-bg-h) !important;
+  border-color: var(--v37-io-bd-h) !important;
+}
+/* 업로드 vs 다운로드 아이콘으로 명확히 구분 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content [data-v37-role="io-upload"] :is(i, svg),
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) [data-v37-role="io-upload"] :is(i, svg) {
+  color: var(--v37-io-upload-icon) !important;
+  -webkit-text-fill-color: var(--v37-io-upload-icon) !important;
+  opacity: 1 !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content [data-v37-role="io-download"] :is(i, svg),
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) [data-v37-role="io-download"] :is(i, svg) {
+  color: var(--v37-io-download-icon) !important;
+  -webkit-text-fill-color: var(--v37-io-download-icon) !important;
+  opacity: 1 !important;
+}
+
+/* [일반 보조 버튼] */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label)[data-v37-role="neutral"],
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, a, label)[data-v37-role="neutral"] {
+  background-color: transparent !important;
+  background-image: var(--v37-neutral-bg) !important;
+  border: 1px solid var(--v37-neutral-bd) !important;
+  box-shadow: var(--v37-btn-shadow) !important;
+  color: var(--v33-ink, #0f172a) !important;
+  -webkit-text-fill-color: var(--v33-ink, #0f172a) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label)[data-v37-role="neutral"]:hover,
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, a, label)[data-v37-role="neutral"]:hover {
+  background-image: var(--v37-neutral-bg-h) !important;
+  border-color: var(--v37-neutral-bd-h) !important;
+}
+
+/* [선택 · 활성 하이라이트 전용 (슬레이트 차콜)] */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label)[data-v37-role="active"],
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, a, label)[data-v37-role="active"] {
+  background-color: transparent !important;
+  background-image: var(--v37-active-bg) !important;
+  border: 1px solid var(--v37-active-bd) !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label)[data-v37-role="active"]:hover {
+  background-image: var(--v37-active-bg-h) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content [data-v37-role="active"] :is(i, svg, span:not(.v3-cat-dot)) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* [저장 · 신규 · 수정 · 일괄적용 (소프트 인디고 블루)] */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label)[data-v37-role="primary"],
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, a, label)[data-v37-role="primary"] {
+  background-color: transparent !important;
+  background-image: var(--v37-primary-bg) !important;
+  border: 1px solid var(--v37-primary-bd) !important;
+  box-shadow: 0 4px 12px rgba(63, 87, 188, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label)[data-v37-role="primary"]:hover {
+  background-image: var(--v37-primary-bg-h) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content [data-v37-role="primary"] :is(i, svg, span) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* [삭제 · 초기화 · 제외 (소프트 로즈 글래스)] */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label)[data-v37-role="danger"],
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, a, label)[data-v37-role="danger"] {
+  background-color: transparent !important;
+  background-image: var(--v37-danger-bg) !important;
+  border: 1px solid var(--v37-danger-bd) !important;
+  box-shadow: var(--v37-btn-shadow) !important;
+  color: var(--v37-danger-ink) !important;
+  -webkit-text-fill-color: var(--v37-danger-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label)[data-v37-role="danger"]:hover {
+  background-image: var(--v37-danger-bg-h) !important;
+  border-color: var(--v37-danger-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content [data-v37-role="danger"] :is(i, svg, span) {
+  color: var(--v37-danger-ink) !important;
+  -webkit-text-fill-color: var(--v37-danger-ink) !important;
+}
+
+/* 섹션 제목용 .ui-text-btn 가짜 버튼 박스 제거 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content button.ui-text-btn {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 2px 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  color: var(--v33-ink, #0f172a) !important;
+  -webkit-text-fill-color: var(--v33-ink, #0f172a) !important;
+}
+
+/* =====================================================================
+ * [2] 통합 상단 컨트롤 카드 UX/UI (공급 발주서 / 제품 비교 / 매입 발주서 / 매출 필터)
+ * ===================================================================== */

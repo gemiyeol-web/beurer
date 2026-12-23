@@ -1,0 +1,273 @@
+
+/* =====================================================================
+ * [0] 한결 연하고 맑은 프로스트 슬레이트 블루 물방울 & 리퀴드 글래스 토큰
+ * ===================================================================== */
+:root,
+html:not(.theme-dark):not(.dark):not(.zalnet-dark) {
+  --v48-track-bg: rgba(148, 163, 184, 0.13);
+  --v48-track-bd: rgba(15, 23, 42, 0.08);
+  --v48-track-sh: inset 0 1.5px 4px rgba(15, 23, 42, 0.06), 0 1px 0 rgba(255, 255, 255, 0.90);
+
+  /* 연하고 부드러운 프로스트 슬레이트 블루 물방울 */
+  --v48-drop-bg:
+    radial-gradient(125% 95% at 50% -10%, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.10) 48%, transparent 58%),
+    linear-gradient(180deg, rgba(140, 157, 178, 0.88) 0%, rgba(112, 130, 152, 0.92) 100%);
+  --v48-drop-bd: rgba(255, 255, 255, 0.46);
+  --v48-drop-sh:
+    0 5px 14px rgba(71, 85, 105, 0.17),
+    0 1.5px 4px rgba(15, 23, 42, 0.09),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.56),
+    inset 0 -2px 4px rgba(51, 65, 85, 0.16);
+  --v48-drop-arc: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 60%, transparent 100%);
+  --v48-drop-caustic: radial-gradient(ellipse at 50% 100%, rgba(226, 236, 248, 0.36) 0%, transparent 72%);
+  --v48-drop-active-ink: #ffffff;
+  --v48-drop-active-tsh: 0 1px 1.5px rgba(15, 23, 42, 0.16);
+  --v48-drop-muted: #526071;
+  --v48-drop-hover: #0f172a;
+
+  --v48-lg-ctrl-bg: linear-gradient(168deg, rgba(255, 255, 255, 0.86) 0%, rgba(241, 245, 249, 0.58) 58%, rgba(255, 255, 255, 0.78) 100%);
+  --v48-lg-ctrl-bg-h: linear-gradient(168deg, rgba(255, 255, 255, 0.96) 0%, rgba(232, 238, 246, 0.78) 100%);
+  --v48-lg-ctrl-bd: rgba(15, 23, 42, 0.13);
+  --v48-lg-ctrl-bd-h: rgba(15, 23, 42, 0.28);
+  --v48-lg-ctrl-sh: 0 3px 10px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04), inset 0 1px 0.5px rgba(255, 255, 255, 0.96), inset 0 -1px 1px rgba(15, 23, 42, 0.04);
+  --v48-shelf-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.80), rgba(244, 247, 251, 0.62));
+  --v48-shelf-bd: rgba(15, 23, 42, 0.11);
+}
+
+html:is(.theme-dark, .dark, .zalnet-dark) {
+  --v48-track-bg: rgba(0, 0, 0, 0.30);
+  --v48-track-bd: rgba(255, 255, 255, 0.11);
+  --v48-track-sh: inset 0 2px 6px rgba(0, 0, 0, 0.40), 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  --v48-drop-bg:
+    radial-gradient(125% 95% at 50% -10%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 48%, transparent 58%),
+    linear-gradient(180deg, rgba(118, 138, 166, 0.78) 0%, rgba(86, 105, 132, 0.84) 100%);
+  --v48-drop-bd: rgba(255, 255, 255, 0.30);
+  --v48-drop-sh:
+    0 6px 18px rgba(0, 0, 0, 0.38),
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.34),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.28);
+  --v48-drop-arc: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0.05) 60%, transparent 100%);
+  --v48-drop-caustic: radial-gradient(ellipse at 50% 100%, rgba(191, 219, 254, 0.28) 0%, transparent 72%);
+  --v48-drop-active-ink: #ffffff;
+  --v48-drop-active-tsh: 0 1px 2px rgba(0, 0, 0, 0.26);
+  --v48-drop-muted: #94a3b8;
+  --v48-drop-hover: #f8fafc;
+
+  --v48-lg-ctrl-bg: linear-gradient(168deg, rgba(44, 56, 76, 0.72) 0%, rgba(24, 34, 50, 0.56) 100%);
+  --v48-lg-ctrl-bg-h: linear-gradient(168deg, rgba(60, 74, 98, 0.84) 0%, rgba(36, 48, 68, 0.72) 100%);
+  --v48-lg-ctrl-bd: rgba(255, 255, 255, 0.16);
+  --v48-lg-ctrl-bd-h: rgba(255, 255, 255, 0.32);
+  --v48-lg-ctrl-sh: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0.5px rgba(255, 255, 255, 0.16);
+  --v48-shelf-bg: linear-gradient(165deg, rgba(36, 48, 66, 0.78), rgba(20, 29, 44, 0.64));
+  --v48-shelf-bd: rgba(255, 255, 255, 0.14);
+}
+
+.v48-hidden,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-hidden {
+  display: none !important;
+}
+
+/* =====================================================================
+ * [1] 상단 정렬·높이 & 공급/매입 STEP 1 정리
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #view-po > #po-sub-supply,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #view-po > #po-sub-purchase {
+  margin-top: 0 !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #po-sub-purchase > .v37-unified-card,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #po-sub-supply > .v37-unified-card {
+  padding: 16px 20px !important;
+  gap: 14px !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(#po-sub-purchase, #po-sub-supply) > .v37-unified-card > .v37-unified-row:first-child {
+  min-height: 46px !important;
+  align-items: center !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(#po-sub-purchase, #po-sub-supply) .v37-unified-group {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  gap: 10px !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(#po-sub-purchase, #po-sub-supply) .v37-unified-actions:not(:has(input[type="text"])) {
+  padding: 4px !important;
+  min-height: 44px !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(#po-sub-purchase, #po-sub-supply) .v37-unified-actions:not(:has(input[type="text"])) > :is(button, a, label) {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 14px !important;
+  font-size: 12.5px !important;
+}
+
+/* =====================================================================
+ * [2] 연한 물방울 본체 & 단일 트랙 (5-ID 명시도 -> 흰 배경 덮임·중첩 완전 방지)
+ * ===================================================================== */
+.v48-droplet-thumb {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  border-radius: 999px !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+  box-sizing: border-box !important;
+  background: var(--v48-drop-bg) !important;
+  border: 1px solid var(--v48-drop-bd) !important;
+  box-shadow: var(--v48-drop-sh) !important;
+  transform-origin: center center !important;
+  will-change: transform, width, height, opacity !important;
+  transition-property: opacity !important;
+  transition-duration: 0.22s !important;
+}
+.v48-droplet-thumb::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 2px !important;
+  left: 12px !important;
+  right: 12px !important;
+  height: 44% !important;
+  border-radius: 999px !important;
+  background: var(--v48-drop-arc) !important;
+  pointer-events: none !important;
+}
+.v48-droplet-thumb::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 1.5px !important;
+  left: 16px !important;
+  right: 16px !important;
+  height: 24% !important;
+  border-radius: 999px !important;
+  background: var(--v48-drop-caustic) !important;
+  pointer-events: none !important;
+}
+.v48-droplet-thumb.v48-drop-hidden {
+  opacity: 0 !important;
+}
+
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 2px !important;
+  padding: 4px !important;
+  min-height: 44px !important;
+  border-radius: 999px !important;
+  background: var(--v48-track-bg) !important;
+  background-color: var(--v48-track-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--v48-track-bd) !important;
+  box-shadow: var(--v48-track-sh) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: hidden !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill.v48-pill-sm {
+  min-height: 38px !important;
+  padding: 3px !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button:not(.v48-hidden),
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button:not(.v48-hidden):hover,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button[data-v37-role="active"]:not(.v48-hidden),
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button[data-v37-role="neutral"]:not(.v48-hidden),
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button[data-z-lg-sub-active="1"]:not(.v48-hidden),
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button[data-z-lg-sub-active="0"]:not(.v48-hidden),
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button[data-z-lg-primary="1"]:not(.v48-hidden) {
+  position: relative !important;
+  z-index: 2 !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 15px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--v48-drop-muted) !important;
+  -webkit-text-fill-color: var(--v48-drop-muted) !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill.v48-pill-sm > button:not(.v48-hidden) {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 13px !important;
+  font-size: 12px !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button:not(.v48-hidden):hover {
+  color: var(--v48-drop-hover) !important;
+  -webkit-text-fill-color: var(--v48-drop-hover) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button[data-v48-seg-on="1"]:not(.v48-hidden),
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button[data-v48-seg-on="1"]:not(.v48-hidden):hover,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button[data-v48-seg-on="1"]:not(.v48-hidden) :is(i, svg, span:not(#sales-records-count-badge)) {
+  color: var(--v48-drop-active-ink) !important;
+  -webkit-text-fill-color: var(--v48-drop-active-ink) !important;
+  text-shadow: var(--v48-drop-active-tsh) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-droplet-pill > button[data-v48-seg-on="1"] #sales-records-count-badge {
+  background: rgba(255, 255, 255, 0.26) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* =====================================================================
+ * [3] 매출 분석 통합 서브뷰 바 (좌: 4탭 물방울 / 우: 업로드·붙여넣기·다운로드 캡슐)
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-sales-unified-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px 14px !important;
+  padding: 10px 14px !important;
+  border-radius: 22px !important;
+  background-color: var(--tg-surface, rgba(255, 255, 255, 0.92)) !important;
+  border: 1px solid var(--tg-surface-bd, rgba(15, 23, 42, 0.09)) !important;
+  box-shadow: var(--tg-surface-shadow, 0 2px 10px rgba(15, 23, 42, 0.04)) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-sales-unified-bar .v37-unified-actions {
+  margin-left: auto !important;
+  padding: 3px !important;
+  min-height: 38px !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v48-sales-unified-bar .v37-unified-actions > :is(button, a, label) {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 12px !important;
+  font-size: 12px !important;
+}
+/* 상단 액션 바 이동 후 매출 분석 KPI 카드 최상단 여백 0 */
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #ndelivery-sub-sales > :first-child {
+  margin-top: 0 !important;
+}
+
+/* =====================================================================
+ * [4] 매입 발주서 거래처 컴팩트 바 + 동일 행 인라인 펼침 선반
+ * ===================================================================== */
+
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #po-sub-purchase .v43-buy-hide-row,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips > .v43-orig-hidden {
+  display: none !important;
+}

@@ -1,0 +1,21 @@
+
+ @layer mist{
+ html:root {--accent:var(--desk-accent,#f97316)!important;--active:var(--z-accent-text-light,#c2410c)!important}
+ html:is(.theme-dark,.dark){--active:var(--z-accent-text-dark,#ffad75)!important}
+ html:root .mist-heading .mist-summary[aria-pressed=true],html:root #z-lg-rail :is(#z-lg-rail-foot,#z-lg-rail-nav)>button[data-mist-current],#main-content #viewer-product-list .mist-actions button:first-child{
+ background:linear-gradient(155deg,var(--sub),color-mix(in srgb,var(--accent) 14%,transparent)),var(--pill)!important}
+ html:root #main-content :is(#viewer-filter-favorite,#viewer-filter-ndelivery,#manager-filter-favorite,#toggle-diff-highlight,#ndelivery-export-nonzero-only):checked{background:var(--z-icon-bg,var(--accent))!important}
+ #main-content .v3-product-card[data-selected-card="1"]{background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 12%,transparent),transparent),var(--pill)!important}
+ @media(min-width:0px){
+   html.desk-hosted{--space:15px;--curve:29px}
+   html.desk-hosted body::after{background:var(--ribbon) center / 100% 100%!important}
+   html.desk-hosted .mist-lights{display:none!important}
+   html.desk-hosted .mist-heading{min-height:70px!important}
+ }
+ @media(prefers-reduced-motion:no-preference){
+ #main-content :is(.mist-actions button,[data-v37-role]),#z-lg-rail-nav>button,.mist-heading button{transition:scale .29s cubic-bezier(.2,1.45,.35,1),background .18s ease!important}
+ #main-content :is(.mist-actions button,[data-v37-role]):enabled:active,#z-lg-rail-nav>button:active,.mist-heading button:enabled:active{scale:.95 .91}
+ .mist-heading button:enabled:hover,#main-content .mist-actions button:hover{scale:1.04}
+ }
+ }
+ 

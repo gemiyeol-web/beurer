@@ -1,0 +1,18 @@
+
+html.cpu-guard-hidden *,
+html.cpu-guard-hidden *::before,
+html.cpu-guard-hidden *::after,
+html.cpu-guard-idle *,
+html.cpu-guard-idle *::before,
+html.cpu-guard-idle *::after {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+[class*="backdrop-blur"] {
+  will-change: auto;
+}

@@ -1,0 +1,209 @@
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #po-sub-purchase > .v37-unified-card > div:has(#buy-po-vendor-quick-chips) {
+  display: block !important;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--tg-surface-bd, rgba(15, 23, 42, 0.09)) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips {
+  display: block !important;
+  margin-top: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips > div.v43-vendor-ui {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 10px 12px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips > div.v43-vendor-ui > div.v43-vendor-cat-row {
+  position: relative !important;
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 2px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  padding: 4px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: var(--v48-track-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--v48-track-bd) !important;
+  box-shadow: var(--v48-track-sh) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips button.v43-cat-pill {
+  position: relative !important;
+  z-index: 2 !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--v48-drop-muted) !important;
+  -webkit-text-fill-color: var(--v48-drop-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips button.v43-cat-pill:hover,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips button.v43-cat-pill[data-has-sel="1"] {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--v48-drop-hover) !important;
+  -webkit-text-fill-color: var(--v48-drop-hover) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips button.v43-cat-pill[data-open="1"],
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips button.v43-cat-pill[data-open="1"]:hover,
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips button.v43-cat-pill[data-open="1"] :is(i, span) {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--v48-drop-active-ink) !important;
+  -webkit-text-fill-color: var(--v48-drop-active-ink) !important;
+  text-shadow: var(--v48-drop-active-tsh) !important;
+}
+.v43-cat-pill-left { display: inline-flex !important; align-items: center !important; gap: 6px !important; }
+.v43-cat-pill-right { display: inline-flex !important; align-items: center !important; gap: 5px !important; flex-shrink: 0 !important; }
+.v43-cat-count { font-size: 11px !important; font-weight: 700 !important; padding: 1.5px 6px !important; border-radius: 999px !important; background: rgba(15, 23, 42, 0.08) !important; line-height: 1.2 !important; }
+html:is(.theme-dark, .dark, .zalnet-dark) .v43-cat-count { background: rgba(255, 255, 255, 0.12) !important; }
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips button.v43-cat-pill[data-open="1"] .v43-cat-count {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.v43-cat-chev { font-size: 9.5px !important; opacity: 0.78 !important; transition-property: transform !important; transition-duration: 0.26s !important; }
+button.v43-cat-pill[data-open="1"] .v43-cat-chev { transform: rotate(180deg) !important; }
+
+@keyframes v48ShelfIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips > div.v43-vendor-ui > div.v43-vendor-drawer {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  flex: 0 1 auto !important;
+  min-height: 44px !important;
+  padding: 6px 12px !important;
+  border-radius: 22px !important;
+  background: var(--v48-shelf-bg) !important;
+  border: 1px solid var(--v48-shelf-bd) !important;
+  box-shadow: var(--v48-lg-ctrl-sh) !important;
+  box-sizing: border-box !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips > div.v43-vendor-ui > div.v43-vendor-drawer[data-v48-anim="1"] {
+  animation: v48ShelfIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips > div.v43-vendor-ui > div.v43-vendor-drawer.v44-drawer-closed {
+  display: none !important;
+}
+.v48-shelf-divider { width: 1px !important; height: 18px !important; background: var(--v48-track-bd) !important; margin: 0 2px !important; flex-shrink: 0 !important; }
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips button.v43-drawer-mini-btn {
+  height: 30px !important; min-height: 30px !important; max-height: 30px !important;
+  padding: 0 11px !important; border-radius: 999px !important; font-size: 11.5px !important; font-weight: 700 !important;
+  background: var(--v48-lg-ctrl-bg) !important; background-color: transparent !important;
+  border: 1px solid var(--v48-lg-ctrl-bd) !important;
+  color: var(--tg-ink-2, #374151) !important; -webkit-text-fill-color: var(--tg-ink-2, #374151) !important; box-shadow: none !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content #buy-po-vendor-quick-chips .v43-vendor-drawer > button:not(.v43-drawer-mini-btn) {
+  height: 30px !important; min-height: 30px !important; max-height: 30px !important;
+  padding: 0 12px !important; border-radius: 999px !important; font-size: 12px !important; font-weight: 700 !important;
+}
+.v48-vendor-closed-hint {
+  display: inline-flex !important; align-items: center !important; gap: 6px !important; height: 32px !important; padding: 0 12px !important;
+  border-radius: 999px !important; font-size: 11.5px !important; font-weight: 700 !important;
+  color: var(--tg-ink-muted, #64748b) !important; background: var(--tg-flat-tag-bg, rgba(15, 23, 42, 0.055)) !important; white-space: nowrap !important;
+}
+
+/* =====================================================================
+ * [5] 매출 분석 기간 필터: 날짜 기준 물방울 2버튼 + 리퀴드 글래스 정돈
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content label:has(#sales-date-basis),
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v3-lg-select-wrap { display: none !important; }
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v37-sales-filter-card {
+  padding: 16px 20px !important; gap: 12px !important; border-radius: var(--tg-r-shell, 24px) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v37-sales-filter-card > div {
+  display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v37-sales-filter-card > div + div {
+  padding-top: 12px !important; border-top: 1px solid var(--tg-surface-bd, rgba(15, 23, 42, 0.09)) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v37-sales-filter-card select {
+  height: 36px !important; min-height: 36px !important; max-height: 36px !important; padding: 0 32px 0 15px !important;
+  border-radius: 999px !important; font-size: 12.5px !important; font-weight: 700 !important;
+  background-color: transparent !important; background-image: var(--v48-lg-ctrl-bg) !important;
+  border: 1px solid var(--v48-lg-ctrl-bd) !important; box-shadow: var(--v48-lg-ctrl-sh) !important;
+  color: var(--tg-ink, #111827) !important; -webkit-text-fill-color: var(--tg-ink, #111827) !important; cursor: pointer !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v37-sales-filter-card :is(div, span):has(> input[type="date"]) {
+  display: inline-flex !important; align-items: center !important; gap: 8px !important; height: 36px !important; min-height: 36px !important;
+  padding: 0 15px !important; border-radius: 999px !important; background-color: transparent !important; background-image: var(--v48-lg-ctrl-bg) !important;
+  border: 1px solid var(--v48-lg-ctrl-bd) !important; box-shadow: var(--v48-lg-ctrl-sh) !important; box-sizing: border-box !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v37-sales-filter-card input[type="date"] {
+  height: 30px !important; min-height: 30px !important; padding: 0 4px !important; margin: 0 !important;
+  border: none !important; background: transparent !important; background-image: none !important; box-shadow: none !important;
+  font-size: 12.5px !important; font-weight: 700 !important; color: var(--tg-ink, #111827) !important; -webkit-text-fill-color: var(--tg-ink, #111827) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v37-sales-filter-card #sales-filter-search {
+  height: 36px !important; min-height: 36px !important; padding-left: 36px !important; padding-right: 36px !important;
+  border-radius: 999px !important; font-size: 12.5px !important; background-color: transparent !important; background-image: var(--v48-lg-ctrl-bg) !important;
+  border: 1px solid var(--v48-lg-ctrl-bd) !important; box-shadow: var(--v48-lg-ctrl-sh) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v37-sales-filter-card button:not(.ui-close-btn):not([data-v48-basis]):not([data-v37-role="danger"]) {
+  height: 34px !important; min-height: 34px !important; max-height: 34px !important; padding: 0 14px !important;
+  border-radius: 999px !important; font-size: 12px !important; font-weight: 700 !important;
+  background-color: transparent !important; background-image: var(--v48-lg-ctrl-bg) !important;
+  border: 1px solid var(--v48-lg-ctrl-bd) !important; box-shadow: var(--v48-lg-ctrl-sh) !important;
+  color: var(--tg-ink, #111827) !important; -webkit-text-fill-color: var(--tg-ink, #111827) !important;
+}
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content .v37-sales-filter-card button[data-v37-role="danger"] {
+  height: 36px !important; min-height: 36px !important; padding: 0 15px !important; border-radius: 999px !important; font-size: 12px !important;
+}
+
+/* =====================================================================
+ * [6] 사이드바 세로 물방울 + 하단 보호 + STEP 3 정리 + 72px 이미지 + STEP 2=3 높이
+ * ===================================================================== */
+html body #z-lg-rail#z-lg-rail {
+  top: 12px !important; bottom: 16px !important; height: auto !important; max-height: calc(100vh - 28px) !important;
+  display: flex !important; flex-direction: column !important; overflow: hidden !important;
+  padding: 10px 10px 12px 10px !important; gap: 6px !important; box-sizing: border-box !important;
+}
+html body #z-lg-rail#z-lg-rail #z-lg-rail-nav#z-lg-rail-nav {
+  position: relative !important; flex: 1 1 auto !important; min-height: 0 !important;
+  overflow-y: auto !important; overflow-x: hidden !important; gap: 3px !important; padding: 2px 2px 4px 2px !important; scrollbar-width: thin !important;
+}

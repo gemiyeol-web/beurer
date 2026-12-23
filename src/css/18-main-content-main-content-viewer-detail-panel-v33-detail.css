@@ -1,0 +1,112 @@
+html body #main-content#main-content #viewer-detail-panel .v33-detail-card {
+  background: var(--v33-card-bg) !important; background-color: transparent !important;
+  backdrop-filter: blur(16px) saturate(160%) !important; -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid var(--v33-border-glass) !important; border-radius: 16px !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--v33-inset) !important;
+  padding: 16px 18px !important; overflow: hidden !important; box-sizing: border-box !important;
+}
+html body #main-content#main-content #viewer-detail-panel .grid:has(> .v33-detail-card) { align-items: stretch !important; gap: 14px !important; }
+html body #main-content#main-content #viewer-detail-panel .v33-detail-card .overflow-x-auto { border-radius: 10px !important; border: 1px solid var(--v33-border) !important; background: var(--v33-sub-bg) !important; }
+html body #main-content#main-content #viewer-detail-panel .v33-detail-top-bar { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; }
+html body #main-content#main-content #viewer-detail-panel .v33-detail-top-bar :is(button, a) {
+  height: 32px !important; min-height: 32px !important; max-height: 32px !important;
+  padding: 0 12px !important; border-radius: 10px !important; font-size: 12px !important; font-weight: 700 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important;
+}
+html body #main-content#main-content #viewer-detail-panel .v33-detail-top-bar .v3-cat-badge { height: 32px !important; padding: 0 11px !important; border-radius: 10px !important; font-size: 12px !important; }
+html body #main-content#main-content #viewer-detail-panel .v33-detail-card button:not(.v33-detail-top-btn):not(.ui-text-btn) {
+  height: 28px !important; min-height: 28px !important; max-height: 28px !important;
+  padding: 0 10px !important; border-radius: 8px !important; font-size: 11.5px !important; font-weight: 700 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important;
+}
+/* 상세 섹션 제목 옆 중복 인라인 '수정'/'클릭하여 제원 수정' 알약 숨김 (클릭 시 팝업 수정은 유지) */
+html body #main-content#main-content #viewer-detail-panel button.ui-text-btn > span:has(> .fa-pen),
+html body #main-content#main-content #viewer-detail-panel button.ui-text-btn > span:has(> .fa-pen-to-square),
+html body #main-content#main-content #viewer-detail-panel h2 > span.ui-micro-btn {
+  display: none !important;
+}
+
+/* [5] 테이블 카드 헤더 하단 직각 정렬 */
+html body #main-content#main-content :is(#sales-view-trend, #sales-view-product, #sales-view-records) > div { border-radius: 14px !important; overflow: hidden !important; }
+html body #main-content#main-content :is(#sales-view-trend, #sales-view-product, #sales-view-records) > div > div:first-child,
+html body #main-content#main-content div:has(> .overflow-x-auto) > div:first-child:not(.overflow-x-auto) {
+  border-radius: 0 !important; border: none !important; border-bottom: 1px solid var(--v33-border) !important;
+  box-shadow: none !important; background: var(--v33-hdr-bg) !important; background-image: none !important; margin: 0 !important;
+}
+html body #main-content#main-content #sales-view-records > div > div:last-child {
+  border-radius: 0 !important; border: none !important; border-top: 1px solid var(--v33-border) !important;
+  box-shadow: none !important; background: var(--v33-hdr-bg) !important; background-image: none !important;
+}
+
+/* [6] 검색창·닫기(×)·카드 선택 하이라이트·시그니처 도트·비교 칩·매출 바 */
+html body #main-content#main-content :is(input[type="search"], #viewer-search-input, #manager-search-input, #compare-search-input, #ndelivery-step1-search, #stock-search-input, #sales-filter-search, #po-picker-search, #buy-po-picker-search) {
+  background-color: var(--v33-input-bg) !important; background-image: none !important; color: var(--v33-ink) !important;
+  border: 1px solid var(--v33-border) !important; border-radius: 10px !important; padding-right: 34px !important; height: 34px !important; min-height: 34px !important; box-sizing: border-box !important;
+}
+html body #main-content#main-content :is(input[type="search"], #viewer-search-input, #manager-search-input, #compare-search-input, #ndelivery-step1-search, #stock-search-input, #sales-filter-search, #po-picker-search, #buy-po-picker-search):focus { background-color: var(--v33-input-focus) !important; }
+html body #main-content#main-content button.ui-close-btn.ui-close-btn {
+  position: absolute !important; right: 6px !important; top: 50% !important; transform: translateY(-50%) !important;
+  width: 22px !important; height: 22px !important; min-width: 22px !important; min-height: 22px !important; max-width: 22px !important; max-height: 22px !important;
+  padding: 0 !important; margin: 0 !important; border-radius: 7px !important; background: transparent !important; background-image: none !important;
+  border: none !important; box-shadow: none !important; color: var(--v33-ink-muted) !important; -webkit-text-fill-color: var(--v33-ink-muted) !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; z-index: 4 !important;
+}
+html body #main-content#main-content button.ui-close-btn.ui-close-btn:hover { background: var(--v33-menu-hover) !important; color: var(--v33-ink) !important; -webkit-text-fill-color: var(--v33-ink) !important; transform: translateY(-50%) !important; }
+
+html body #main-content#main-content .v3-product-card { background: var(--v33-card-bg) !important; background-color: transparent !important; border: 1px solid var(--v33-border-glass) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 var(--v33-inset) !important; border-radius: 12px !important; }
+html body #main-content#main-content .v3-product-card:hover { background: var(--v33-card-hover) !important; border-color: var(--v33-card-active-bd) !important; }
+html body #main-content#main-content .v3-product-card[data-selected-card="1"] { background: var(--v33-card-active-bg) !important; border: 1.5px solid var(--v33-card-active-bd) !important; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14), inset 4px 0 0 #ea580c, inset 0 1px 0 var(--v33-inset) !important; }
+
+html body #main-content#main-content .v3-cat-badge {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important;
+  height: 22px !important; padding: 0 8px !important; border-radius: 7px !important; background: var(--v33-badge-bg) !important; background-image: none !important;
+  border: 1px solid var(--v33-border) !important; color: var(--v33-ink) !important; -webkit-text-fill-color: var(--v33-ink) !important;
+  font-size: 11px !important; font-weight: 700 !important; line-height: 1 !important; white-space: nowrap !important; flex-shrink: 0 !important;
+}
+.v3-cat-dot { width: 8px !important; height: 8px !important; min-width: 8px !important; min-height: 8px !important; border-radius: 9999px !important; display: inline-block !important; flex-shrink: 0 !important; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.78) !important; }
+.v3-cat-badge::before, .v3-cat-badge::after, .v3-cat-badge .z-lg-cat-dot, .v3-cat-badge [data-z-lg-orig-dot="1"],
+#viewer-category-bar > button::before, #viewer-category-bar > button::after, #viewer-category-bar > button .z-lg-cat-dot, #viewer-category-bar > button [data-z-lg-orig-dot="1"] { display: none !important; content: none !important; }
+
+html body #main-content#main-content #compare-selector-chips { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 8px !important; }
+html body #main-content#main-content .v3-compare-chip {
+  display: inline-flex !important; align-items: center !important; gap: 7px !important; height: 34px !important; padding: 0 5px !important; border-radius: 10px !important;
+  background: var(--v33-chip-bg) !important; backdrop-filter: blur(14px) saturate(165%) !important; -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+  border: 1px solid var(--v33-border-glass) !important; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08), inset 0 1px 0 var(--v33-inset) !important;
+  color: var(--v33-ink) !important; font-size: 12.5px !important; font-weight: 700 !important;
+}
+html body #main-content#main-content .v3-compare-chip .v3-cat-chip { height: 24px !important; border-radius: 7px !important; padding: 0 8px !important; }
+html body #main-content#main-content button.v3-compare-chip-close.v3-compare-chip-close {
+  width: 24px !important; height: 24px !important; min-width: 24px !important; min-height: 24px !important; max-width: 24px !important; max-height: 24px !important;
+  padding: 0 !important; border-radius: 7px !important; background: rgba(239, 68, 68, 0.12) !important; background-image: none !important;
+  border: 1px solid rgba(239, 68, 68, 0.22) !important; box-shadow: none !important; color: #ef4444 !important; -webkit-text-fill-color: #ef4444 !important;
+  font-size: 11px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+}
+html body #main-content#main-content button.v3-compare-chip-close.v3-compare-chip-close:hover { background: #dc2626 !important; border-color: #dc2626 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+
+.v3-sales-bar-track { flex: 1 1 auto !important; min-width: 90px !important; height: 10px !important; border-radius: 9999px !important; background: var(--v33-bar-track) !important; background-image: none !important; border: 1px solid var(--v33-border) !important; overflow: hidden !important; display: block !important; }
+.v3-sales-bar-fill { height: 100% !important; border-radius: 9999px !important; background: var(--v33-bar-fill) !important; border: none !important; }
+
+.v33-kpi-0 { color: var(--v33-kpi-0) !important; -webkit-text-fill-color: var(--v33-kpi-0) !important; font-weight: 700 !important; }
+.v33-kpi-1 { color: var(--v33-kpi-1) !important; -webkit-text-fill-color: var(--v33-kpi-1) !important; font-weight: 700 !important; }
+.v33-kpi-2 { color: var(--v33-kpi-2) !important; -webkit-text-fill-color: var(--v33-kpi-2) !important; font-weight: 700 !important; }
+.v33-kpi-3 { color: var(--v33-kpi-3) !important; -webkit-text-fill-color: var(--v33-kpi-3) !important; font-weight: 700 !important; }
+.v33-kpi-4 { color: var(--v33-kpi-4) !important; -webkit-text-fill-color: var(--v33-kpi-4) !important; font-weight: 700 !important; }
+
+/* [7] STEP 1 / 카테고리 바 / 드롭다운 / 구매확정일 / 에디터 / 이미지 / 테이블 1열 / 사이드바 */
+
+
+.v3-supply-vendor-row { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; width: 100% !important; }
+.v3-supply-vendor-actions { display: inline-flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 7px !important; margin-left: auto !important; }
+html body #main-content#main-content #po-custom-vendor-input { height: 34px !important; min-height: 34px !important; width: 190px !important; border-radius: 10px !important; padding: 0 12px !important; font-size: 12.5px !important; background-color: var(--v33-input-bg) !important; color: var(--v33-ink) !important; border: 1px solid var(--v33-border) !important; }
+html body #main-content#main-content #po-vendor-chips { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 7px !important; flex: 1 1 auto !important; }
+html body #main-content#main-content #po-vendor-chips > button, html body #main-content#main-content #po-vendor-note-filter-bar > button { height: 32px !important; min-height: 32px !important; padding: 0 12px !important; border-radius: 10px !important; font-size: 12px !important; }
+
+
+
+
+
+html body #main-content#main-content #buy-po-vendor-type-filter { height: 34px !important; min-height: 34px !important; min-width: 240px !important; border-radius: 10px !important; padding: 0 12px !important; font-size: 12.5px !important; font-weight: 700 !important; background-color: var(--v33-input-bg) !important; color: var(--v33-ink) !important; border: 1px solid var(--v33-border) !important; }
+
+html body #main-content#main-content #buy-po-vendor-quick-chips { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; margin-top: 10px !important; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+@media (max-width: 900px) { html body #main-content#main-content #buy-po-vendor-quick-chips { grid-template-columns: 1fr !important; } }
+html body #main-content#main-content #buy-po-vendor-quick-chips > div { margin: 0 !important; padding: 12px 14px !important; border-radius: 12px !important; background: var(--v33-sub-bg) !important; background-image: none !important; border: 1px solid var(--v33-border) !important; box-shadow: inset 0 1px 0 var(--v33-inset) !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 8px !important; width: 100% !important; box-sizing: border-box !important; }

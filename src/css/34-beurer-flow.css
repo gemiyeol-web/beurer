@@ -1,0 +1,217 @@
+
+@layer mist{
+/* One floating glass lens follows both the main and utility menus. */
+:root {
+ --lens:linear-gradient(164deg,#fff9 0%,#ffffff2b 35%,#ffffff0a 58%,#ffffff85 100%),
+        linear-gradient(112deg,#ffffff4a,color-mix(in srgb,var(--accent) 13%,transparent));
+ --lens-edge:inset 1.2px 1.5px 1px #fffffff5,inset -1px -1.5px 1px #ffffffde,inset 0 -4px 9px #fff6,
+   inset 0 2px 5px #8597a51c,0 1px 2px #2c3b491a,0 6px 14px #243f5215;
+}
+html:is(.dark,.theme-dark){
+ --lens:linear-gradient(157deg,#ffffff3c,#ffffff0d 40%,#ffffff04 63%,#ffffff2e),linear-gradient(120deg,#ffffff08,color-mix(in srgb,var(--accent) 21%,transparent));
+ --lens-edge:inset 1px 1.3px 1px #ffffff93,inset -1px -1px 1px #ffffff60,inset 0 -3px 9px #ffffff1e,0 4px 10px #0002;
+}
+#z-lg-rail{isolation:isolate}
+#z-lg-rail .flow-lens{
+ position:absolute;top:0;left:0;z-index:1;pointer-events:none;overflow:hidden;border-radius:999px;
+ background:var(--lens)!important;box-shadow:var(--lens-edge)!important;
+ backdrop-filter:saturate(155%) blur(11px);-webkit-backdrop-filter:saturate(155%) blur(11px);
+ transform-origin:50% 50%;
+}
+.flow-lens::before,.flow-lens::after{
+ content:"";position:absolute;border-radius:inherit;pointer-events:none;inset:2px;
+ background:linear-gradient(116deg,#fff 1%,#fff0 27%,transparent 78%,#fff9) border-box;
+ border:1px solid transparent;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.7
+}
+.flow-lens::after{inset:0;background:linear-gradient(164deg,transparent 38%,#fff9 68%,transparent 87%) border-box}
+.flow-lens>span{position:absolute;inset:0;opacity:0;background:linear-gradient(112deg,transparent 27%,#fff7 47%,transparent 62%)}
+html:root #z-lg-rail :is(#z-lg-rail-foot,#z-lg-rail-nav)>button{position:relative!important;z-index:2!important;border-radius:999px!important}
+html:root #z-lg-rail :is(#z-lg-rail-foot,#z-lg-rail-nav)>button[data-mist-current][aria-current]{
+ background:transparent!important;box-shadow:none!important;color:var(--t)!important;-webkit-text-fill-color:var(--t)!important;font-weight:750!important
+}
+html:root #z-lg-rail #z-lg-rail-nav>button[data-mist-current] i,
+html:root #z-lg-rail #z-lg-rail-foot>button[data-mist-current] i{color:var(--active)!important;-webkit-text-fill-color:var(--active)!important}
+html:root #z-lg-rail #z-lg-rail-nav>button :is(#po-count-badge,#compare-count-badge,.v3-rail-badge){
+ font-size:11px!important;min-width:20px!important;height:18px!important;line-height:18px!important;padding:0 5px!important;
+ color:var(--secondary)!important;-webkit-text-fill-color:var(--secondary)!important;box-shadow:var(--rim)!important;background:var(--field)!important;
+ text-align:center;flex:none;border-radius:99px;margin-left:auto
+}
+html:root #z-lg-rail #z-lg-rail-nav>button[data-mist-current] :is(#po-count-badge,#compare-count-badge,.v3-rail-badge){
+ color:var(--active)!important;-webkit-text-fill-color:var(--active)!important
+}
+#z-lg-rail #z-lg-rail-nav>button:focus-visible,.mist-arrows button:focus-visible{outline:2px solid var(--active)!important;outline-offset:-3px}
+#z-lg-rail #z-lg-rail-head{padding-block:10px 13px!important}
+#z-lg-rail #z-lg-rail-widget{position:relative;z-index:2}
+#z-lg-rail #z-lg-theme-btn .flow-theme{
+ display:flex!important;align-items:center!important;margin-left:auto;width:46px;height:23px;border-radius:22px;position:relative;flex:none;
+ box-shadow:inset 0 1.5px 3px #4d769444,inset 0 -1px 1px #ffffffe0,0 1px 1px #fff7!important;
+ background:linear-gradient(165deg,#85c8f2,#d5f0ff)!important
+}
+#z-lg-rail #z-lg-theme-btn .flow-theme .flow-orb{
+ position:absolute;display:grid!important;place-items:center;left:-1px;top:-2px;width:26px;height:26px;
+ border-radius:50%;background:linear-gradient(155deg,#fff,#ffffff6b 59%,#fff9)!important;
+ box-shadow:inset 1px 1.5px 1px #fff,inset -1px -1px 2px #fffc,0 2px 5px #33547642!important;
+ transition:transform .47s cubic-bezier(.27,1.55,.36,1)!important
+}
+html:root #z-lg-rail #z-lg-theme-btn .flow-theme .flow-orb i{
+ grid-area:1/1;font-size:14px!important;font-weight:900!important;color:#f19516!important;-webkit-text-fill-color:#f19516!important;opacity:1!important
+}
+html:root:not(.dark,.theme-dark) #z-lg-rail #z-lg-theme-btn .flow-orb .fa-moon,
+html:is(.theme-dark,.dark) #z-lg-rail #z-lg-theme-btn .flow-orb .fa-sun{display:none!important}
+html:is(.theme-dark,.dark) #z-lg-rail #z-lg-theme-btn .flow-theme{background:linear-gradient(135deg,#151e35,#40587e)!important;box-shadow:inset 0 1px 2px #0006,inset 0 -1px 1px #fff4!important}
+html:is(.theme-dark,.dark) #z-lg-rail #z-lg-theme-btn .flow-theme .flow-orb{transform:translateX(22px);background:linear-gradient(152deg,#809cc8,#293859 60%,#53688b)!important}
+html:root:is(.theme-dark,.dark) #z-lg-rail #z-lg-theme-btn .flow-theme .flow-orb .fa-moon{color:#ffdb87!important;-webkit-text-fill-color:#ffdb87!important}
+@media(min-width:0px){html.z-lg-rail-collapsed #z-lg-rail #z-lg-theme-btn .flow-theme{display:none!important}}
+
+
+
+@media(prefers-reduced-motion:reduce){
+ html #z-lg-rail *,.mist-heading button,#main-content input::before{transition:none!important;animation:none!important}
+}
+#ndelivery-sub-sales:has(#v48-sales-tab-daily) :is(#btn-sales-view-trend,#sales-trend-grouping-controls),
+#view-ndelivery:has(#ndelivery-sub-sales:not(.hidden)) #ndelivery-unified-top-card{display:none!important}
+
+/* Supply quote editor. Keep every existing input and the original export table order. */
+#main-content #po-step3-panel{min-width:0!important;container:order / inline-size}
+#main-content table .ui-close-btn:not(.absolute),#main-content #po-cart-table-body .remove-supply-item{
+ position:static!important;inset:auto!important;transform:none!important;translate:none!important;
+ align-items:center!important;justify-content:center!important;flex:none!important;
+}
+#main-content #po-cart-table-body .remove-supply-item{
+ display:inline-flex!important;width:31px!important;height:31px!important;min-width:31px!important;max-width:none!important;
+ min-height:31px!important;max-height:none!important;border:0!important;border-radius:50%!important;padding:0!important;
+ color:var(--secondary)!important;-webkit-text-fill-color:var(--secondary)!important;font-size:15px!important;
+ box-shadow:var(--rim),var(--tab-shadow)!important;background:var(--pill)!important;cursor:pointer
+}
+#main-content #po-cart-table-body .remove-supply-item:hover{background:#ee536521!important;color:#de304d!important;-webkit-text-fill-color:currentColor!important}
+#main-content #po-cart-table-body .po-inline-group,#main-content #po-cart-table-body .po-sub-meta{
+ display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:wrap!important;min-width:0!important
+}
+#main-content #po-cart-table-body .po-sub-meta{font-size:11.5px!important;color:var(--muted)!important;line-height:1.5!important;margin-top:5px!important}
+#main-content #po-cart-table-body .po-inline-group :is(input,select),
+#main-content #po-cart-table-body .po-mini-sel{
+ height:32px!important;min-height:32px!important;border-radius:11px!important;padding:0 7px!important;
+ font-size:12.5px!important;max-width:100%!important;color:var(--t)!important;-webkit-text-fill-color:var(--t)!important;
+ background:var(--field)!important;box-shadow:inset 0 1px 2px #19254212,0 1px 1px var(--glow)!important;
+ border:1px solid var(--line)!important
+}
+#main-content #po-cart-table-body input.po-num-inp{text-align:right!important;font-variant-numeric:tabular-nums;appearance:textfield!important}
+#po-cart-table-body input::-webkit-inner-spin-button,#po-cart-table-body input::-webkit-outer-spin-button{-webkit-appearance:none!important;margin:0!important}
+#main-content #po-cart-table-body .po-qty-step{
+ width:32px!important;height:32px!important;min-width:32px!important;padding:0!important;display:grid!important;place-items:center;
+ border-radius:50%!important;color:var(--active)!important;-webkit-text-fill-color:var(--active)!important;
+ font-size:16px!important;box-shadow:var(--rim),var(--tab-shadow)!important;background:var(--pill)!important
+}
+#main-content #po-step3-panel .po-wb-kpis{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+#main-content #po-step3-panel .po-wb-kpi{min-width:0!important;height:auto!important;overflow-wrap:anywhere}
+#main-content #po-step3-panel .po-wb-kpi-val{font-size:clamp(14px,2.6cqi,18px)!important;line-height:1.28!important;white-space:normal!important;letter-spacing:-.035em}
+#main-content #po-step3-panel #po-kpi-margin{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:4px!important}
+#main-content #po-step3-panel .po-wb-kpi-sub{white-space:normal!important}
+@container order (max-width:695px){#main-content #po-step3-panel .po-wb-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container order (max-width:1019.99px){
+ #main-content #po-step3-panel .overflow-x-auto:has(#po-cart-table-body){overflow:visible!important;border:none!important;box-shadow:none!important;background:none!important;max-height:none!important}
+ #main-content #po-step3-panel table:has(#po-cart-table-body),#main-content #po-cart-table-body{
+  display:block!important;width:100%!important;min-width:0!important;background:none!important;border:none!important;box-shadow:none!important
+ }
+ #main-content #po-step3-panel table:has(#po-cart-table-body) thead{display:none!important}
+ #main-content #po-cart-table-body .po-ux-row{
+  display:grid!important;grid-template-columns:25px minmax(0,.9fr) minmax(0,1.1fr) 34px!important;
+  grid-template-areas:"idx name name del" "base base base base" "cost cost offer offer" "profit profit units units"!important;
+  align-items:start;gap:10px 12px;padding:14px!important;margin:12px 0!important;
+  box-shadow:var(--rim),var(--lift)!important;background:var(--sheet)!important;border:0!important;border-radius:20px!important
+ }
+ #main-content #po-cart-table-body .po-ux-row>td{
+  position:static!important;display:block!important;min-width:0!important;max-width:100%!important;width:auto!important;
+  height:auto!important;min-height:0!important;white-space:normal!important;overflow-wrap:anywhere;text-align:left!important;
+  background:transparent!important;box-shadow:none!important;border:none!important;padding:0!important;line-height:1.35!important
+ }
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(1){
+  grid-area:idx;display:grid!important;place-items:center;border-radius:50%!important;width:25px!important;height:25px!important;
+  background:var(--field)!important;box-shadow:var(--rim)!important;align-self:center
+ }
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(2){grid-area:name;align-self:center}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(2)>div:first-child{font-size:15px!important}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(3){
+  grid-area:base;display:flex!important;gap:8px;align-items:baseline;flex-wrap:wrap;
+  border-block:1px solid var(--line)!important;padding:7px 0!important
+ }
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(4){grid-area:cost}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(5){grid-area:offer}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(6){grid-area:profit}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(7){grid-area:units}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(8){grid-area:del;align-self:center}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(n+6):nth-child(-n+7){padding-top:10px!important;border-top:1px solid var(--line)!important}
+ #main-content #po-cart-table-body .po-ux-row>td :is(.justify-end,.po-inline-group){justify-content:flex-start!important;flex-wrap:wrap!important}
+ #main-content #po-cart-table-body .po-ux-row>td::before{display:block;font-size:11.5px;font-weight:660;color:var(--muted);margin-bottom:6px}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(3)::before{content:"기준 매입가 (VAT 포함)";margin:0}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(4)::before{content:"적용 매입가 (VAT 별도)"}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(5)::before{content:"공급가 (VAT 포함) · 마진율"}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(6)::before{content:"단품 마진"}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(7)::before{content:"발주 수량"}
+ #main-content #po-cart-table-body .po-ux-row>td:nth-child(7) div:last-child{font-size:13px!important;font-weight:720!important;color:var(--active)!important}
+ #main-content #po-cart-table-body tr:not(.po-ux-row) td{display:block!important;white-space:normal!important;padding:22px!important;border-radius:14px!important}
+}
+@container order (max-width:505px){
+ #main-content #po-cart-table-body .po-ux-row{grid-template-columns:25px minmax(0,1fr) 34px!important;
+ grid-template-areas:"idx name del" "base base base" "cost cost cost" "offer offer offer" "profit profit profit" "units units units"!important}
+}
+
+/* Keep purchase lines readable at narrow editor widths. */
+#main-content :is(#buy-po-preview-summary-wrap,#buy-po-preview-subtotal-wrap){container:buy / inline-size;min-width:0!important}
+#main-content #buy-po-summary-tbody tr>td:nth-child(2),#main-content #buy-po-subtotal-tbody tr>td:nth-child(3){min-width:168px!important;overflow-wrap:anywhere}
+#main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) td:last-child button.ui-close-btn{
+ display:inline-flex!important;position:static!important;width:30px!important;height:30px!important;max-width:none!important;max-height:none!important;
+ padding:0!important;background:var(--button)!important;border-radius:50%!important;box-shadow:var(--rim),var(--tab-shadow)!important
+}
+@container buy (max-width:1080px){
+ #main-content :is(#buy-po-preview-summary-wrap,#buy-po-preview-subtotal-wrap) table,
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody){display:block!important;min-width:0!important;width:100%!important;background:none!important}
+ #main-content :is(#buy-po-preview-summary-wrap,#buy-po-preview-subtotal-wrap) thead{display:none!important}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr:has(td:nth-child(2)){
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:"sku name name" "price offer amount" "actions actions actions"!important;
+  gap:10px 14px;margin:7px!important;border-radius:18px!important;padding:15px!important;
+  box-shadow:var(--rim),var(--lift)!important;background:var(--sheet)!important;border:none!important
+ }
+ #main-content #buy-po-subtotal-tbody tr:has(td:nth-child(2)){grid-template-areas:"sku name name" "vendor vendor vendor" "price offer amount" "actions actions actions"!important}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr:has(td:nth-child(2))>td{
+  display:block!important;min-width:0!important;max-width:100%!important;width:auto!important;overflow-wrap:anywhere;
+  text-align:left!important;white-space:normal!important;box-shadow:none!important;background:transparent!important;border:0!important;padding:0!important
+ }
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr>td:only-child{display:block!important;padding:22px!important;white-space:normal!important}
+ #main-content #buy-po-subtotal-tbody tr>td:first-child{grid-area:vendor}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr>td:nth-last-child(6){grid-area:sku}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr>td:nth-last-child(5){grid-area:name}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr>td:nth-last-child(4){grid-area:price}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr>td:nth-last-child(3){grid-area:offer}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr>td:nth-last-child(2){grid-area:amount}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr:has(td:nth-child(2))>td:last-child{grid-area:actions;border-top:1px solid var(--line)!important;padding-top:8px!important}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) tr>td:last-child>div{justify-content:flex-end!important}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) td::before{display:block;font-size:11.5px;color:var(--muted);font-weight:660;margin-bottom:6px}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) td[data-flow-label]::before{content:attr(data-flow-label)}
+ #main-content :is(#buy-po-summary-tbody,#buy-po-subtotal-tbody) td input{max-width:100%!important;min-width:0!important}
+}
+@container buy (max-width:490px){
+ #main-content #buy-po-summary-tbody tr:has(td:nth-child(2)){grid-template-columns:1fr!important;grid-template-areas:"sku" "name" "price" "offer" "amount" "actions"!important}
+ #main-content #buy-po-subtotal-tbody tr:has(td:nth-child(2)){grid-template-columns:1fr!important;grid-template-areas:"sku" "name" "vendor" "price" "offer" "amount" "actions"!important}
+}
+#main-content #po-step3-panel .po-wb-kpis{margin-bottom:12px!important}
+#main-content #po-step3-panel .po-wb-bar{margin-bottom:9px!important}
+html:root #main-content :is(#viewer-filter-favorite,#viewer-filter-ndelivery,#manager-filter-favorite,#toggle-diff-highlight,#ndelivery-export-nonzero-only){
+ width:35px!important;height:18px!important;min-height:18px!important;position:relative!important;overflow:visible!important;
+ box-shadow:inset 0 2px 4px #20354436,inset 0 -1px 1px #ffffff94,0 1px 1px #fff6!important
+}
+html:root #main-content :is(#viewer-filter-favorite,#viewer-filter-ndelivery,#manager-filter-favorite,#toggle-diff-highlight,#ndelivery-export-nonzero-only)::before{
+ width:22px!important;height:22px!important;position:absolute!important;top:50%!important;left:-1px!important;margin-top:-11px!important;
+ background:radial-gradient(circle at 37% 20%,#fff 0%,#ffffffb5 42%,#fff7 68%,#fff9 100%)!important;
+ box-shadow:inset 1px 1px 1px #fff,inset -1px -1px 1px #fffd,inset 0 -3px 3px #fff6,0 1px 4px #14233836!important;
+ backdrop-filter:blur(4px);transition:transform .36s cubic-bezier(.19,1.38,.32,1)!important
+}
+html:root #main-content :is(#viewer-filter-favorite,#viewer-filter-ndelivery,#manager-filter-favorite,#toggle-diff-highlight,#ndelivery-export-nonzero-only):checked::before{transform:translateX(15px)!important}
+@media(prefers-reduced-motion:reduce){
+ html:root #main-content :is(#viewer-filter-favorite,#viewer-filter-ndelivery,#manager-filter-favorite,#toggle-diff-highlight,#ndelivery-export-nonzero-only)::before{transition:none!important}
+}
+
+
+
+}

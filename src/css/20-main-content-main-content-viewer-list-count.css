@@ -1,0 +1,21 @@
+html body #main-content#main-content #viewer-list-count { white-space: nowrap !important; }
+html body #main-content#main-content div:has(> #viewer-list-count) { flex-wrap: wrap !important; gap: 6px !important; }
+html body #main-content#main-content button.v3-viewer-inline-reset { height: 28px !important; min-height: 28px !important; padding: 0 9px !important; border-radius: 10px !important; font-size: 11px !important; font-weight: 700 !important; display: inline-flex !important; align-items: center !important; gap: 4px !important; }
+
+html body #z-lg-rail #z-lg-rail-nav > button .v3-rail-badge { margin-left: auto !important; padding: 2px 6px !important; border-radius: 99px !important; line-height: 1 !important; font-family: var(--z-mono) !important; font-size: 10px !important; font-weight: 800 !important; background: rgba(128, 128, 128, 0.18) !important; color: inherit !important; }
+html body #z-lg-rail #z-lg-rail-nav > button[data-z-lg-active="1"] .v3-rail-badge { background: rgba(255, 255, 255, 0.24) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html.z-lg-rail-collapsed body #z-lg-rail #z-lg-rail-nav > button .v3-rail-badge { position: absolute !important; top: 3px !important; right: 3px !important; min-width: 15px !important; height: 15px !important; padding: 0 3px !important; font-size: 9px !important; }
+@media (min-width: 1024px) {
+  .v3-sticky-panel { position: sticky !important; top: 14px !important; align-self: start !important; height: fit-content !important; }
+  .v3-sticky-ancestor { overflow: visible !important; }
+  #manager-product-list { max-height: calc(100vh - 185px) !important; height: auto !important; overflow-y: auto !important; padding-bottom: 22px !important; }
+}
+
+html body #main-content#main-content #view-po > div:first-child,
+html body #main-content#main-content #subtab-btn-sales,
+html body #main-content#main-content #ndelivery-sub-sales h2 .fa-circle-question,
+html body #main-content#main-content #ndelivery-sub-sales h2 i[class*="question"],
+html body #main-content#main-content .v31-hidden,
+html body #main-content#main-content .v3-bom-col-hidden { display: none !important; }
+.v3-card-radius { border-radius: 12px !important; }
+.v3-keep-circle { border-radius: 9999px !important; }

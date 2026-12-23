@@ -1,0 +1,255 @@
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  .v37-unified-actions:not(:has(input[type="text"])),
+  .v31-uniform-bar,
+  .v35-detail-action-group,
+  .ui-subtab-group,
+  [data-z-lg-seg="1"]
+) > :is(button, a, label) {
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: var(--tg-r-pill) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* [Tier 3: None] 공유 캡슐 내부 일반·입출력 버튼 -> 평상시 투명(부모 유리 공유), 호버 시 내부 틴트 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  .v37-unified-actions:not(:has(input[type="text"])),
+  .v31-uniform-bar,
+  .v35-detail-action-group,
+  .ui-subtab-group,
+  [data-z-lg-seg="1"]
+) > :is(button, a, label):is([data-v37-role="neutral"], [data-v37-role="io-upload"], [data-v37-role="io-download"], .ui-toolbar-check) {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  .v37-unified-actions:not(:has(input[type="text"])),
+  .v31-uniform-bar,
+  .v35-detail-action-group,
+  .ui-subtab-group,
+  [data-z-lg-seg="1"]
+) > :is(button, a, label):is([data-v37-role="neutral"], [data-v37-role="io-upload"], [data-v37-role="io-download"], .ui-toolbar-check):hover {
+  background: var(--tg-item-hover) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 공유 캡슐 내부 선택/활성 세그먼트 -> macOS Tahoe 부유형 내부 필 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  .v37-unified-actions:not(:has(input[type="text"])),
+  .v31-uniform-bar,
+  .ui-subtab-group,
+  [data-z-lg-seg="1"]
+) > button[data-v37-role="active"] {
+  background: var(--tg-item-active-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-item-active-bd) !important;
+  box-shadow: var(--tg-item-active-shadow) !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  .v37-unified-actions:not(:has(input[type="text"])),
+  .v31-uniform-bar,
+  .ui-subtab-group,
+  [data-z-lg-seg="1"]
+) > button[data-v37-role="active"] :is(i, svg, span) {
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+
+/* 공유 캡슐 밖 독립 버튼 (중립·입출력) -> 맑은 독립 유리 캡슐 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a, label):is([data-v37-role="neutral"], [data-v37-role="io-upload"], [data-v37-role="io-download"]) {
+  border-radius: var(--tg-r-pill) !important;
+}
+/* 검색창 & 비교 칩: 독립 캡슐 + 동심원 내부 요소(999px) */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  input[type="search"],
+  #viewer-search-input,
+  #manager-search-input,
+  #compare-search-input,
+  #ndelivery-step1-search,
+  #stock-search-input,
+  #sales-filter-search,
+  #po-picker-search,
+  #buy-po-picker-search,
+  #po-custom-vendor-input
+) {
+  border-radius: var(--tg-r-pill) !important;
+  padding-left: 32px !important;
+  padding-right: 34px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-compare-chip {
+  border-radius: var(--tg-r-pill) !important;
+  padding: 4px 5px 4px 5px !important;
+  background: var(--tg-surface-sub) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--tg-surface-bd) !important;
+  box-shadow: none !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-compare-chip .v3-cat-chip,
+html body #z-lg-stage#z-lg-stage #main-content#main-content button.v3-compare-chip-close.v3-compare-chip-close {
+  border-radius: var(--tg-r-pill) !important;
+}
+
+/* 카테고리 필터 바(#viewer-category-bar) & 내부 버튼 동심원 캡슐 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content #viewer-category-bar > button {
+  border-radius: var(--tg-r-pill) !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--tg-ink-2) !important;
+  -webkit-text-fill-color: var(--tg-ink-2) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #viewer-category-bar > button:hover {
+  background: var(--tg-item-hover) !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #viewer-category-bar > button[data-v3-cat-active="1"] {
+  background: var(--tg-item-active-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-item-active-bd) !important;
+  box-shadow: var(--tg-item-active-shadow) !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #viewer-category-bar > button[data-v3-cat-active="1"] > span:not(.v3-cat-dot) {
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+/* 카테고리 바를 감싸는 최상단 필터 툴바: 플로팅 Liquid Glass */
+html body #z-lg-stage#z-lg-stage #main-content#main-content #view-viewer > div:first-child:has(#viewer-category-bar) {
+  border-radius: var(--tg-r-pill) !important;
+  padding: 6px 10px !important;
+  background-color: transparent !important;
+  background-image: var(--tg-glass-capsule) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border: 1px solid var(--tg-glass-bd-outer) !important;
+  box-shadow: var(--tg-glass-capsule-shadow), var(--tg-glass-rim) !important;
+}
+@media (max-width: 1280px) {
+  html body #z-lg-stage#z-lg-stage #main-content#main-content #view-viewer > div:first-child:has(#viewer-category-bar) {
+    border-radius: 20px !important;
+  }
+}
+
+/* 동심원 곡률 정밀 맞춤: 24px 외곽(패딩 12px) -> 12px 내부 카드 -> 8px 썸네일/소형 요소 */
+html body #z-lg-rail#z-lg-rail #z-lg-rail-nav > button,
+html body #z-lg-rail#z-lg-rail #z-lg-rail-foot :is(.z-lg-rail-util, #quick-nav-open#quick-nav-open, #tab-btn-manager#tab-btn-manager),
+html body #z-lg-rail#z-lg-rail #z-lg-summary-toggle#z-lg-summary-toggle {
+  border-radius: var(--tg-r-inner) !important;
+}
+html body :is(#z-lg-settings-modal, #z-lg-excel-modal) .z-set-card,
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(.v36-po-kpi-card, .v36-po-quote-bar, #buy-po-vendor-quick-chips > div, .v33-detail-card .overflow-x-auto, .v36-po-step3-panel .overflow-x-auto) {
+  border-radius: var(--tg-r-inner) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-img-white-box.v3-img-large {
+  border-radius: var(--tg-r-inner) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-img-white-box.v3-img-thumb,
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-img-white-box img {
+  border-radius: var(--tg-r-micro) !important;
+}
+
+/* =====================================================================
+ * [규격 6] 색상 강조 위계(Tint Prominence 4단계) & 적응형 명암
+ * ===================================================================== */
+
+/* Tier 1 — Primary: 화면 대표 핵심 액션만 선명한 솔리드 액센트 틴트 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a)[data-v37-role="primary"],
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button[data-v37-role="primary"] {
+  background-color: transparent !important;
+  background-image: var(--tg-primary-bg) !important;
+  border: 1px solid var(--tg-primary-bd) !important;
+  border-radius: var(--tg-r-pill) !important;
+  box-shadow: var(--tg-primary-shadow) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a)[data-v37-role="primary"]:hover,
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button[data-v37-role="primary"]:hover {
+  background-image: var(--tg-primary-bg-h) !important;
+}
+
+/* Tier 2 — Secondary (Destructive): 평상시 절제된 반투명 로즈 틴트, 호버 시 강조 + 독립 여백 분리 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a)[data-v37-role="danger"],
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button[data-v37-role="danger"] {
+  background: var(--tg-danger-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-danger-bd) !important;
+  border-radius: var(--tg-r-pill) !important;
+  box-shadow: none !important;
+  color: var(--tg-danger-ink) !important;
+  -webkit-text-fill-color: var(--tg-danger-ink) !important;
+  margin-left: 4px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(button, a)[data-v37-role="danger"]:hover,
+html body :is(#custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button[data-v37-role="danger"]:hover {
+  background: var(--tg-danger-bg-h) !important;
+  border-color: var(--tg-danger-ink) !important;
+}
+
+/* 상세 메타 바 클릭 가능 버튼(즐겨찾기·코드 복사): 깔끔한 캡슐 컨트롤 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v35-detail-meta-row button:is(.v35-btn-fav, .v35-btn-copy) {
+  border-radius: var(--tg-r-pill) !important;
+}
+
+/* =====================================================================
+ * [규격 5] Soft Scroll Edge (최상단 투명 -> 스크롤 시 점진적 블러 분리)
+ * ===================================================================== */
+@keyframes tahoe-soft-edge-reveal {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: calc(var(--z-rail-w, 222px) + 20px);
+  right: 0;
+  height: 44px;
+  z-index: 38;
+  pointer-events: none;
+  background: var(--tg-edge-veil);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.78) 42%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.78) 42%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+html.z-lg-rail-collapsed body::before {
+  left: 82px;
+}
+@media (max-width: 760px) {
+  body::before {
+    left: 0;
+  }
+}
+
+/* 순수 CSS Scroll-Driven Animation (Chrome/Edge/WebView2 네이티브 0-JS 동작) */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    transition: none;
+    animation: tahoe-soft-edge-reveal linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 42px;
+  }
+}
+/* 구형 브라우저 폴백 클래스 */
+html.tahoe-scrolled body::before {
+  opacity: 1;
+}

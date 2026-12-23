@@ -1,0 +1,27 @@
+@layer mist{html:root{--ribbon:var(--zalnet-desktop-wallpaper, linear-gradient(155deg,#eaf3fc,#c9dff5))}html:root:is(.dark,.theme-dark){--ribbon:var(--zalnet-desktop-wallpaper, linear-gradient(155deg,#192d48,#111d30))}}@layer mist {
+  html:root {
+    --frame:linear-gradient(136deg,#ffffff75,#f9fbff77 54%,#fcfdff6e);
+    --sheet:linear-gradient(152deg,#ffffffba,#ffffff83 60%,#ffffffb3);
+    --secondary:#32353e;
+    --muted:#434853;
+    background:#e6f2fb!important;
+  }
+  html:root body::after {
+    background:var(--ribbon) center 52% / cover no-repeat!important;
+    filter:contrast(1.025) saturate(1.11)!important;
+  }
+
+  html:root:is(.theme-dark,.dark) {
+    --frame:linear-gradient(155deg,#10172bae,#10182db8 48%,#10182caa);
+    --sheet:linear-gradient(155deg,#44455463,#22253785 55%,#45495960);
+    --secondary:#eceef9;
+    --muted:#cfd4e4;
+    background:#121d29!important;
+  }
+  html:root:is(.theme-dark,.dark) body::after {
+    background:var(--ribbon) center 52% / cover no-repeat!important;
+    filter:brightness(.9) saturate(1.18)!important;
+  }
+  html:root #z-lg-shell [data-z-lg-kpi-card],
+  html:root #main-content :is(.zalnet-fx-panel,.v33-detail-card,.v35-viewer-list-panel,#viewer-detail-panel) {backdrop-filter:blur(17px) saturate(110%)!important}
+}

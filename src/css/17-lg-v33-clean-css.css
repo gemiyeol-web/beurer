@@ -1,0 +1,152 @@
+
+/* [0] 라이트/다크 통합 토큰 */
+html:root {
+  --z-glass-solid: linear-gradient(180deg, #5e6d80, #4d5b6e) !important;
+  --z-glass-solid-h: linear-gradient(180deg, #6b7b90, #57667a) !important;
+  --v33-ink: #0f172a;
+  --v33-ink-2: #334155;
+  --v33-ink-muted: #64748b;
+  --v33-border: rgba(15, 23, 42, 0.11);
+  --v33-border-glass: rgba(255, 255, 255, 0.80);
+  --v33-inset: rgba(255, 255, 255, 0.90);
+  --v33-card-bg: linear-gradient(150deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.36));
+  --v33-card-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(248, 250, 252, 0.60));
+  --v33-card-active-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(238, 242, 248, 0.84));
+  --v33-card-active-bd: #4d5b6e;
+  --v33-sub-bg: rgba(255, 255, 255, 0.56);
+  --v33-hdr-bg: rgba(255, 255, 255, 0.48);
+  --v33-btn-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(241, 245, 249, 0.68));
+  --v33-btn-hover: rgba(255, 255, 255, 0.96);
+  --v33-badge-bg: rgba(255, 255, 255, 0.88);
+  --v33-chip-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(241, 245, 249, 0.46));
+  --v33-input-bg: rgba(255, 255, 255, 0.94);
+  --v33-input-focus: #ffffff;
+  --v33-dropdown-bg: rgba(255, 255, 255, 0.99);
+  --v33-dropdown-hdr: #f4f6f9;
+  --v33-dropdown-item: #ffffff;
+  --v33-dropdown-hover: #f1f5f9;
+  --v33-menu-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(241, 245, 249, 0.92));
+  --v33-menu-hover: rgba(77, 91, 110, 0.10);
+  --v33-sticky-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(238, 242, 247, 0.38));
+  --v33-sticky-diff: linear-gradient(135deg, rgba(226, 232, 240, 0.66), rgba(241, 245, 249, 0.46));
+  --v33-diff-row: rgba(226, 232, 240, 0.36);
+  --v33-sticky-bd: rgba(255, 255, 255, 0.72);
+  --v33-bar-track: rgba(15, 23, 42, 0.12);
+  --v33-bar-fill: linear-gradient(90deg, #64748b, #475569);
+  --v33-kpi-0: #2563eb; --v33-kpi-1: #059669; --v33-kpi-2: #0284c7; --v33-kpi-3: #dc2626; --v33-kpi-4: #ea580c;
+}
+html:root:is(.theme-dark, .dark, .zalnet-dark) {
+  --z-glass-solid: linear-gradient(180deg, #4b5c73, #374659) !important;
+  --z-glass-solid-h: linear-gradient(180deg, #5a6d87, #43556b) !important;
+  --v33-ink: #f1f5f9;
+  --v33-ink-2: #cbd5e1;
+  --v33-ink-muted: #94a3b8;
+  --v33-border: rgba(255, 255, 255, 0.13);
+  --v33-border-glass: rgba(255, 255, 255, 0.16);
+  --v33-inset: rgba(255, 255, 255, 0.10);
+  --v33-card-bg: linear-gradient(150deg, rgba(30, 41, 59, 0.64), rgba(15, 23, 42, 0.48));
+  --v33-card-hover: linear-gradient(145deg, rgba(41, 55, 78, 0.72), rgba(22, 32, 50, 0.58));
+  --v33-card-active-bg: linear-gradient(135deg, rgba(51, 65, 85, 0.84), rgba(30, 41, 59, 0.76));
+  --v33-card-active-bd: rgba(248, 250, 252, 0.42);
+  --v33-sub-bg: rgba(15, 23, 42, 0.42);
+  --v33-hdr-bg: rgba(30, 41, 59, 0.62);
+  --v33-btn-bg: linear-gradient(180deg, rgba(51, 65, 85, 0.68), rgba(30, 41, 59, 0.56));
+  --v33-btn-hover: rgba(71, 85, 105, 0.82);
+  --v33-badge-bg: rgba(30, 41, 59, 0.82);
+  --v33-chip-bg: linear-gradient(135deg, rgba(38, 50, 70, 0.76), rgba(22, 32, 48, 0.62));
+  --v33-input-bg: rgba(15, 23, 42, 0.76);
+  --v33-input-focus: rgba(15, 23, 42, 0.94);
+  --v33-dropdown-bg: rgba(18, 25, 38, 0.985);
+  --v33-dropdown-hdr: #1e293b;
+  --v33-dropdown-item: #141c2b;
+  --v33-dropdown-hover: #223047;
+  --v33-menu-bg: linear-gradient(155deg, rgba(30, 41, 59, 0.96), rgba(15, 23, 42, 0.94));
+  --v33-menu-hover: rgba(255, 255, 255, 0.10);
+  --v33-sticky-bg: linear-gradient(135deg, rgba(24, 34, 52, 0.86), rgba(15, 23, 42, 0.78));
+  --v33-sticky-diff: linear-gradient(135deg, rgba(51, 65, 85, 0.82), rgba(30, 41, 59, 0.76));
+  --v33-diff-row: rgba(51, 65, 85, 0.42);
+  --v33-sticky-bd: rgba(255, 255, 255, 0.12);
+  --v33-bar-track: rgba(255, 255, 255, 0.14);
+  --v33-bar-fill: linear-gradient(90deg, #94a3b8, #cbd5e1);
+  --v33-kpi-0: #60a5fa; --v33-kpi-1: #34d399; --v33-kpi-2: #38bdf8; --v33-kpi-3: #f87171; --v33-kpi-4: #fb923c;
+}
+
+/* 다크모드 텍스트 대비 */
+html:is(.theme-dark, .dark, .zalnet-dark) body #main-content#main-content :is(.text-slate-950, .text-slate-900, .text-slate-800, .text-gray-900, .text-zinc-900, .text-indigo-950, .text-indigo-900, .text-violet-950, .text-teal-950, .text-amber-950, .text-emerald-900) { color: #f1f5f9 !important; }
+html:is(.theme-dark, .dark, .zalnet-dark) body #main-content#main-content :is(.text-slate-700, .text-slate-600, .text-gray-700, .text-gray-600) { color: #cbd5e1 !important; }
+html:is(.theme-dark, .dark, .zalnet-dark) body #main-content#main-content :is(.text-slate-500, .text-slate-400) { color: #94a3b8 !important; }
+html:is(.theme-dark, .dark, .zalnet-dark) body #main-content#main-content :is(.text-sky-700, .text-indigo-700, .text-indigo-600, .text-violet-700) { color: #93c5fd !important; }
+html:is(.theme-dark, .dark, .zalnet-dark) body #main-content#main-content :is(.text-teal-800, .text-teal-700, .text-emerald-800, .text-emerald-700) { color: #5eead4 !important; }
+html:is(.theme-dark, .dark, .zalnet-dark) body #main-content#main-content :is(.text-rose-600, .text-rose-700, .text-red-600) { color: #fca5a5 !important; }
+
+/* 삭제된 구 CSS 기본 유틸리티 클래스 경량 대체 */
+.ui-status-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; font-size: 11px; line-height: 1.3; border-radius: 7px; white-space: nowrap; }
+.ui-chip-btn { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; font-size: 12px; border-radius: 10px; white-space: nowrap; }
+.ui-micro-btn { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px; font-size: 11px; border-radius: 8px; white-space: nowrap; }
+.ui-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border-radius: 8px; }
+.ui-action-btn { display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; font-size: 12px; border-radius: 10px; white-space: nowrap; }
+.ui-toolbar-check { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; font-size: 12px; border-radius: 10px; white-space: nowrap; }
+.ui-toolbar-control { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; font-size: 12px; border-radius: 10px; }
+.ui-toolbar-select { height: 32px; padding: 0 10px; font-size: 12px; border-radius: 10px; }
+.ui-text-btn { display: inline-flex; align-items: center; gap: 6px; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; }
+
+/* [1] 흔들림·깜빡임·크기 요동 차단 */
+html { overflow-y: scroll !important; scrollbar-gutter: stable !important; }
+html body #main-content#main-content * { transition-property: background-color, border-color, box-shadow, color, opacity !important; transition-duration: 0.14s !important; }
+html body #main-content#main-content .v3-sales-bar-fill { transition-property: width !important; transition-duration: 0.28s !important; }
+html body #main-content#main-content .v3-lg-select-chevron { transition-property: transform !important; transition-duration: 0.16s !important; }
+html body #main-content#main-content button:hover, html body #main-content#main-content a:hover { transform: none !important; }
+
+/* [2] 전역 버튼/배지 톤 & 10px 곡률 통일 (hover:bg-* 오매칭 없도록 정확 토큰만 primary 처리) */
+html body #main-content#main-content :is(.bg-naver-500, span.bg-emerald-100, span.bg-emerald-50, span.bg-green-100, span.bg-green-50):not(button):not(a):not(.v3-cat-dot):not(.v3-sales-bar-fill) {
+  background: var(--v33-btn-bg) !important; background-color: transparent !important;
+  color: var(--v33-ink) !important; -webkit-text-fill-color: var(--v33-ink) !important;
+  border: 1px solid var(--v33-border) !important; border-radius: 8px !important;
+}
+html body :is(#main-content#main-content, #custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button:is([data-z-lg-primary="1"], [data-z-lg-sub-active="1"], .bg-slate-900, .bg-slate-800, .bg-black, .bg-gray-900, .bg-indigo-600, .bg-emerald-600, .bg-teal-600, .bg-violet-600, .bg-sky-600, .bg-naver-500):not([data-z-lg-cat-chip="1"]):not(.ui-close-btn):not(.v3-compare-chip-close) {
+  background-color: transparent !important; background-image: var(--z-glass-solid) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+html body :is(#main-content#main-content, #custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button:is([data-z-lg-primary="1"], [data-z-lg-sub-active="1"], .bg-slate-900, .bg-slate-800, .bg-black, .bg-gray-900, .bg-indigo-600, .bg-emerald-600, .bg-teal-600, .bg-violet-600, .bg-sky-600, .bg-naver-500):not([data-z-lg-cat-chip="1"]):not(.ui-close-btn):not(.v3-compare-chip-close):hover {
+  background-image: var(--z-glass-solid-h) !important;
+}
+html body #main-content#main-content label:is(.bg-amber-400, :has(input[type="file"])) {
+  background: var(--v33-btn-bg) !important; background-color: transparent !important;
+  color: var(--v33-ink) !important; -webkit-text-fill-color: var(--v33-ink) !important;
+  border: 1px solid var(--v33-border) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--v33-inset) !important;
+}
+html body :is(#z-lg-rail#z-lg-rail, #main-content#main-content, #custom-modal#custom-modal, #quick-nav-overlay#quick-nav-overlay, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, input[type="button"], input[type="submit"], [role="button"], [role="tab"], a[class*="bg-"], a[class*="btn"], a[class*="rounded-"], label:has(input[type="file"]), label:has(input[type="checkbox"]), label.cursor-pointer, .ui-toolbar-check, .ui-toolbar-control, .ui-micro-btn, .ui-chip-btn):not([role="switch"]):not(.ui-close-btn):not(.v3-compare-chip-close):not(.v3-keep-circle):not(.v3-cat-dot) {
+  border-radius: 10px !important;
+}
+
+/* [3] 전 탭 최상단 액션 바 통일 (외곽 껍데기 삭제 + 우측 정렬 + 34px/10px) */
+html body #main-content#main-content .v31-top-action-bar,
+html body #main-content#main-content .v31-top-action-inner {
+  background: transparent !important; background-color: transparent !important; background-image: none !important;
+  border: none !important; outline: none !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border-radius: 0 !important; min-height: 38px !important; padding: 0 0 4px 0 !important; margin: 0 !important;
+  width: 100% !important; display: flex !important; align-items: center !important; justify-content: flex-end !important; flex-wrap: wrap !important; gap: 8px !important;
+}
+html body #main-content#main-content .v31-top-action-bar::before, html body #main-content#main-content .v31-top-action-bar::after,
+html body #main-content#main-content .v31-top-action-inner::before, html body #main-content#main-content .v31-top-action-inner::after { display: none !important; content: none !important; }
+html body #main-content#main-content .v31-uniform-bar { background: transparent !important; background-image: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: flex-end !important; flex-wrap: wrap !important; gap: 7px !important; }
+html body #main-content#main-content .v31-top-action-bar button:not(.ui-close-btn):not(.v3-compare-chip-close):not(#subtab-btn-sales),
+html body #main-content#main-content .v31-top-action-bar label,
+html body #main-content#main-content .v31-uniform-bar > :is(button:not(#subtab-btn-sales), label, a),
+html body #main-content#main-content :is(.ui-subtab-group, [data-z-lg-seg="1"]) > button:not(#subtab-btn-sales),
+html body #main-content#main-content label:has(input[type="file"]) {
+  height: 34px !important; min-height: 34px !important; max-height: 34px !important;
+  padding: 0 13px !important; margin: 0 !important; border-radius: 10px !important;
+  font-size: 12.5px !important; font-weight: 700 !important; line-height: 1 !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; white-space: nowrap !important; box-sizing: border-box !important;
+}
+html body #main-content#main-content :is(.ui-subtab-group, [data-z-lg-seg="1"]) {
+  background: transparent !important; background-image: none !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important;
+  padding: 0 !important; border-radius: 0 !important; display: inline-flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 7px !important;
+}
+
+/* [4] 상품 뷰어 상세(#viewer-detail-panel): 전 섹션 동일 카드 & 버튼 규격 통일 & 중복 수정 배지 숨김 */
+html body #main-content#main-content #viewer-detail-panel { display: flex !important; flex-direction: column !important; gap: 14px !important; }

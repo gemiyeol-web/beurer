@@ -1,0 +1,356 @@
+
+/* =====================================================================
+ * [1] 통합 카드 내부 이중 테두리 제거 & 제품 비교 좌측 정렬 & 곡률 통일
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v37-unified-card {
+  padding: 14px 18px !important;
+  border-radius: var(--tg-r-shell, 24px) !important;
+  background-color: var(--tg-surface, rgba(255, 255, 255, 0.92)) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-surface-bd, rgba(15, 23, 42, 0.09)) !important;
+  box-shadow: var(--tg-surface-shadow, 0 2px 10px rgba(15, 23, 42, 0.04)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v37-unified-card > .v37-unified-row {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: 100% !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v37-unified-card > .v37-unified-row.v37-divider-top {
+  padding-top: 12px !important;
+  border-top: 1px solid var(--tg-surface-bd, rgba(15, 23, 42, 0.09)) !important;
+}
+
+/* 제품 비교 '비교할 상품' 칩 목록 -> 좌측 정렬 고정 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v37-unified-row:has(#compare-selector-chips),
+html body #z-lg-stage#z-lg-stage #main-content#main-content #po-vendor-note-filter-bar {
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #compare-selector-chips {
+  justify-content: flex-start !important;
+  flex: 1 1 auto !important;
+}
+
+/* 전체 카테고리 / 전체 서브 타이틀 / 거래처 취합 필터 / 피커 셀렉트 & 토글 버튼 -> 999px 캡슐 곡률 통일 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  #compare-cat-filter,
+  #compare-subtitle-filter,
+  #buy-po-vendor-type-filter,
+  #po-picker-cat,
+  #buy-po-picker-cat,
+  #stock-category-filter,
+  #sales-records-page-size,
+  #btn-toggle-buy-po-quick-vendor,
+  #po-vendor-chips > button,
+  #po-vendor-note-filter-bar > button,
+  #po-sub-supply .v37-unified-group > button,
+  #po-sub-purchase .v37-unified-group > button
+) {
+  border-radius: 999px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: 34px !important;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+  box-sizing: border-box !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
+  #compare-cat-filter,
+  #compare-subtitle-filter,
+  #buy-po-vendor-type-filter,
+  #po-picker-cat,
+  #buy-po-picker-cat,
+  #stock-category-filter
+) {
+  padding-right: 28px !important;
+}
+/* 매입 발주서 STEP 1 채널 단가 / 공급 발주서 매입가 기준 3버튼: 단일 세그먼트 유리 캡슐 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-seg-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 3px !important;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background-color: transparent !important;
+  background-image: var(--tg-glass-capsule) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border: 1px solid var(--tg-glass-bd-outer) !important;
+  box-shadow: var(--tg-glass-capsule-shadow), var(--tg-glass-rim) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-seg-pill > button {
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--tg-ink-2) !important;
+  -webkit-text-fill-color: var(--tg-ink-2) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-seg-pill > button:hover {
+  background: var(--tg-item-hover) !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-seg-pill > button[data-v37-role="active"],
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-seg-pill > button[data-z-lg-sub-active="1"] {
+  background: var(--tg-item-active-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-item-active-bd) !important;
+  box-shadow: var(--tg-item-active-shadow) !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-seg-pill > button[data-v37-role="active"] :is(i, svg, span),
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-seg-pill > button[data-z-lg-sub-active="1"] :is(i, svg, span) {
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+
+/* =====================================================================
+ * [2] N배송 관리(납품 관리 · 재고 관리) 시안 기반 통합 상단 카드 & 물음표 삭제
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage #main-content#main-content #ndelivery-unified-top-card {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px 18px !important;
+  padding: 14px 18px !important;
+  border-radius: var(--tg-r-shell, 24px) !important;
+  background-color: var(--tg-surface, rgba(255, 255, 255, 0.92)) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--tg-surface-bd, rgba(15, 23, 42, 0.09)) !important;
+  box-shadow: var(--tg-surface-shadow, 0 2px 10px rgba(15, 23, 42, 0.04)) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content #ndelivery-unified-top-card.v31-hidden {
+  display: none !important;
+}
+/* 좌측 세그먼트 캡슐 (납품 관리 | 재고 관리) */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-seg-capsule {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 5px !important;
+  border-radius: 999px !important;
+  background-image: var(--tg-glass-capsule) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  border: 1px solid var(--tg-glass-bd-outer) !important;
+  box-shadow: var(--tg-glass-capsule-shadow), var(--tg-glass-rim) !important;
+  flex-shrink: 0 !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-seg-capsule > button:not(#subtab-btn-sales) {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--tg-ink-2) !important;
+  -webkit-text-fill-color: var(--tg-ink-2) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-seg-capsule > button:not(#subtab-btn-sales):hover {
+  background: var(--tg-item-hover) !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-seg-capsule > button[data-z-lg-sub-active="1"],
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-seg-capsule > button[data-v37-role="active"] {
+  background: var(--tg-item-active-bg) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-item-active-bd) !important;
+  box-shadow: var(--tg-item-active-shadow) !important;
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-seg-capsule > button[data-z-lg-sub-active="1"] :is(i, svg, span),
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-seg-capsule > button[data-v37-role="active"] :is(i, svg, span) {
+  color: var(--tg-ink) !important;
+  -webkit-text-fill-color: var(--tg-ink) !important;
+}
+
+/* 우측 슬롯 (납품 관리: 4개 시뮬레이터 슬라이더 / 재고 관리: 액션 캡슐) */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-right-slot {
+  flex: 1 1 560px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  min-width: 0 !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-delivery-slot {
+  width: 100% !important;
+  max-width: 920px !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-delivery-slot > .grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  padding: 6px !important;
+  border-radius: 16px !important;
+  background: var(--tg-surface-sub) !important;
+  border: 1px solid var(--tg-surface-bd) !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+@media (max-width: 1180px) {
+  html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-delivery-slot > .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-delivery-slot > .grid > div {
+  padding: 10px 12px !important;
+  border-radius: 10px !important;
+  background: var(--tg-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--tg-surface-bd) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+  margin: 0 !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-nd-stock-slot {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-slot-hidden {
+  display: none !important;
+}
+
+/* N배송 관리 & 발주서 헤더의 불필요한 물음표(?) 아이콘 삭제 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(#view-ndelivery, #view-po, #view-compare) :is(h1, h2, h3, h4) :is(.fa-circle-question, i[class*="question"]) {
+  display: none !important;
+}
+
+/* =====================================================================
+ * [3] 공급 · 매입 발주서 STEP 2 + STEP 3 12컬럼 2단 레이아웃 완전 복구
+ * ===================================================================== */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 16px !important;
+  align-items: start !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+@media (min-width: 1024px) {
+  html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  }
+  html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid > :is(#po-step2-panel, #buy-po-step2-panel) {
+    grid-column: span 4 / span 4 !important;
+  }
+  html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid > div:not(#po-step2-panel):not(#buy-po-step2-panel) {
+    grid-column: span 8 / span 8 !important;
+  }
+  /* STEP 2 숨기기 클릭 시 STEP 3 전체 폭 확장 */
+  html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid:has(> :is(#po-step2-panel.hidden, #buy-po-step2-panel.hidden)) > div:not(#po-step2-panel):not(#buy-po-step2-panel) {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+/* STEP 2 좌측 제품 선택 패널: 정상 세로 컬럼 카드 복구 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(#po-step2-panel, #buy-po-step2-panel) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  padding: 16px !important;
+  border-radius: var(--tg-r-shell, 24px) !important;
+  background-color: var(--tg-surface, rgba(255, 255, 255, 0.92)) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid var(--tg-surface-bd, rgba(15, 23, 42, 0.09)) !important;
+  box-shadow: var(--tg-surface-shadow, 0 2px 10px rgba(15, 23, 42, 0.04)) !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(#po-step2-panel, #buy-po-step2-panel) > div:first-child {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(#po-step2-panel, #buy-po-step2-panel) > div:nth-child(2) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(#po-step2-panel, #buy-po-step2-panel) > div:nth-child(2) > .relative {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+/* STEP 2 제품 카드 리스트: 1열 세로 스크롤 리스트 복구 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(#po-product-picker-list, #buy-po-product-picker-list) {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  width: 100% !important;
+  max-height: calc(100vh - 280px) !important;
+  overflow-y: auto !important;
+  padding: 2px 4px 8px 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(#po-product-picker-list, #buy-po-product-picker-list) > .v3-product-card {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  border-radius: var(--tg-r-inner, 12px) !important;
+}
+html body #z-lg-stage#z-lg-stage #main-content#main-content :is(#po-product-picker-list, #buy-po-product-picker-list) > .v3-product-card .grid > div {
+  border-radius: var(--tg-r-micro, 8px) !important;
+}
+
+/* STEP 3 우측 테이블 패널: 정상 8컬럼 카드 유지 */
+html body #z-lg-stage#z-lg-stage #main-content#main-content .v41-po-main-grid > div:not(#po-step2-panel):not(#buy-po-step2-panel) {
+  width: 100% !important;
+  min-width: 0 !important;
+  border-radius: var(--tg-r-shell, 24px) !important;
+  background-color: var(--tg-surface, rgba(255, 255, 255, 0.92)) !important;
+  border: 1px solid var(--tg-surface-bd, rgba(15, 23, 42, 0.09)) !important;
+  box-shadow: var(--tg-surface-shadow, 0 2px 10px rgba(15, 23, 42, 0.04)) !important;
+  box-sizing: border-box !important;
+}
