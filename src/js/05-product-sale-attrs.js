@@ -358,7 +358,7 @@ if(channelType==='CLOSED'){
 return{
 key:'CLOSED',
 shortLabel:'폐쇄몰',
-colHeader:'폐쇄몰 공급가',
+colHeader:'폐쇄몰 매입가',
 getBaseChannelPrice:(p)=>Number(p?.closedMallPurchasePrice)||0,
 getPrice:(p)=>(p&&buyPoCustomPrices[p.id]!== undefined)?Number(buyPoCustomPrices[p.id]):(Number(p?.closedMallPurchasePrice)||0),
 hasValidPrice:(p)=>(p&&buyPoCustomPrices[p.id]!== undefined &&Number(buyPoCustomPrices[p.id])>0)||(Number(p?.closedMallPurchasePrice)||0)>0

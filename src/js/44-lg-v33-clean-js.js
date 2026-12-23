@@ -680,7 +680,7 @@
     const drawer = document.getElementById('z-lg-summary-drawer');
     if (drawer && drawer.dataset.v33Aligned !== '1') {
       ['padding-left', 'padding-right'].forEach((p) => drawer.style.setProperty(p, '0px', 'important'));
-      drawer.style.setProperty('width', '100%', 'important'); drawer.style.setProperty('max-width', 'none', 'important');
+      drawer.style.setProperty('width', '100%', 'important');
       if (drawer.firstElementChild) {
         ['padding-left', 'padding-right', 'margin-left', 'margin-right'].forEach((p) => drawer.firstElementChild.style.setProperty(p, '0px', 'important'));
         drawer.firstElementChild.style.setProperty('width', '100%', 'important'); drawer.firstElementChild.style.setProperty('max-width', 'none', 'important');
