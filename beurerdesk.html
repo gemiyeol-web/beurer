@@ -8860,7 +8860,7 @@ if(channelType==='CLOSED'){
 return{
 key:'CLOSED',
 shortLabel:'폐쇄몰',
-colHeader:'폐쇄몰 공급가',
+colHeader:'폐쇄몰 매입가',
 getBaseChannelPrice:(p)=>Number(p?.closedMallPurchasePrice)||0,
 getPrice:(p)=>(p&&buyPoCustomPrices[p.id]!== undefined)?Number(buyPoCustomPrices[p.id]):(Number(p?.closedMallPurchasePrice)||0),
 hasValidPrice:(p)=>(p&&buyPoCustomPrices[p.id]!== undefined &&Number(buyPoCustomPrices[p.id])>0)||(Number(p?.closedMallPurchasePrice)||0)>0
@@ -18414,7 +18414,7 @@ let railTimer;
     const drawer = document.getElementById('z-lg-summary-drawer');
     if (drawer && drawer.dataset.v33Aligned !== '1') {
       ['padding-left', 'padding-right'].forEach((p) => drawer.style.setProperty(p, '0px', 'important'));
-      drawer.style.setProperty('width', '100%', 'important'); drawer.style.setProperty('max-width', 'none', 'important');
+      drawer.style.setProperty('width', '100%', 'important');
       if (drawer.firstElementChild) {
         ['padding-left', 'padding-right', 'margin-left', 'margin-right'].forEach((p) => drawer.firstElementChild.style.setProperty(p, '0px', 'important'));
         drawer.firstElementChild.style.setProperty('width', '100%', 'important'); drawer.firstElementChild.style.setProperty('max-width', 'none', 'important');
