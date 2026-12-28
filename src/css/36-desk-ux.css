@@ -117,7 +117,7 @@ html:root body #z-lg-settings-backdrop,.ux-reset-box::backdrop{
 }
 html:root #z-lg-settings-backdrop #z-lg-settings-modal,html:root body dialog.ux-reset-box{
  background:var(--glass-window)!important;box-shadow:var(--glass-stroke),0 24px 80px #0d243333,0 5px 18px #1c324713!important;
- backdrop-filter:blur(20px) saturate(146%)!important;-webkit-backdrop-filter:blur(20px) saturate(146%)!important;
+ backdrop-filter:blur(16px) saturate(146%)!important;-webkit-backdrop-filter:blur(16px) saturate(146%)!important;
  border:0!important;border-radius:31px!important;color:var(--t)!important;
  font-family:"Pretendard Variable","Malgun Gothic",sans-serif!important
 }

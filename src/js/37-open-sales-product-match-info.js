@@ -92,6 +92,7 @@ return salesProductSortField==='qty'?b.salesVatInc-a.salesVatInc:b.shippedQty-a.
 window._salesProductPivotItems={};items.forEach(it=>{it.shippingTypes=Array.from(it.shippingTypes||[]);window._salesProductPivotItems[it.key]=it;});
 document.getElementById('sales-product-count-label').textContent=`총 ${items.length}개 품목 (${salesProductSortField==='sales'?'매출액':'출고수량'} ${salesProductSortOrder==='desc'?'높은순':'낮은순'})`;
 if(items.length===0){
+deskRows.clear(tbody);
 tbody.innerHTML='<tr><td colspan="10" class="py-12 text-center text-slate-400">조건에 일치하는 품목 매출 데이터가 없습니다.</td></tr>';
 if(tfoot)tfoot.innerHTML='';
 return;
@@ -102,7 +103,7 @@ const totalQty=items.reduce((acc,it)=>acc+it.shippedQty,0);
 const totalCancelOrd=items.reduce((acc,it)=>acc+it.cancelledOrders,0);
 const totalCancelAmt=items.reduce((acc,it)=>acc+it.cancelledAmt,0);
 const maxSales=Math.max(...items.map(it=>it.salesVatInc),1);
-tbody.innerHTML=items.map((it,idx)=>{
+deskRows.render(tbody,items,(it,idx)=>{
 const sharePercent=totalSales>0?((it.salesVatInc/totalSales)*100).toFixed(1):'0.0';
 const barWidth=Math.min(100,Math.round((it.salesVatInc/maxSales)*100));
 const exVatAmt=Math.round(it.salesVatInc/1.1);
@@ -119,7 +120,7 @@ class="ui-micro-btn bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-
 추이보기
 </button> </td> ${renderSalesProductRegistrationCell(it)} </tr>
 `;
-}).join('');
+},54);
 if(tfoot){
 tfoot.innerHTML=`
 <tr class="bg-slate-100 border-t-2 border-slate-300"> <td colspan="4" class="py-3 px-4 font-extrabold text-slate-900">전체 품목 합계 (${items.length}종)</td> <td class="py-3 px-3 text-right font-extrabold text-slate-900">${totalOrders.toLocaleString()}건</td> <td class="py-3 px-3 text-right font-extrabold text-slate-900">${totalQty.toLocaleString()}개</td> <td class="py-3 px-4 text-right font-black text-indigo-950 bg-indigo-100/60 border-l border-indigo-200">

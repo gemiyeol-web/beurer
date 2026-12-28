@@ -10,7 +10,7 @@ html:root body #z-lg-shell #z-lg-stage{overflow:visible!important;flex:1 1 0%!im
 html:root body #z-lg-rail{display:flex!important;flex-direction:column!important;visibility:visible!important;pointer-events:auto!important;position:sticky!important;transform:none!important;width:var(--side)!important;min-width:var(--side)!important}
 html:root #z-lg-stage .mist-heading{position:sticky!important;top:0!important;z-index:37!important;min-height:var(--bar)!important;isolation:isolate}
 #z-lg-stage .mist-heading:before{content:"";position:absolute;inset:0 calc(-1 * var(--pad)) 0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .17s ease;
- background:color-mix(in srgb,var(--solid) 73%,transparent);backdrop-filter:saturate(1.35) blur(25px);box-shadow:inset 0 -1px var(--edge),0 6px 15px #1d34430c}
+ background:color-mix(in srgb,var(--solid) 73%,transparent);backdrop-filter:saturate(1.35) blur(16px);box-shadow:inset 0 -1px var(--edge),0 6px 15px #1d34430c}
 #z-lg-stage .mist-heading.is-pinned:before{opacity:1}
 #z-lg-stage .mist-heading .mist-arrows{display:flex!important}
 #z-lg-stage .mist-arrows button:enabled{cursor:pointer}

@@ -86,11 +86,11 @@
     outline: 2px solid var(--desk-focus) !important;
     outline-offset: -3px !important;
   }
-  :is(#z-lg-rail-toggle, #sales-rail-toggle, .mist-quick, .mist-summary, .sd-export .btn-std) {
+  :is(#z-lg-rail-toggle, .mist-quick, .mist-summary, .sd-export .btn-std) {
     min-height: var(--desk-control-height) !important;
     border-radius: var(--desk-control-radius) !important;
   }
-  :is(#z-lg-rail-toggle, #sales-rail-toggle) {
+  :is(#z-lg-rail-toggle) {
     width: var(--desk-control-height) !important;
     min-width: var(--desk-control-height) !important;
     height: var(--desk-control-height) !important;
@@ -151,13 +151,13 @@
     max-width:100%!important;
     border-radius:999px!important;
   }
-  html:root body :is(#z-lg-rail-toggle,#sales-rail-toggle) {
+  html:root body :is(#z-lg-rail-toggle) {
     display:grid!important;place-items:center!important;
     color:inherit!important;border:0!important;background:transparent!important;
     box-shadow:none!important;border-radius:50%!important;
   }
-  html:root body :is(#z-lg-rail-toggle,#sales-rail-toggle):hover {background:#ffffff40!important}
-  html:root body :is(#z-lg-rail-toggle,#sales-rail-toggle)>svg {
+  html:root body :is(#z-lg-rail-toggle):hover {background:#ffffff40!important}
+  html:root body :is(#z-lg-rail-toggle)>svg {
     width:18px!important;height:18px!important;pointer-events:none;
   }
   html:root body :is(#z-lg-rail .flow-lens,#sales-navigation .sd-lens) {

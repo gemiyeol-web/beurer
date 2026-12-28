@@ -493,9 +493,13 @@
       });
     }
 
+    const callbackStats = new WeakMap();
     window.requestAnimationFrame = function __cpuGuardRAF(cb) {
-      const stack = __cpuGuardGetStack();
-      const stat = getRafStat(stack);
+      let stat = callbackStats.get(cb);
+      if (!stat) {
+        stat = getRafStat(cb.name || 'anonymous');
+        callbackStats.set(cb,stat);
+      }
       const vid = virtualRafId++;
       const fromWave = inWave || inWaveAsync;
 
@@ -557,7 +561,7 @@
       wakeSleepingRafs();
     }
 
-    const activeEvents = ['pointerdown', 'mousedown', 'click', 'keydown', 'input', 'change', 'submit', 'touchstart', 'wheel', 'focusin', 'hashchange', 'popstate'];
+    const activeEvents = ['pointerdown', 'click', 'keydown', 'input', 'change', 'submit', 'touchstart', 'wheel', 'focusin', 'hashchange', 'popstate'];
     for (let i = 0; i < activeEvents.length; i++) {
       window.addEventListener(activeEvents[i], function () { onRealEvent(false); }, { capture: true, passive: true });
     }
@@ -618,3 +622,5 @@
 
   window.__CPU_DIAG__ = diag;
 })();
+
+{{shared:windowed-rows.js}}

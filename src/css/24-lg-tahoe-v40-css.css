@@ -121,8 +121,8 @@ html body #z-lg-rail#z-lg-rail {
   padding: var(--tg-p-shell) !important;
   background-color: transparent !important;
   background-image: var(--tg-glass-bg) !important;
-  backdrop-filter: blur(26px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(16px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(185%) !important;
   border: 1px solid var(--tg-glass-bd) !important;
   box-shadow: var(--tg-glass-shadow), var(--tg-glass-rim) !important;
 }
@@ -130,16 +130,16 @@ html body :is(#z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-e
   border-radius: var(--tg-r-shell) !important;
   background-color: transparent !important;
   background-image: var(--tg-glass-modal) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  backdrop-filter: blur(16px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(190%) !important;
   border: 1px solid var(--tg-glass-bd) !important;
   box-shadow: var(--tg-glass-shadow), var(--tg-glass-rim) !important;
 }
 html body :is([role="status"], [role="alert"], .toast, [id*="toast"]) {
   border-radius: var(--tg-r-pill) !important;
   background-image: var(--tg-glass-capsule) !important;
-  backdrop-filter: blur(22px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  backdrop-filter: blur(16px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(185%) !important;
   border: 1px solid var(--tg-glass-bd) !important;
   box-shadow: var(--tg-glass-shadow), var(--tg-glass-rim) !important;
 }
@@ -295,8 +295,8 @@ html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
   border-radius: var(--tg-r-pill) !important;
   background-color: transparent !important;
   background-image: var(--tg-glass-capsule) !important;
-  backdrop-filter: blur(22px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  backdrop-filter: blur(16px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(185%) !important;
   border: 1px solid var(--tg-glass-bd-outer) !important;
   box-shadow: var(--tg-glass-capsule-shadow), var(--tg-glass-rim) !important;
 }
