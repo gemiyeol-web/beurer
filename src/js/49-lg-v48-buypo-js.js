@@ -628,7 +628,7 @@
 
   function setupAllDroplets(animate) {
     // 1) 공급/매입 STEP 1 세그먼트 (중첩 원천 방지)
-    const supplyCostPill = ensureSinglePillForIds(['po-cost-btn-general', 'po-cost-btn-group', 'po-cost-btn-closed'], false);
+    const supplyCostPill = ensureSinglePillForIds(['po-cost-btn-general', 'po-cost-btn-group', 'po-cost-btn-closed', 'po-cost-btn-ndelivery'], false);
     if (supplyCostPill) enhancePillWithDroplet(supplyCostPill, animate, false);
 
     const buyChPill = ensureSinglePillForIds(['buy-ch-btn-ndelivery', 'buy-ch-btn-group', 'buy-ch-btn-closed', 'buy-ch-btn-general'], false);

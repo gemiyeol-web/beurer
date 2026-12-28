@@ -149,33 +149,38 @@ refreshAllViews();
 openUnmatchedStashModal();
 showToast(`'${newProd.name}' 마스터 등록 및 매입 발주서 반영이 완료되었습니다!`);
 }
-async function exportBuyPoMultiSheetExcel(){
-const filteredEntries=getFilteredBuyPoEntries();
-if(filteredEntries.length===0){
-return showToast('매입 발주서에 담긴 품목이 없습니다. 주문서를 업로드하거나 좌측에서 상품을 담아주세요.','warning');
+async function exportBuyPoMultiSheetExcel(detailed=false){
+  const filteredEntries=getFilteredBuyPoEntries();
+  if(!filteredEntries.length)return showToast('매입 발주서에 담긴 품목이 없습니다. 주문서를 업로드하거나 좌측에서 상품을 담아주세요.','warning');
+  const channelType=buyPoChannelType;
+  const cfg=getBuyPoChannelConfig(channelType);
+  const date=todayStr();
+  const items=summarizeBuyOrders(filteredEntries).map(({product,qty})=>({product,qty,price:cfg.getPrice(product)}));
+  const history=items.map(({product:p,qty})=>({prodId:p.id,itemCode:p.itemCode||'',name:p.name||'',qty}));
+  const meta={channelType,vendorTypeFilter:buyPoVendorTypeFilter,customPrices:{...buyPoCustomPrices},
+    subtotalEntries:filteredEntries.map(({vendorName,prodId,qty})=>({vendorName:vendorName||'',prodId,qty:Number(qty)}))};
+  try{
+    const result=detailed
+      ? await saveBuyPoDetails(items,filteredEntries,cfg,date)
+      : await savePriceRequest(items,cfg.shortLabel,date);
+    if(result!=='cancelled'){
+      recordOrderHistory('매입발주('+cfg.shortLabel+')',cfg.shortLabel+' ('+meta.vendorTypeFilter+')',
+        history,history.reduce((sum,item)=>sum+item.qty,0),meta);
+    }
+  }catch(error){
+    console.error(error);
+    showToast('매입 발주서를 저장하지 못했습니다.','error');
+  }
 }
-const cfg=getBuyPoChannelConfig(buyPoChannelType);
-const summaryMap=new Map();
-filteredEntries.forEach(e=>{
-const qty=Number(e.qty)||0;
-if(qty<=0)return;
-const p=products.find(prod=>prod.id===e.prodId);
-if(!p)return;
-if(!summaryMap.has(p.id)){
-summaryMap.set(p.id,{product:p,qty:0});
-}
-summaryMap.get(p.id).qty+=qty;
-});
-const sortedSummaryList=Array.from(summaryMap.values()).filter(item=>item.qty>0).sort((a,b)=>
-String(a.product?.name||'').localeCompare(String(b.product?.name||''),'ko',{numeric:true})
-);
+function saveBuyPoDetails(items,filteredEntries,cfg,date){
+const sortedSummaryList=items.slice().sort((a,b)=>String(a.product.name||'').localeCompare(String(b.product.name||''),'ko',{numeric:true}));
 const summaryRows=sortedSummaryList.map(item=>{
 const p=item.product;
 const row={};
 row['품목코드']=p.itemCode||'';
 row['품명']=p.name||'';
 row['원공급가(일반매입가)']=Number(p.purchasePrice)||0;
-row[cfg.colHeader]=cfg.getPrice(p);
+row[cfg.colHeader]=item.price;
 row['수량']=item.qty;
 return row;
 });
@@ -204,19 +209,8 @@ XLSX.utils.book_append_sheet(wb,wsSummary,'총계');
 const wsSubtotal=XLSX.utils.json_to_sheet(subtotalRows);
 wsSubtotal['!cols']=[{wch:22},{wch:30},{wch:28},{wch:20},{wch:20},{wch:12}];
 XLSX.utils.book_append_sheet(wb,wsSubtotal,'소계');
-const dateCompact=todayStr().replace(/-/g,'');
-const fileName=`보이러_매입발주서_${cfg.shortLabel}_${dateCompact}.xlsx`;
-const saveRes=await saveWorkbookFile(wb,fileName,`[${fileName}] 저장 완료! (1번시트: 총계 / 2번시트: 소계)`);
-if(saveRes!=='cancelled'){
-const totalQty=summaryRows.reduce((s,r)=>s+(Number(r['수량'])||0),0);
-recordOrderHistory(`매입발주(${cfg.shortLabel})`,`${cfg.shortLabel} (${buyPoVendorTypeFilter})`,sortedSummaryList.map(it=>({
-prodId:it.product.id,itemCode:it.product.itemCode||'',name:it.product.name||'',qty:it.qty
-})),totalQty,{
-channelType:buyPoChannelType,vendorTypeFilter:buyPoVendorTypeFilter,
-subtotalEntries:sortedSubtotalEntries.map(e=>({vendorName:e.vendorName||'',prodId:e.prodId,qty:Number(e.qty)||0})),
-customPrices:{...buyPoCustomPrices}
-});
-}
+const fileName=date.slice(2).replaceAll('-','')+'_보이러_매입발주서_'+cfg.shortLabel+'_총계소계.xlsx';
+return saveWorkbookFile(wb,fileName,fileName+' 저장 완료');
 }
 async function exportVendorPoInternalExcel(){
 const selectedList=supplyCartItems();

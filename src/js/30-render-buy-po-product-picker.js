@@ -40,6 +40,27 @@ function fitBuyPoFooter(){
  if(panel.style.getPropertyValue('--buy-inset')!==inset)panel.style.setProperty('--buy-inset',inset);
 }
 window.addEventListener('resize',fitBuyPoFooter);
+function summarizeBuyOrders(filteredEntries){
+const byId=new Map(products.map(p=>[p.id,p]));
+const summaryMap=new Map();
+filteredEntries.forEach(e=>{
+const p=byId.get(e.prodId);
+if(!p)return;
+if(!summaryMap.has(p.id)){
+summaryMap.set(p.id,{
+product:p,
+qty:0,
+rowCount:0,
+vendors:new Set()
+});
+}
+const item=summaryMap.get(p.id);
+item.qty+=(Number(e.qty)||0);
+item.rowCount+=1;
+if(e.vendorName&&e.vendorName.trim())item.vendors.add(e.vendorName.trim());
+});
+return Array.from(summaryMap.values());
+}
 function renderBuyPoTables(){
 fitBuyPoFooter();
 const sumTbody=document.getElementById('buy-po-summary-tbody');
@@ -55,24 +76,7 @@ subTbody.innerHTML=emptyHtml;
 if(statsEl)statsEl.textContent='총계 품목: 0종 | 총 발주 수량: 0개';
 return;
 }
-const summaryMap=new Map();
-filteredEntries.forEach(e=>{
-const p=products.find(prod=>prod.id===e.prodId);
-if(!p)return;
-if(!summaryMap.has(p.id)){
-summaryMap.set(p.id,{
-product:p,
-qty:0,
-rowCount:0,
-vendors:new Set()
-});
-}
-const item=summaryMap.get(p.id);
-item.qty+=(Number(e.qty)||0);
-item.rowCount+=1;
-if(e.vendorName&&e.vendorName.trim())item.vendors.add(e.vendorName.trim());
-});
-const summaryList=Array.from(summaryMap.values());
+const summaryList=summarizeBuyOrders(filteredEntries);
 let totalQty=0;
 let totalBaseAmt=0;
 let totalChannelAmt=0;

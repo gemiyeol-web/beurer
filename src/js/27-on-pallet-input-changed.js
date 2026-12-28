@@ -37,20 +37,7 @@ showToast('모든 품목의 확정 입고 수량이 파렛트(PLT) 단위 추천
 function buildNDeliveryFile(items, adjustment, date) {
   const template = nDeliveryForms[adjustment ? 1 : 0];
   const [year, month, day] = date.split('-');
-  const rows = [];
-  function addRow(values, styles, height = '') {
-    const row = rows.length + 1;
-    const cells = values.map((value,index) => {
-      const address = (adjustment ? 'BCDEF' : 'ABCDEF')[index] + row;
-      const cell = '<c r="' + address + '" s="' + styles[index] + '"';
-      if (value === null) return cell + '/>';
-      if (typeof value === 'number') return cell + '><v>' + value + '</v></c>';
-      const plain = String(value).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'')
-        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-      return cell + ' t="inlineStr"><is><t xml:space="preserve">' + plain + '</t></is></c>';
-    });
-    rows.push('<row r="' + row + '"' + height + '>' + cells.join('') + '</row>');
-  }
+  const {rows,addRow} = createExcelRows(adjustment ? 'BCDEF' : 'ABCDEF');
   if (adjustment) {
     const title = `N배송 공급가 조정 요청건 ${year.slice(-2)}년 ${month}월 ${day}일`;
     addRow([title,null,null,null,null],[8,8,8,8,8],' ht="62.25" customHeight="1"');
@@ -68,20 +55,7 @@ function buildNDeliveryFile(items, adjustment, date) {
     }
   });
 
-  // SheetJS supplies the package and relationships. Preserve Excel's original cell formats.
-  const book = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet([[1]]),'N배송_발주서');
-  const bytes = XLSX.write(book,{bookType:'xlsx',type:'array'});
-  const zip = XLSX.CFB.read(new Uint8Array(bytes),{type:'buffer'});
-  const sheet = template.sheet.replaceAll('{last}',rows.length).replace('{rows}',()=>rows.join(''));
-  const encoder = new TextEncoder();
-  for (const [path,xml] of [['xl/styles.xml',template.styles],['xl/worksheets/sheet1.xml',sheet]]) {
-    const entry = XLSX.CFB.find(zip,'/'+path);
-    if (!entry) throw Error('Missing '+path);
-    entry.content = encoder.encode(xml);
-    entry.size = entry.content.length;
-  }
-  return XLSX.CFB.write(zip,{fileType:'zip',type:'buffer',compression:false});
+  return writeExcelTemplate(template,rows,'N배송_발주서');
 }
 
 async function exportNDeliveryOrderToExcel(adjustment = false) {
@@ -178,7 +152,8 @@ renderVendorPoTab();
 const labelMap={
 GENERAL:'① 일반 매입가 (VAT포함 환산)',
 GROUP:'② 공동구매 매입가 (VAT포함 환산)',
-CLOSED:'③ 폐쇄몰 매입가 (VAT포함 환산)'
+CLOSED:'③ 폐쇄몰 매입가 (VAT포함 환산)',
+NDELIVERY:'④ N배송 매입가 (VAT포함 환산)'
 };
 showToast(`발주서 마진 계산 기준이 '${labelMap[basis]||labelMap.GENERAL}'로 일괄 변경되었습니다.`);
 }
@@ -191,16 +166,11 @@ saveCartStatesToStorage();
 renderVendorPoTab();
 }
 function updatePoCostBasisButtons(){
-const btnGen=document.getElementById('po-cost-btn-general');
-const btnGrp=document.getElementById('po-cost-btn-group');
-const btnCls=document.getElementById('po-cost-btn-closed');
-if(!btnGen||!btnGrp)return;
-const inactiveClass='font-bold transition text-slate-600 hover:text-slate-900';
-btnGen.className=poGlobalCostBasis==='GENERAL'?'font-bold transition bg-sky-600 text-white shadow-2xs':inactiveClass;
-btnGrp.className=poGlobalCostBasis==='GROUP'?'font-bold transition bg-violet-600 text-white shadow-2xs':inactiveClass;
-if(btnCls){
-btnCls.className=poGlobalCostBasis==='CLOSED'?'font-bold transition bg-teal-600 text-white shadow-2xs':inactiveClass;
-}
+ const colors={GENERAL:'bg-sky-600',GROUP:'bg-violet-600',CLOSED:'bg-teal-600',NDELIVERY:'bg-teal-600'};
+ for(const [key,color] of Object.entries(colors)){
+   const button=document.getElementById('po-cost-btn-'+key.toLowerCase());
+   if(button)button.className='font-bold transition '+(poGlobalCostBasis===key?color+' text-white shadow-2xs':'text-slate-600 hover:text-slate-900');
+ }
 }
 function onPoItemSupplyPriceSelect(prodId,val){
 if(val==='AUTO'||val===''){

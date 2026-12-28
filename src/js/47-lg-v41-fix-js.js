@@ -22,7 +22,7 @@
       }
     });
 
-    // 공급 발주서 매입가 기준 3버튼 & 매입 발주서 채널 단가 4버튼 -> 깔끔한 세그먼트 유리 캡슐로 묶기
+    // 공급 발주서 매입가 기준 4버튼 & 매입 발주서 채널 단가 4버튼 -> 깔끔한 세그먼트 유리 캡슐로 묶기
     const wrapSegGroup = (btnIds) => {
       const btns = btnIds.map((id) => document.getElementById(id)).filter(Boolean);
       if (btns.length < 2) return;
@@ -32,7 +32,7 @@
       btns[0].insertAdjacentElement('beforebegin', pill);
       btns.forEach((b) => pill.appendChild(b));
     };
-    wrapSegGroup(['po-cost-btn-general', 'po-cost-btn-group', 'po-cost-btn-closed']);
+    wrapSegGroup(['po-cost-btn-general', 'po-cost-btn-group', 'po-cost-btn-closed', 'po-cost-btn-ndelivery']);
     wrapSegGroup(['buy-ch-btn-ndelivery', 'buy-ch-btn-group', 'buy-ch-btn-closed', 'buy-ch-btn-general']);
   }
 

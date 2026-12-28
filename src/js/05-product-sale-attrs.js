@@ -193,6 +193,9 @@ basisLabel='공동구매 매입가';
 }else if(basis==='CLOSED'){
 rawExVat=Number(p.closedMallPurchasePrice)||0;
 basisLabel='폐쇄몰 매입가';
+}else if(basis==='NDELIVERY'){
+rawExVat=getBuyPoChannelConfig(basis).getBaseChannelPrice(p);
+basisLabel='N배송 매입가';
 }
 return{
 basis,

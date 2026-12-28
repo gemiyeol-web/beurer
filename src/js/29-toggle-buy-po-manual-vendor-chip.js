@@ -256,9 +256,8 @@ const sumTh=document.getElementById('buy-summary-th-channel');
 if(sumTh)sumTh.textContent=`4. ${cfg.colHeader} (직접 입력 가능)`;
 const subTh=document.getElementById('buy-subtotal-th-channel');
 if(subTh)subTh.textContent=`5. ${cfg.colHeader} (직접 입력 가능)`;
-const dateCompact=todayStr().replace(/-/g,'');
 const fnPreview=document.getElementById('buy-po-filename-preview');
-if(fnPreview)fnPreview.textContent=`보이러_매입발주서_${cfg.shortLabel}_${dateCompact}.xlsx`;
+if(fnPreview)fnPreview.textContent=priceRequestName(cfg.shortLabel);
 const selBadge=document.getElementById('buy-po-selected-vendor-badge');
 if(selBadge){
 const cnt=selectedBuyPoManualVendors.size;

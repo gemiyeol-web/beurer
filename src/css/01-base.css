@@ -157,7 +157,11 @@
  #buy-po-summary-stats>span{white-space:nowrap}
  #main-content :is(#buy-po-preview-summary-wrap,#buy-po-preview-subtotal-wrap) input{scroll-margin-bottom:124px}
  @media(max-height:580px),print{#main-content #buy-po-step3-panel>div:has(>#buy-po-summary-stats){position:static!important}}
- #buy-order-actions{container-type:inline-size}
+ #buy-order-actions,#po-document-actions{container-type:inline-size}
+ #main-content #po-document-actions{width:100%!important}
+ @container(max-width:765px){
+  #main-content :is(#buy-order-actions,#po-document-actions)>:is(button,label):not(.hidden,.v37-hidden,.v31-hidden,.v48-hidden){padding-inline:9px!important;gap:5px!important}
+ }
  #buy-order-actions .buy-detail{display:inline!important}
  @container(max-width:715px){#buy-order-actions .buy-detail{display:none!important}}
  #buy-po-filename-preview{overflow-wrap:anywhere}

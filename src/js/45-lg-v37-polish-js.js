@@ -35,6 +35,7 @@
     const bulkAddBtn = Array.from(step1Card.querySelectorAll('button')).find((b) => (b.getAttribute('onclick') || '').includes('addAllRecommendedVendorItemsToPo'));
 
 
+    const costBtnNd = document.getElementById('po-cost-btn-ndelivery');
     if (!costBtnGen || !costBtnGrp || !costBtnCls) return;
 
     step1Card.classList.add('v37-unified-card');
@@ -51,7 +52,7 @@
     const costLabel = document.createElement('span');
     costLabel.style.cssText = 'font-size:12px;font-weight:700;color:var(--v33-ink-muted,#64748b);margin:0 2px 0 4px;';
     costLabel.innerHTML = '<i class="fa-solid fa-calculator" style="margin-right:4px"></i>매입가 기준';
-    leftCost.append(stepBadge, costLabel, costBtnGen, costBtnGrp, costBtnCls);
+    leftCost.append(stepBadge, costLabel, costBtnGen, costBtnGrp, costBtnCls, costBtnNd);
 
     row1.append(leftCost);
 

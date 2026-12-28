@@ -291,7 +291,7 @@
       ["btn-sales-view-trend", "btn-sales-view-product", "btn-sales-view-records"],
       ["btn-group-daily", "btn-group-monthly"],
       ["buy-view-btn-summary", "buy-view-btn-subtotal"],
-      ["po-cost-btn-general", "po-cost-btn-group", "po-cost-btn-closed"],
+      ["po-cost-btn-general", "po-cost-btn-group", "po-cost-btn-closed", "po-cost-btn-ndelivery"],
       ["buy-ch-btn-ndelivery", "buy-ch-btn-group", "buy-ch-btn-closed", "buy-ch-btn-general"]
     ].forEach(group => {
       const first = document.getElementById(group[0]);
