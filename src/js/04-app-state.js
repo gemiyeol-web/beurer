@@ -136,6 +136,9 @@ copyTextToClipboard(clean,`${labelName} [${clean}]이(가) 클립보드에 복�
 }
 async function saveWorkbookFile(wb,fileName,successMsg=''){
 const wbout=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+return saveExcelBytes(wbout,fileName,successMsg);
+}
+async function saveExcelBytes(wbout,fileName,successMsg=''){
 const blob=new Blob([wbout],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 if(window.showSaveFilePicker){
 try{

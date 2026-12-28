@@ -33,41 +33,91 @@ saveToStorage();
 renderNDeliveryCalculator();
 showToast('모든 품목의 확정 입고 수량이 파렛트(PLT) 단위 추천수량으로 일괄 맞춤되었습니다.');
 }
-async function exportNDeliveryOrderToExcel(){
-const nonZeroOnly=document.getElementById('ndelivery-export-nonzero-only')?.checked??true;
-const list=products.filter(p=>p.nDelivery&&p.nDelivery.enabled&&selectedNDeliveryIds.has(p.id));
-list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko',{numeric:true}));
-const filteredRows=[];
-const historyItems=[];
-let totalQty=0;
-list.forEach(p=>{
-const stats=getRecommendedOrderStats(p);
-const nd=p.nDelivery||{};
-const perPallet=Math.max(1,Number(nd.unitsPerPallet)||1);
-const confirmedQty=(nd.confirmedOrderQty!==null&&nd.confirmedOrderQty!== undefined)
-?Number(nd.confirmedOrderQty)
-:stats.recPalletQty;
-if(nonZeroOnly&&confirmedQty<=0)return;
-const palletQty=(nd.orderPallets!==null&&nd.orderPallets!== undefined)
-?Number(nd.orderPallets)
-:Number((confirmedQty/perPallet).toFixed(2));
-const basePurchasePrice=Number(p.purchasePrice)||0;
-const ndPurchasePrice=Number(nd.purchasePrice??p.nDeliveryPurchasePrice)||0;
-totalQty+=confirmedQty;
-filteredRows.push({
-'품목코드':p.itemCode||'',
-'제품명':p.name||'',
-'바코드':p.barcode||'',
-'입고 수량':confirmedQty,
-'파렛트 수량':palletQty,
-'기존 매입가(vat별도)':basePurchasePrice,
-'n배송 매입가(vat별도)':ndPurchasePrice
-});
-historyItems.push({prodId:p.id,itemCode:p.itemCode||'',name:p.name||'',qty:confirmedQty});
-});
-if(filteredRows.length===0)return showToast('다운로드할 입고 대상 품목(확정 입고 수량 1개 이상)이 없습니다.','warning');
-const saveRes=await downloadExcelFile(filteredRows,'N배송_발주서',`보이러_N배송_발주서_${todayStr()}.xlsx`,[30,28,18,14,14,20,20],`N배송 발주서 엑셀 파일(${filteredRows.length}건, 제품명 오름차순 정렬)이 저장되었습니다!`);
-if(saveRes!=='cancelled')recordOrderHistory('N배송발주','N배송 풀필먼트 센터',historyItems,totalQty);
+// Original worksheet layouts and styles only. No order data is stored in the templates.
+function buildNDeliveryFile(items, adjustment, date) {
+  const template = nDeliveryForms[adjustment ? 1 : 0];
+  const [year, month, day] = date.split('-');
+  const rows = [];
+  function addRow(values, styles, height = '') {
+    const row = rows.length + 1;
+    const cells = values.map((value,index) => {
+      const address = (adjustment ? 'BCDEF' : 'ABCDEF')[index] + row;
+      const cell = '<c r="' + address + '" s="' + styles[index] + '"';
+      if (value === null) return cell + '/>';
+      if (typeof value === 'number') return cell + '><v>' + value + '</v></c>';
+      const plain = String(value).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'')
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return cell + ' t="inlineStr"><is><t xml:space="preserve">' + plain + '</t></is></c>';
+    });
+    rows.push('<row r="' + row + '"' + height + '>' + cells.join('') + '</row>');
+  }
+  if (adjustment) {
+    const title = `N배송 공급가 조정 요청건 ${year.slice(-2)}년 ${month}월 ${day}일`;
+    addRow([title,null,null,null,null],[8,8,8,8,8],' ht="62.25" customHeight="1"');
+    addRow(['품목코드','제품명','기존 공급가\n(VAT별도)','N배송 공급가\n(VAT별도)','수량'],
+      [2,2,5,5,2],' ht="27"');
+  } else {
+    addRow(['순번','품목코드','제품명','바코드','입고 수량','파렛트 수량'],[2,2,2,2,2,2]);
+  }
+  items.forEach((item,index) => {
+    if (adjustment) {
+      const styles = index === items.length-1 ? [6,6,7,7,6] : [3,3,4,4,3];
+      addRow([item.itemCode,item.name,item.basePrice,item.ndPrice,item.qty],styles);
+    } else {
+      addRow([index+1,item.itemCode,item.name,item.barcode,item.qty,item.pallets],[4,1,3,1,1,1]);
+    }
+  });
+
+  // SheetJS supplies the package and relationships. Preserve Excel's original cell formats.
+  const book = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet([[1]]),'N배송_발주서');
+  const bytes = XLSX.write(book,{bookType:'xlsx',type:'array'});
+  const zip = XLSX.CFB.read(new Uint8Array(bytes),{type:'buffer'});
+  const sheet = template.sheet.replaceAll('{last}',rows.length).replace('{rows}',()=>rows.join(''));
+  const encoder = new TextEncoder();
+  for (const [path,xml] of [['xl/styles.xml',template.styles],['xl/worksheets/sheet1.xml',sheet]]) {
+    const entry = XLSX.CFB.find(zip,'/'+path);
+    if (!entry) throw Error('Missing '+path);
+    entry.content = encoder.encode(xml);
+    entry.size = entry.content.length;
+  }
+  return XLSX.CFB.write(zip,{fileType:'zip',type:'buffer',compression:false});
+}
+
+async function exportNDeliveryOrderToExcel(adjustment = false) {
+  const nonZeroOnly = document.getElementById('ndelivery-export-nonzero-only')?.checked ?? true;
+  const list = products.filter(p=>p.nDelivery?.enabled && selectedNDeliveryIds.has(p.id));
+  list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko',{numeric:true}));
+  const items = [];
+  for (const p of list) {
+    const nd = p.nDelivery;
+    const qty = Number(nd.confirmedOrderQty ?? getRecommendedOrderStats(p).recPalletQty);
+    if (nonZeroOnly && qty <= 0) continue;
+    const perPallet = Math.max(1,Number(nd.unitsPerPallet)||1);
+    items.push({
+      prodId:p.id, itemCode:String(p.itemCode||''), name:String(p.name||''),
+      barcode:String(p.barcode??''), qty,
+      pallets:Number(nd.orderPallets ?? (qty/perPallet).toFixed(2)),
+      basePrice:Number(p.purchasePrice)||0,
+      ndPrice:Number(nd.purchasePrice??p.nDeliveryPurchasePrice)||0
+    });
+  }
+  if (!items.length) return showToast('다운로드할 입고 대상 품목이 없습니다.','warning');
+  const date = todayStr();
+  const fileName = adjustment
+    ? date.slice(2).replaceAll('-','') + '_보이러_N배송_단가조정 요청건.xlsx'
+    : '보이러_N배송_발주서_' + date + '.xlsx';
+  try {
+    const bytes = buildNDeliveryFile(items,adjustment,date);
+    const result = await saveExcelBytes(bytes,fileName,fileName+' 저장 완료');
+    if (!adjustment && result !== 'cancelled') {
+      const history = items.map(({prodId,itemCode,name,qty})=>({prodId,itemCode,name,qty}));
+      recordOrderHistory('N배송발주','N배송 풀필먼트 센터',history,items.reduce((sum,p)=>sum+p.qty,0));
+    }
+  } catch (error) {
+    console.error(error);
+    showToast('N배송 엑셀 파일을 만들지 못했습니다.','error');
+  }
 }
 function getAllUniqueVendorNames(){
 const vSet=new Set();
