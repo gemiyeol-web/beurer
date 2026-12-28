@@ -8334,8 +8334,7 @@ class="w-full pl-8 pr-7 py-1 bg-indigo-50/40 border-2 border-indigo-200 rounded-
 </button> </div> </div> <div id="ndelivery-sub-delivery" class="space-y-3.5"> <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white px-4 py-3.5 rounded-2xl shadow-md"> <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4"> <div class="space-y-1"> <div class="inline-flex items-center gap-1.5 bg-naver-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full"> <i class="fa-solid fa-bolt"></i> N배송 납품 관리 — 파렛트(PLT) 단위 추천수량 & 리드타임 일괄 시뮬레이터
 </div> <h2 class="text-base sm:text-lg font-bold flex items-center gap-2"> <span>파렛트(PLT) 단위 추천수량 산출 & N배송 발주서 엑셀 다운로드</span> <i class="fa-regular fa-circle-question text-slate-400 text-xs"></i> </h2>  </div> <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15 xl:min-w-[780px]"> <div class="bg-slate-900/40 p-2.5 rounded-xl border border-white/10"> <div class="flex justify-between text-xs font-semibold mb-1"> <span class="text-slate-200">목표 재고 유지 일수</span> <span id="sim-target-days-label" class="text-emerald-400 font-bold">21일분</span> </div> <input type="range" id="sim-target-days" min="7" max="60" value="21" oninput="updateInventorySimulation()" class="w-full accent-emerald-400 cursor-pointer"> <div class="flex justify-between text-[10px] text-slate-400 mt-0.5"> <span>7일</span><span>14일</span><span>30일</span><span>60일</span> </div> </div> <div class="bg-slate-900/40 p-2.5 rounded-xl border border-white/10"> <div class="flex items-center justify-between text-xs font-semibold mb-1"> <span class="text-slate-200">리드타임 일괄 조정</span> <span id="sim-leadtime-bulk-label" class="text-teal-300 font-bold">0일 (일괄)</span> </div> <input type="range" id="sim-leadtime-bulk" min="0" max="15" value="0" oninput="applyBulkLeadTime(this.value)" class="w-full accent-teal-400 cursor-pointer"> <div class="flex justify-between text-[10px] text-slate-400 mt-0.5"> <span>0일(기본)</span><span>4일</span><span>7일</span><span>15일</span> </div> </div> <div class="bg-slate-900/40 p-2.5 rounded-xl border border-white/10"> <div class="flex justify-between text-xs font-semibold mb-1"> <span class="text-slate-200">안전재고 버퍼 일수</span> <span id="sim-safety-days-label" class="text-amber-300 font-bold">+0일분</span> </div> <input type="range" id="sim-safety-days" min="0" max="15" value="0" oninput="updateInventorySimulation()" class="w-full accent-amber-400 cursor-pointer"> <div class="flex justify-between text-[10px] text-slate-400 mt-0.5"> <span>0일(기본)</span><span>5일</span><span>15일</span> </div> </div> <div class="bg-slate-900/40 p-2.5 rounded-xl border border-white/10"> <div class="flex justify-between text-xs font-semibold mb-1"> <span class="text-slate-200">성수기 판매량 변동</span> <span id="sim-demand-factor-label" class="text-sky-300 font-bold">100% (평시)</span> </div> <input type="range" id="sim-demand-factor" min="50" max="250" step="10" value="100" oninput="updateInventorySimulation()" class="w-full accent-sky-400 cursor-pointer"> <div class="flex justify-between text-[10px] text-slate-400 mt-0.5"> <span>50%</span><span>100%</span><span>200%(성수기)</span> </div> </div> </div> </div> </div> <div class="bg-white px-3.5 py-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2"> <div class="flex flex-wrap items-center gap-1.5 text-xs"> <button type="button" onclick="toggleNDeliveryStep1()" id="btn-toggle-ndelivery-step1" class="bg-slate-900 hover:bg-slate-800 text-white font-bold transition shadow-2xs"> <i class="fa-solid fa-table-columns"></i> <span id="label-toggle-ndelivery-step1">선택창 닫기</span> </button> <div class="ui-toolbar-control bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold"> <span>추천 파렛트 올림 단위:</span> <select id="plt-round-unit" onchange="renderNDeliveryCalculator()" class="bg-transparent text-emerald-800 font-extrabold focus:outline-none cursor-pointer !min-h-0 !h-auto !p-0"> <option value="1">1 PLT 단위 올림 맞춤 (기본)</option> <option value="0.5">0.5 PLT (반파렛트) 단위 맞춤</option> </select> </div> <div id="ndelivery-order-summary" class="ui-toolbar-control font-bold text-slate-700 bg-slate-100 border border-slate-200"></div> </div> <div class="flex flex-wrap items-center gap-1.5"> <button type="button" class="bd-reset" onclick="confirmResetAction('ndeliverySim')" title="N배송 납품 수량과 조건 초기화" aria-label="N배송 납품 수량과 조건 초기화"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></svg>초기화</button> <button onclick="openOrderHistoryModal()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold transition"> <i class="fa-solid fa-clock-rotate-left text-indigo-600"></i> 최근 발주 이력
 </button> <label class="ui-toolbar-check font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 cursor-pointer"> <input type="checkbox" id="ndelivery-export-nonzero-only" checked class="rounded text-indigo-600"> <span>입고수량 1개 이상만 엑셀 출력</span> </label> <button onclick="applyRecommendedToConfirmed()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-2xs transition"> <i class="fa-solid fa-wand-magic-sparkles"></i> 추천수량으로 일괄 맞춤
-</button> <button data-sheet-action="out" onclick="exportNDeliveryOrderToExcel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-2xs transition"> <i class="fa-solid fa-file-arrow-down"></i> N배송 발주서 엑셀 다운로드
-</button> </div> </div> <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start"> <div id="ndelivery-step1-panel" class="lg:col-span-4 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5"> <div class="flex items-center justify-between flex-wrap gap-1.5"> <div class="flex items-center gap-1.5"> <span class="ui-status-pill bg-emerald-100 text-emerald-800 font-extrabold">STEP 1</span> <h3 class="text-xs sm:text-sm font-bold text-slate-900">납품할 상품 선택</h3> </div> <div class="flex items-center gap-1 flex-wrap"> <button type="button" onclick="selectAllNDeliveryItems(true)" class="ui-micro-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold">+ 전체담기</button> <button type="button" onclick="selectCriticalOnlyNDeliveryItems()" class="ui-micro-btn bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold">품절위험만</button> <button type="button" onclick="selectNeedOrderNDeliveryItems()" class="ui-micro-btn bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold">발주필요만</button> <button type="button" class="bd-reset" onclick="confirmResetAction('ndeliveryStep1Selection')" title="N배송 선택 상품 초기화" aria-label="N배송 선택 상품 초기화"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></svg>초기화</button> <button type="button" onclick="toggleNDeliveryStep1()" class="ui-micro-btn bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition" title="STEP 1 창 숨기고 STEP 2 확대"> <i class="fa-solid fa-angles-left"></i> 숨기기
+</button> <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="N배송 엑셀 다운로드"><button type="button" data-sheet-action="out" onclick="exportNDeliveryOrderToExcel(false)" class="font-bold transition" title="N배송 발주서 엑셀 다운로드"><i class="fa-solid fa-file-excel"></i> 발주서 엑셀</button> <button type="button" data-sheet-action="out" onclick="exportNDeliveryOrderToExcel(true)" class="font-bold transition" title="N배송 공급가 조정 엑셀 다운로드"><i class="fa-solid fa-file-excel"></i> 공급가 조정 엑셀</button></div> </div> </div> <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start"> <div id="ndelivery-step1-panel" class="lg:col-span-4 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5"> <div class="flex items-center justify-between flex-wrap gap-1.5"> <div class="flex items-center gap-1.5"> <span class="ui-status-pill bg-emerald-100 text-emerald-800 font-extrabold">STEP 1</span> <h3 class="text-xs sm:text-sm font-bold text-slate-900">납품할 상품 선택</h3> </div> <div class="flex items-center gap-1 flex-wrap"> <button type="button" onclick="selectAllNDeliveryItems(true)" class="ui-micro-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold">+ 전체담기</button> <button type="button" onclick="selectCriticalOnlyNDeliveryItems()" class="ui-micro-btn bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold">품절위험만</button> <button type="button" onclick="selectNeedOrderNDeliveryItems()" class="ui-micro-btn bg-amber-50 hover:bg-amber-100 text-amber-700 font-bold">발주필요만</button> <button type="button" class="bd-reset" onclick="confirmResetAction('ndeliveryStep1Selection')" title="N배송 선택 상품 초기화" aria-label="N배송 선택 상품 초기화"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 7M3 4v7h7"/></svg>초기화</button> <button type="button" onclick="toggleNDeliveryStep1()" class="ui-micro-btn bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold transition" title="STEP 1 창 숨기고 STEP 2 확대"> <i class="fa-solid fa-angles-left"></i> 숨기기
 </button> </div> </div> <div class="flex gap-1.5"> <select id="ndelivery-picker-cat" onchange="renderNDeliveryCalculator()" class="ui-toolbar-select bg-slate-50 border border-slate-200 font-bold text-slate-700"> <option value="ALL">전체 구분</option> </select> <div class="relative flex-1"> <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i> <input type="text" id="ndelivery-step1-search" autocomplete="off"
 oninput="renderNDeliveryCalculator(); showSearchAutocomplete('ndelivery-step1-search', 'ndelivery-step1-ac-list', 'ndelivery')"
 onfocus="showSearchAutocomplete('ndelivery-step1-search', 'ndelivery-step1-ac-list', 'ndelivery')"
@@ -8558,6 +8557,9 @@ copyTextToClipboard(clean,`${labelName} [${clean}]이(가) 클립보드에 복�
 }
 async function saveWorkbookFile(wb,fileName,successMsg=''){
 const wbout=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+return saveExcelBytes(wbout,fileName,successMsg);
+}
+async function saveExcelBytes(wbout,fileName,successMsg=''){
 const blob=new Blob([wbout],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 if(window.showSaveFilePicker){
 try{
@@ -13618,6 +13620,18 @@ summaryEl.innerHTML=`
 `;
 }
 }
+// Excel template metadata, stripped of all product rows and personal information.
+const nDeliveryForms = [
+  {
+    styles: "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\"><numFmts count=\"2\"><numFmt numFmtId=\"41\" formatCode=\"_-* #,##0_-;\\-* #,##0_-;_-* &quot;-&quot;_-;_-@_-\"/><numFmt numFmtId=\"176\" formatCode=\"0_);[Red]\\(0\\)\"/></numFmts><fonts count=\"3\" x14ac:knownFonts=\"1\"><font><sz val=\"12\"/><color theme=\"1\"/><name val=\"맑은 고딕\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><sz val=\"12\"/><color theme=\"1\"/><name val=\"맑은 고딕\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><sz val=\"8\"/><name val=\"맑은 고딕\"/><family val=\"3\"/><charset val=\"129\"/><scheme val=\"minor\"/></font></fonts><fills count=\"3\"><fill><patternFill patternType=\"none\"/></fill><fill><patternFill patternType=\"gray125\"/></fill><fill><patternFill patternType=\"solid\"><fgColor theme=\"9\" tint=\"0.79998168889431442\"/><bgColor indexed=\"64\"/></patternFill></fill></fills><borders count=\"2\"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style=\"thin\"><color indexed=\"64\"/></left><right style=\"thin\"><color indexed=\"64\"/></right><top style=\"thin\"><color indexed=\"64\"/></top><bottom style=\"thin\"><color indexed=\"64\"/></bottom><diagonal/></border></borders><cellStyleXfs count=\"2\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/><xf numFmtId=\"41\" fontId=\"1\" fillId=\"0\" borderId=\"0\" applyFont=\"0\" applyFill=\"0\" applyBorder=\"0\" applyAlignment=\"0\" applyProtection=\"0\"><alignment vertical=\"center\"/></xf></cellStyleXfs><cellXfs count=\"5\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\"/><xf numFmtId=\"41\" fontId=\"0\" fillId=\"0\" borderId=\"1\" xfId=\"1\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\"/></xf><xf numFmtId=\"41\" fontId=\"0\" fillId=\"2\" borderId=\"1\" xfId=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\"/></xf><xf numFmtId=\"41\" fontId=\"0\" fillId=\"0\" borderId=\"1\" xfId=\"1\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"176\" fontId=\"0\" fillId=\"0\" borderId=\"1\" xfId=\"1\" applyNumberFormat=\"1\" applyFont=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\"/></xf></cellXfs><cellStyles count=\"2\"><cellStyle name=\"쉼표 [0]\" xfId=\"1\" builtinId=\"6\"/><cellStyle name=\"표준\" xfId=\"0\" builtinId=\"0\"/></cellStyles><dxfs count=\"0\"/><tableStyles count=\"0\" defaultTableStyle=\"TableStyleMedium9\" defaultPivotStyle=\"PivotStyleMedium4\"/><extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst></styleSheet>",
+    sheet: "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\"><dimension ref=\"A1:F{last}\"/><sheetViews><sheetView tabSelected=\"1\" workbookViewId=\"0\"></sheetView></sheetViews><sheetFormatPr defaultRowHeight=\"17.25\" x14ac:dyDescent=\"0.3\"/><cols><col min=\"1\" max=\"1\" width=\"6.6640625\" bestFit=\"1\" customWidth=\"1\"/><col min=\"2\" max=\"2\" width=\"14.6640625\" bestFit=\"1\" customWidth=\"1\"/><col min=\"3\" max=\"3\" width=\"22.5546875\" bestFit=\"1\" customWidth=\"1\"/><col min=\"4\" max=\"4\" width=\"16.6640625\" bestFit=\"1\" customWidth=\"1\"/><col min=\"5\" max=\"5\" width=\"11\" bestFit=\"1\" customWidth=\"1\"/><col min=\"6\" max=\"6\" width=\"12.88671875\" bestFit=\"1\" customWidth=\"1\"/><col min=\"7\" max=\"8\" width=\"20.77734375\" customWidth=\"1\"/></cols><sheetData>{rows}</sheetData><phoneticPr fontId=\"2\" type=\"noConversion\"/><pageMargins left=\"0.7\" right=\"0.7\" top=\"0.75\" bottom=\"0.75\" header=\"0.3\" footer=\"0.3\"/><pageSetup paperSize=\"9\" orientation=\"portrait\"/><ignoredErrors><ignoredError sqref=\"B1:F{last}\" numberStoredAsText=\"1\"/></ignoredErrors></worksheet>"
+  },
+  {
+    styles: "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<styleSheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac x16r2\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\" xmlns:x16r2=\"http://schemas.microsoft.com/office/spreadsheetml/2015/02/main\"><numFmts count=\"2\"><numFmt numFmtId=\"41\" formatCode=\"_-* #,##0_-;\\-* #,##0_-;_-* &quot;-&quot;_-;_-@_-\"/><numFmt numFmtId=\"176\" formatCode=\"_-[$₩-412]* #,##0_-;\\-[$₩-412]* #,##0_-;_-[$₩-412]* &quot;-&quot;??_-;_-@_-\"/></numFmts><fonts count=\"6\" x14ac:knownFonts=\"1\"><font><sz val=\"12\"/><color theme=\"1\"/><name val=\"맑은 고딕\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><sz val=\"12\"/><color theme=\"1\"/><name val=\"맑은 고딕\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><sz val=\"8\"/><name val=\"맑은 고딕\"/><family val=\"3\"/><charset val=\"129\"/><scheme val=\"minor\"/></font><font><sz val=\"10\"/><color theme=\"1\"/><name val=\"맑은 고딕\"/><family val=\"2\"/><scheme val=\"minor\"/></font><font><sz val=\"10\"/><color theme=\"1\"/><name val=\"맑은 고딕\"/><family val=\"3\"/><charset val=\"129\"/><scheme val=\"minor\"/></font><font><b/><sz val=\"16\"/><color theme=\"1\"/><name val=\"맑은 고딕\"/><family val=\"3\"/><charset val=\"129\"/><scheme val=\"minor\"/></font></fonts><fills count=\"4\"><fill><patternFill patternType=\"none\"/></fill><fill><patternFill patternType=\"gray125\"/></fill><fill><patternFill patternType=\"solid\"><fgColor theme=\"6\" tint=\"0.79998168889431442\"/><bgColor indexed=\"64\"/></patternFill></fill><fill><patternFill patternType=\"solid\"><fgColor theme=\"0\"/><bgColor indexed=\"64\"/></patternFill></fill></fills><borders count=\"3\"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style=\"thin\"><color indexed=\"64\"/></left><right style=\"thin\"><color indexed=\"64\"/></right><top style=\"thin\"><color indexed=\"64\"/></top><bottom style=\"thin\"><color indexed=\"64\"/></bottom><diagonal/></border><border><left/><right/><top/><bottom style=\"thin\"><color indexed=\"64\"/></bottom><diagonal/></border></borders><cellStyleXfs count=\"2\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/><xf numFmtId=\"41\" fontId=\"1\" fillId=\"0\" borderId=\"0\" applyFont=\"0\" applyFill=\"0\" applyBorder=\"0\" applyAlignment=\"0\" applyProtection=\"0\"><alignment vertical=\"center\"/></xf></cellStyleXfs><cellXfs count=\"9\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\"/><xf numFmtId=\"0\" fontId=\"0\" fillId=\"3\" borderId=\"0\" xfId=\"0\" applyNumberFormat=\"1\" applyFill=\"1\"/><xf numFmtId=\"0\" fontId=\"3\" fillId=\"2\" borderId=\"1\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\"/></xf><xf numFmtId=\"41\" fontId=\"4\" fillId=\"3\" borderId=\"1\" xfId=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment vertical=\"center\"/></xf><xf numFmtId=\"176\" fontId=\"4\" fillId=\"3\" borderId=\"1\" xfId=\"1\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\"/></xf><xf numFmtId=\"0\" fontId=\"3\" fillId=\"2\" borderId=\"1\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\" wrapText=\"1\"/></xf><xf numFmtId=\"41\" fontId=\"4\" fillId=\"3\" borderId=\"1\" xfId=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"/><xf numFmtId=\"176\" fontId=\"4\" fillId=\"3\" borderId=\"1\" xfId=\"1\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"/><xf numFmtId=\"0\" fontId=\"5\" fillId=\"3\" borderId=\"2\" xfId=\"0\" applyNumberFormat=\"1\" applyFont=\"1\" applyFill=\"1\" applyBorder=\"1\" applyAlignment=\"1\"><alignment horizontal=\"center\" vertical=\"center\"/></xf></cellXfs><cellStyles count=\"2\"><cellStyle name=\"쉼표 [0]\" xfId=\"1\" builtinId=\"6\"/><cellStyle name=\"표준\" xfId=\"0\" builtinId=\"0\"/></cellStyles><dxfs count=\"0\"/><tableStyles count=\"0\" defaultTableStyle=\"TableStyleMedium9\" defaultPivotStyle=\"PivotStyleMedium4\"/><extLst><ext uri=\"{EB79DEF2-80B8-43e5-95BD-54CBDDF9020C}\" xmlns:x14=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/main\"><x14:slicerStyles defaultSlicerStyle=\"SlicerStyleLight1\"/></ext><ext uri=\"{9260A510-F301-46a8-8635-F512D64BE5F5}\" xmlns:x15=\"http://schemas.microsoft.com/office/spreadsheetml/2010/11/main\"><x15:timelineStyles defaultTimelineStyle=\"TimeSlicerStyleLight1\"/></ext></extLst></styleSheet>",
+    sheet: "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<worksheet xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" mc:Ignorable=\"x14ac\" xmlns:x14ac=\"http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac\"><dimension ref=\"B1:F{last}\"/><sheetViews><sheetView tabSelected=\"1\" workbookViewId=\"0\"></sheetView></sheetViews><sheetFormatPr defaultRowHeight=\"17.25\" x14ac:dyDescent=\"0.3\"/><cols><col min=\"1\" max=\"1\" width=\"2.88671875\" style=\"1\" customWidth=\"1\"/><col min=\"2\" max=\"2\" width=\"11.33203125\" style=\"1\" bestFit=\"1\" customWidth=\"1\"/><col min=\"3\" max=\"3\" width=\"17\" style=\"1\" bestFit=\"1\" customWidth=\"1\"/><col min=\"4\" max=\"4\" width=\"15.33203125\" style=\"1\" bestFit=\"1\" customWidth=\"1\"/><col min=\"5\" max=\"5\" width=\"16.5546875\" style=\"1\" bestFit=\"1\" customWidth=\"1\"/><col min=\"6\" max=\"6\" width=\"4.77734375\" style=\"1\" bestFit=\"1\" customWidth=\"1\"/><col min=\"7\" max=\"16384\" width=\"8.88671875\" style=\"1\"/></cols><sheetData>{rows}</sheetData><mergeCells count=\"1\"><mergeCell ref=\"B1:F1\"/></mergeCells><phoneticPr fontId=\"2\" type=\"noConversion\"/><pageMargins left=\"0.7\" right=\"0.7\" top=\"0.75\" bottom=\"0.75\" header=\"0.3\" footer=\"0.3\"/></worksheet>"
+  }
+];
+
 function onPalletInputChanged(prodId,palletVal){
 const p=products.find(item=>item.id===prodId);
 if(!p)return;
@@ -13653,41 +13667,91 @@ saveToStorage();
 renderNDeliveryCalculator();
 showToast('모든 품목의 확정 입고 수량이 파렛트(PLT) 단위 추천수량으로 일괄 맞춤되었습니다.');
 }
-async function exportNDeliveryOrderToExcel(){
-const nonZeroOnly=document.getElementById('ndelivery-export-nonzero-only')?.checked??true;
-const list=products.filter(p=>p.nDelivery&&p.nDelivery.enabled&&selectedNDeliveryIds.has(p.id));
-list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko',{numeric:true}));
-const filteredRows=[];
-const historyItems=[];
-let totalQty=0;
-list.forEach(p=>{
-const stats=getRecommendedOrderStats(p);
-const nd=p.nDelivery||{};
-const perPallet=Math.max(1,Number(nd.unitsPerPallet)||1);
-const confirmedQty=(nd.confirmedOrderQty!==null&&nd.confirmedOrderQty!== undefined)
-?Number(nd.confirmedOrderQty)
-:stats.recPalletQty;
-if(nonZeroOnly&&confirmedQty<=0)return;
-const palletQty=(nd.orderPallets!==null&&nd.orderPallets!== undefined)
-?Number(nd.orderPallets)
-:Number((confirmedQty/perPallet).toFixed(2));
-const basePurchasePrice=Number(p.purchasePrice)||0;
-const ndPurchasePrice=Number(nd.purchasePrice??p.nDeliveryPurchasePrice)||0;
-totalQty+=confirmedQty;
-filteredRows.push({
-'품목코드':p.itemCode||'',
-'제품명':p.name||'',
-'바코드':p.barcode||'',
-'입고 수량':confirmedQty,
-'파렛트 수량':palletQty,
-'기존 매입가(vat별도)':basePurchasePrice,
-'n배송 매입가(vat별도)':ndPurchasePrice
-});
-historyItems.push({prodId:p.id,itemCode:p.itemCode||'',name:p.name||'',qty:confirmedQty});
-});
-if(filteredRows.length===0)return showToast('다운로드할 입고 대상 품목(확정 입고 수량 1개 이상)이 없습니다.','warning');
-const saveRes=await downloadExcelFile(filteredRows,'N배송_발주서',`보이러_N배송_발주서_${todayStr()}.xlsx`,[30,28,18,14,14,20,20],`N배송 발주서 엑셀 파일(${filteredRows.length}건, 제품명 오름차순 정렬)이 저장되었습니다!`);
-if(saveRes!=='cancelled')recordOrderHistory('N배송발주','N배송 풀필먼트 센터',historyItems,totalQty);
+// Original worksheet layouts and styles only. No order data is stored in the templates.
+function buildNDeliveryFile(items, adjustment, date) {
+  const template = nDeliveryForms[adjustment ? 1 : 0];
+  const [year, month, day] = date.split('-');
+  const rows = [];
+  function addRow(values, styles, height = '') {
+    const row = rows.length + 1;
+    const cells = values.map((value,index) => {
+      const address = (adjustment ? 'BCDEF' : 'ABCDEF')[index] + row;
+      const cell = '<c r="' + address + '" s="' + styles[index] + '"';
+      if (value === null) return cell + '/>';
+      if (typeof value === 'number') return cell + '><v>' + value + '</v></c>';
+      const plain = String(value).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'')
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return cell + ' t="inlineStr"><is><t xml:space="preserve">' + plain + '</t></is></c>';
+    });
+    rows.push('<row r="' + row + '"' + height + '>' + cells.join('') + '</row>');
+  }
+  if (adjustment) {
+    const title = `N배송 공급가 조정 요청건 ${year.slice(-2)}년 ${month}월 ${day}일`;
+    addRow([title,null,null,null,null],[8,8,8,8,8],' ht="62.25" customHeight="1"');
+    addRow(['품목코드','제품명','기존 공급가\n(VAT별도)','N배송 공급가\n(VAT별도)','수량'],
+      [2,2,5,5,2],' ht="27"');
+  } else {
+    addRow(['순번','품목코드','제품명','바코드','입고 수량','파렛트 수량'],[2,2,2,2,2,2]);
+  }
+  items.forEach((item,index) => {
+    if (adjustment) {
+      const styles = index === items.length-1 ? [6,6,7,7,6] : [3,3,4,4,3];
+      addRow([item.itemCode,item.name,item.basePrice,item.ndPrice,item.qty],styles);
+    } else {
+      addRow([index+1,item.itemCode,item.name,item.barcode,item.qty,item.pallets],[4,1,3,1,1,1]);
+    }
+  });
+
+  // SheetJS supplies the package and relationships. Preserve Excel's original cell formats.
+  const book = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(book,XLSX.utils.aoa_to_sheet([[1]]),'N배송_발주서');
+  const bytes = XLSX.write(book,{bookType:'xlsx',type:'array'});
+  const zip = XLSX.CFB.read(new Uint8Array(bytes),{type:'buffer'});
+  const sheet = template.sheet.replaceAll('{last}',rows.length).replace('{rows}',()=>rows.join(''));
+  const encoder = new TextEncoder();
+  for (const [path,xml] of [['xl/styles.xml',template.styles],['xl/worksheets/sheet1.xml',sheet]]) {
+    const entry = XLSX.CFB.find(zip,'/'+path);
+    if (!entry) throw Error('Missing '+path);
+    entry.content = encoder.encode(xml);
+    entry.size = entry.content.length;
+  }
+  return XLSX.CFB.write(zip,{fileType:'zip',type:'buffer',compression:false});
+}
+
+async function exportNDeliveryOrderToExcel(adjustment = false) {
+  const nonZeroOnly = document.getElementById('ndelivery-export-nonzero-only')?.checked ?? true;
+  const list = products.filter(p=>p.nDelivery?.enabled && selectedNDeliveryIds.has(p.id));
+  list.sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'ko',{numeric:true}));
+  const items = [];
+  for (const p of list) {
+    const nd = p.nDelivery;
+    const qty = Number(nd.confirmedOrderQty ?? getRecommendedOrderStats(p).recPalletQty);
+    if (nonZeroOnly && qty <= 0) continue;
+    const perPallet = Math.max(1,Number(nd.unitsPerPallet)||1);
+    items.push({
+      prodId:p.id, itemCode:String(p.itemCode||''), name:String(p.name||''),
+      barcode:String(p.barcode??''), qty,
+      pallets:Number(nd.orderPallets ?? (qty/perPallet).toFixed(2)),
+      basePrice:Number(p.purchasePrice)||0,
+      ndPrice:Number(nd.purchasePrice??p.nDeliveryPurchasePrice)||0
+    });
+  }
+  if (!items.length) return showToast('다운로드할 입고 대상 품목이 없습니다.','warning');
+  const date = todayStr();
+  const fileName = adjustment
+    ? date.slice(2).replaceAll('-','') + '_보이러_N배송_단가조정 요청건.xlsx'
+    : '보이러_N배송_발주서_' + date + '.xlsx';
+  try {
+    const bytes = buildNDeliveryFile(items,adjustment,date);
+    const result = await saveExcelBytes(bytes,fileName,fileName+' 저장 완료');
+    if (!adjustment && result !== 'cancelled') {
+      const history = items.map(({prodId,itemCode,name,qty})=>({prodId,itemCode,name,qty}));
+      recordOrderHistory('N배송발주','N배송 풀필먼트 센터',history,items.reduce((sum,p)=>sum+p.qty,0));
+    }
+  } catch (error) {
+    console.error(error);
+    showToast('N배송 엑셀 파일을 만들지 못했습니다.','error');
+  }
 }
 function getAllUniqueVendorNames(){
 const vSet=new Set();
