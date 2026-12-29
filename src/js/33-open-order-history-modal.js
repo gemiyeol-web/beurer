@@ -94,6 +94,7 @@ salesRecords
 };
 const jsonText=JSON.stringify(payload,null,2);
 const fileName=`beurer_hub_${APP_VERSION.toLowerCase().replace(/\./g,'_')}_backup_${todayStr()}.json`;
+if(window.zdSaveDownload)return window.zdSaveDownload(fileName,new Blob([jsonText],{type:'application/json;charset=utf-8'}));
 if(window.showSaveFilePicker){
 try{
 const fileHandle=await window.showSaveFilePicker({

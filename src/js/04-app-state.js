@@ -140,6 +140,7 @@ return saveExcelBytes(wbout,fileName,successMsg);
 }
 async function saveExcelBytes(wbout,fileName,successMsg=''){
 const blob=new Blob([wbout],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+if(window.zdSaveDownload)return window.zdSaveDownload(fileName,blob);
 if(window.showSaveFilePicker){
 try{
 const fileHandle=await window.showSaveFilePicker({
