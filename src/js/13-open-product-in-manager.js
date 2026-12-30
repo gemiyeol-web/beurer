@@ -82,42 +82,42 @@ const bodyHtml=`
 <h4 class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-cube text-indigo-600"></i> 1. 상품 정보 및 단가 초기화</h4>
 <p class="text-[11px] text-slate-500 mt-1">등록된 상품 목록(${products.length}종), 매입가, 이커머스 Price, 거래처 공급가 데이터를 모두 비우고 초기화합니다.</p>
 </div>
-<button onclick="confirmResetAction('productsOnly')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition"><i class="fa-solid fa-rotate-left"></i> 상품/단가 자료 초기화</button>
+<button data-desk-reset="data" title="상품/단가 자료 초기화" onclick="confirmResetAction('productsOnly')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition">데이터 초기화</button>
 </div>
 <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between gap-2">
 <div>
 <h4 class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-pallet text-naver-600"></i> 2. N배송 납품 수량·시뮬레이션 초기화</h4>
 <p class="text-[11px] text-slate-500 mt-1">목표 재고 유지일수(21일), 리드타임(0일), 안전재고(0일), 확정 입고 수량 및 선택 품목(${selectedNDeliveryIds.size}종)을 초기화합니다.</p>
 </div>
-<button onclick="confirmResetAction('ndeliverySim')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition"><i class="fa-solid fa-rotate-left"></i> N배송 납품 설정 초기화</button>
+<button data-desk-reset="data" title="N배송 납품 설정 초기화" onclick="confirmResetAction('ndeliverySim')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition">데이터 초기화</button>
 </div>
 <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between gap-2">
 <div>
 <h4 class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-boxes-stacked text-teal-600"></i> 3. N배송 현재고·주간판매량 초기화</h4>
 <p class="text-[11px] text-slate-500 mt-1">전 품목의 N배송 현재고 수량 및 주간 평균 판매량 수치를 0으로 초기화하고 재고 비교 이력을 지웁니다.</p>
 </div>
-<button onclick="confirmResetAction('stockValues')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition"><i class="fa-solid fa-rotate-left"></i> N배송 재고 수치 초기화</button>
+<button data-desk-reset="data" title="N배송 재고 수치 초기화" onclick="confirmResetAction('stockValues')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition">데이터 초기화</button>
 </div>
 <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between gap-2">
 <div>
 <h4 class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-chart-line text-violet-600"></i> 4. 보이러 매출 분석 주문자료 초기화</h4>
 <p class="text-[11px] text-slate-500 mt-1">누적 업로드된 매출 주문 데이터(현재 ${(salesRecords||[]).length.toLocaleString()}건)를 모두 삭제하고 비웁니다.</p>
 </div>
-<button onclick="confirmResetAction('salesData')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition"><i class="fa-solid fa-trash-can"></i> 매출 주문자료 전체 비우기</button>
+<button data-desk-reset="data" title="매출 주문자료 전체 비우기" onclick="confirmResetAction('salesData')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition">데이터 초기화</button>
 </div>
 <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between gap-2">
 <div>
 <h4 class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-file-invoice text-purple-600"></i> 5. 거래처 발주서 작성 내역 초기화</h4>
 <p class="text-[11px] text-slate-500 mt-1">공급/매입 발주서 탭에서 선택된 납품 제품, 수량, 임의 매입가 설정을 모두 비웁니다.</p>
 </div>
-<button onclick="confirmResetAction('allPoBoth')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition"><i class="fa-solid fa-rotate-left"></i> 공급/매입 발주 내역 초기화</button>
+<button data-desk-reset="data" title="공급/매입 발주 내역 초기화" onclick="confirmResetAction('allPoBoth')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition">데이터 초기화</button>
 </div>
 <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-col justify-between gap-2">
 <div>
 <h4 class="font-extrabold text-slate-900 flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left text-amber-600"></i> 6. 발주 히스토리 및 스펙 양식 초기화</h4>
 <p class="text-[11px] text-slate-500 mt-1">최근 발주 이력 기록(${orderHistory.length}건) 및 제품군별 스펙 양식(템플릿)을 초기 기본 상태로 복원합니다.</p>
 </div>
-<button onclick="confirmResetAction('historyAndTemplates')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition"><i class="fa-solid fa-rotate-left"></i> 이력·양식 초기화</button>
+<button data-desk-reset="data" title="이력·양식 초기화" onclick="confirmResetAction('historyAndTemplates')" class="w-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 font-bold transition">데이터 초기화</button>
 </div>
 </div>
 <div class="pt-3 border-t border-slate-200 flex items-center justify-between bg-rose-50/70 p-3.5 rounded-xl border border-rose-200 gap-2">
@@ -125,7 +125,7 @@ const bodyHtml=`
 <strong class="text-xs font-extrabold text-rose-900 block"><i class="fa-solid fa-triangle-exclamation mr-1"></i>전체 시스템 통합 초기화 (Factory Reset)</strong>
 <span class="text-[11px] text-rose-700">모든 탭의 자료를 완전히 비우고 V4.31 초기 빈 상태로 한 번에 초기화합니다.</span>
 </div>
-<button onclick="confirmResetAction('factoryReset')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold shadow-2xs whitespace-nowrap"><i class="fa-solid fa-triangle-exclamation"></i> 전체 통합 초기화 실행</button>
+<button data-desk-reset="data" title="전체 통합 초기화 실행" onclick="confirmResetAction('factoryReset')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold shadow-2xs whitespace-nowrap">데이터 초기화</button>
 </div>
 </div>
 `;

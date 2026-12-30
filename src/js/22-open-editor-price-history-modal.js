@@ -19,7 +19,7 @@ const rowsHtml=list.length===0
 `).join('');
 const bodyHtml=`
 <div class="space-y-3 text-xs"> <div class="flex items-center justify-between flex-wrap gap-2 bg-indigo-50/70 p-3 rounded-xl border border-indigo-200"> <div> <strong class="text-indigo-950 font-extrabold text-sm">${esc(prodTitle)}</strong> <p class="text-[11px] text-indigo-800 mt-0.5">저장된 거래처 공급가 변동 내역을 직접 수정하거나 불필요한 기록을 삭제할 수 있습니다.</p> </div>
-${list.length>0?`<button type="button" onclick="confirmResetAction('priceHistoryProduct', '${escJs(prodId||'')}')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-2xs"><i class="fa-solid fa-trash-can"></i> 전체 내역 비우기</button>` :''}
+${list.length>0?`<button data-desk-reset="data" title="전체 내역 비우기" type="button" onclick="confirmResetAction('priceHistoryProduct', '${escJs(prodId||'')}')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold shadow-2xs">데이터 초기화</button>` :''}
 </div> <div class="space-y-2.5 max-h-96 overflow-y-auto pr-1">${rowsHtml}</div> </div>
 `;
 openModal('<i class="fa-solid fa-clock-rotate-left text-indigo-600 mr-1.5"></i> 거래처 공급가 변동 내역 수정 · 삭제 관리',bodyHtml);

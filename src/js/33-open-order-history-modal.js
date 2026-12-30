@@ -1,6 +1,6 @@
 function openOrderHistoryModal(){
 const headerActions=orderHistory.length>0
-?`<div class="flex justify-end mb-2"><button onclick="confirmResetAction('orderHistoryOnly')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold"><i class="fa-solid fa-trash-can"></i> 발주 히스토리 전체 초기화</button></div>`
+?`<div class="flex justify-end mb-2"><button data-desk-reset="data" title="발주 히스토리 전체 초기화" onclick="confirmResetAction('orderHistoryOnly')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold">데이터 초기화</button></div>`
 :'';
 const listHtml=orderHistory.length===0
 ?`<div class="p-8 text-center text-slate-400 text-xs">기록된 최근 발주 이력이 없습니다. 발주서 엑셀 다운로드 시 자동 기록됩니다.</div>`

@@ -14,7 +14,7 @@ function orderReset(){
  '<div class="ux-reset-icon">'+icon('arrow-rotate-left')+'</div>'+
  '<h2 id="ux-reset-title">발주서를 초기화할까요?</h2>'+
  '<p id="ux-reset-info"></p><label><input type="checkbox">검색 조건과 매입가 기준도 초기화</label>'+
- '<div class="ux-reset-end"><button type="button">취소</button><button type="button">초기화</button></div>');
+ '<div class="ux-reset-end"><button type="button">취소</button><button data-desk-reset="data" type="button">데이터 초기화</button></div>');
  box.setAttribute('aria-labelledby','ux-reset-title');box.setAttribute('aria-describedby','ux-reset-info');
  const check=box.querySelector('input'),[cancel,ok]=box.querySelectorAll('button');
  document.body.append(box);
@@ -229,9 +229,12 @@ function preferences(){
  action(copies,'z-set-backup-save','백업 파일 저장','cloud-arrow-down');
  action(copies,'z-set-backup-load','백업 파일 불러오기','folder-open');
  const clear=group(backup,'데이터 초기화','ux-caution');
- action(clear,'z-set-open-reset-center','항목별 초기화','list-check');
- action(clear,'z-set-reset-stock','재고 기본값 초기화','rotate-left');
- action(clear,'z-set-reset-sales','매출 자료 초기화','rotate-left');
+ for(const [id,scope] of [['open-reset-center','초기화 범위'],['reset-stock','재고 기본값'],['reset-sales','매출 자료']]){
+  const reset=$('z-set-'+id);
+  if(!reset)continue;
+  const row=make('div','desk-reset-row','<span>'+scope+'</span>');
+  row.append(reset);clear.append(row);
+ }
  const oldCards=[...body.children];
  hidden.append(...oldCards);body.append(tabs,sections,hidden);
  modal.querySelector('.z-set-hdr h2').innerHTML=icon('sliders')+' 설정';

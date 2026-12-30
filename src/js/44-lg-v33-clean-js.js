@@ -156,9 +156,9 @@
         '<div class="z-set-btn-grid">' +
           '<button type="button" data-sheet-action="out" id="z-set-dl-stock-tpl"><i class="fa-solid fa-file-lines"></i> N배송 재고 업로드 양식</button>' +
           '<button type="button" data-sheet-action="out" id="z-set-dl-buypo-tpl"><i class="fa-solid fa-file-excel"></i> 매입 주문서 양식</button>' +
-          '<button type="button" id="z-set-open-reset-center" data-z-lg-danger="1"><i class="fa-solid fa-rotate-left"></i> 데이터 선택 초기화 센터</button>' +
-          '<button type="button" id="z-set-reset-stock" data-z-lg-danger="1"><i class="fa-solid fa-boxes-stacked"></i> 재고 기본값 초기화</button>' +
-          '<button type="button" id="z-set-reset-sales" data-z-lg-danger="1"><i class="fa-solid fa-chart-line"></i> 매출자료 초기화</button>' +
+          '<button data-desk-reset="data" title="데이터 선택 초기화 센터" type="button" id="z-set-open-reset-center" data-z-lg-danger="1">초기화 항목 선택</button>' +
+          '<button data-desk-reset="data" title="재고 기본값 초기화" type="button" id="z-set-reset-stock" data-z-lg-danger="1">데이터 초기화</button>' +
+          '<button data-desk-reset="data" title="매출자료 초기화" type="button" id="z-set-reset-sales" data-z-lg-danger="1">데이터 초기화</button>' +
         '</div>';
       card2.querySelector('#z-set-dl-stock-tpl').addEventListener('click', () => closeSettingsAndRun(window.downloadStockExcelTemplate));
       card2.querySelector('#z-set-dl-buypo-tpl').addEventListener('click', () => closeSettingsAndRun(window.downloadBuyPoOrderTemplate));

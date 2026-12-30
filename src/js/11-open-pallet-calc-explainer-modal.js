@@ -135,7 +135,7 @@ salesCurrentPage=1;
 closeModal();
 switchSalesView('records');
 renderSalesTab();
-showToast(`[${dateStr}] 판매 제품 상세 주문 내역으로 필터링되었습니다! (전체 기간 복원은 [초기화] 클릭)`);
+showToast(`[${dateStr}] 판매 제품 상세 주문 내역으로 필터링되었습니다! (전체 기간 복원은 [필터 초기화] 클릭)`);
 return;
 }
 const baseRecords=getBaseFilteredSalesRecords().filter(r=>{

@@ -72,7 +72,7 @@ const rowsHtml=unmatchedSkuStash.length===0
 const bodyHtml=`
 <div class="space-y-3 text-xs"> <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 p-3 rounded-xl border border-amber-200"> <p class="text-amber-900 flex-1">주문서 업로드 시 <strong>'보이러 상품 리스트'에 품목코드가 없어 제외된 항목</strong>들입니다. 우측 버튼으로 한 번에 마스터 등록 및 매입 발주서 취합 반영이 가능합니다.</p>
 ${unmatchedSkuStash.length>0?`
-<div class="flex items-center gap-1.5"> <button type="button" onclick="registerAllUnmatchedStashToMaster()" class="bg-teal-600 hover:bg-teal-700 text-white font-extrabold whitespace-nowrap shadow-2xs"><i class="fa-solid fa-bolt"></i> 전체 일괄 등록 & 반영 (${unmatchedSkuStash.length}건)</button> <button type="button" onclick="confirmResetAction('unmatchedStash')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold whitespace-nowrap"><i class="fa-solid fa-trash-can"></i> 비우기</button> </div>
+<div class="flex items-center gap-1.5"> <button type="button" onclick="registerAllUnmatchedStashToMaster()" class="bg-teal-600 hover:bg-teal-700 text-white font-extrabold whitespace-nowrap shadow-2xs"><i class="fa-solid fa-bolt"></i> 전체 일괄 등록 & 반영 (${unmatchedSkuStash.length}건)</button> <button data-desk-reset="data" type="button" onclick="confirmResetAction('unmatchedStash')" class="bg-rose-600 hover:bg-rose-700 text-white font-bold whitespace-nowrap">데이터 초기화</button> </div>
 ` :''}
 </div> <div class="space-y-2 max-h-80 overflow-y-auto pr-1">${rowsHtml}</div> </div>
 `;

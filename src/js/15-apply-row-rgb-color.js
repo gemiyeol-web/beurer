@@ -115,7 +115,7 @@ const bodyHtml=`
 <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-200 space-y-2.5">
 <div class="flex items-center justify-between">
 <h4 id="tmpl-form-mode-title" class="text-xs font-extrabold text-indigo-950">+ 새 상품등록 스펙 양식(템플릿) 추가 / 수정</h4>
-<button type="button" onclick="resetSpecTemplateForm()" class="ui-micro-btn bg-white text-slate-500 hover:text-slate-800 font-semibold">입력창 초기화</button>
+<button data-desk-reset="form" title="입력창 초기화" type="button" onclick="resetSpecTemplateForm()" class="ui-micro-btn bg-white text-slate-500 hover:text-slate-800 font-semibold">입력 초기화</button>
 </div>
 <input type="hidden" id="editing-tmpl-original-name" value="">
 <input type="text" id="new-tmpl-name" placeholder="양식 이름 (예: 스마트 체중계 양식)" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-bold text-slate-900">
