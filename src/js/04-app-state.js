@@ -1,4 +1,4 @@
-const APP_VERSION='V4.30';
+const APP_VERSION='V4.31';
 const STORAGE_KEY_PRODUCTS='beurer_pms_products_v3_2';
 /* LG_V42_PRODS_GETTER */ window.__getLiveProducts=function(){try{return Array.isArray(products)?products:[];}catch(_){return [];}};
 const STORAGE_KEY_CATEGORIES='beurer_pms_categories_v3_2';
@@ -168,7 +168,7 @@ document.body.appendChild(dlAnchor);
 dlAnchor.click();
 dlAnchor.remove();
 setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);
-showToast(`[${fileName}] 다운로드를 시작했습니다. 저장 창 또는 다운로드 폴더를 확인하세요.`,'info');
+showToast(`엑셀 다운로드를 시작했습니다.`,'info');
 return 'fallback';
 }
 async function downloadExcelFile(rows,sheetName,fileName,colWidths=[],successMsg=''){

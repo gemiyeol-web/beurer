@@ -31,7 +31,7 @@ async function savePriceRequest(items,label,date=todayStr()){
   for(let i=0;i<3;i++)addRow([null,null,null,null,null],footer);
   const bytes=writeExcelTemplate(priceRequestForm,rows,'공급가 조정요청');
   const fileName=priceRequestName(label,date);
-  return saveExcelBytes(bytes,fileName,fileName+' 저장 완료');
+  return saveExcelBytes(bytes,fileName,'공급가 조정 요청서 저장 완료');
 }
 
 async function exportSupplyPriceRequest(){

@@ -210,7 +210,7 @@ const wsSubtotal=XLSX.utils.json_to_sheet(subtotalRows);
 wsSubtotal['!cols']=[{wch:22},{wch:30},{wch:28},{wch:20},{wch:20},{wch:12}];
 XLSX.utils.book_append_sheet(wb,wsSubtotal,'소계');
 const fileName=date.slice(2).replaceAll('-','')+'_보이러_매입발주서_'+cfg.shortLabel+'_총계소계.xlsx';
-return saveWorkbookFile(wb,fileName,fileName+' 저장 완료');
+return saveWorkbookFile(wb,fileName,'매입 발주서 저장 완료');
 }
 async function exportVendorPoInternalExcel(){
 const selectedList=supplyCartItems();
@@ -241,7 +241,7 @@ return{
 };
 });
 const safeVendorFile=(selectedPoVendor||'거래처').replace(/[\/\\?%*:|"<>]/g,'_');
-await downloadExcelFile(rows,'내부마진검토표',`보이러_내부마진정산_${safeVendorFile}_${todayStr()}.xlsx`,[6,20,28,18,25,10,16,16,18,18,26,14,12,18,16],'매입가·지정거래처 공급가·마진율이 포함된 내부 보고용 엑셀이 저장되었습니다!');
+await downloadExcelFile(rows,'내부마진검토표',`보이러_내부마진정산_${safeVendorFile}_${todayStr()}.xlsx`,[6,20,28,18,25,10,16,16,18,18,26,14,12,18,16],'내부용 엑셀 저장 완료');
 }
 function recordOrderHistory(type,vendorName,items,totalQty,meta=null){
 const nowStr=nowDateTimeStr();

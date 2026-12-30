@@ -123,7 +123,7 @@ const bodyHtml=`
 <div class="pt-3 border-t border-slate-200 flex items-center justify-between bg-rose-50/70 p-3.5 rounded-xl border border-rose-200 gap-2">
 <div>
 <strong class="text-xs font-extrabold text-rose-900 block"><i class="fa-solid fa-triangle-exclamation mr-1"></i>전체 시스템 통합 초기화 (Factory Reset)</strong>
-<span class="text-[11px] text-rose-700">모든 탭의 자료를 완전히 비우고 V4.30 초기 빈 상태로 한 번에 초기화합니다.</span>
+<span class="text-[11px] text-rose-700">모든 탭의 자료를 완전히 비우고 V4.31 초기 빈 상태로 한 번에 초기화합니다.</span>
 </div>
 <button onclick="confirmResetAction('factoryReset')" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold shadow-2xs whitespace-nowrap"><i class="fa-solid fa-triangle-exclamation"></i> 전체 통합 초기화 실행</button>
 </div>
@@ -215,7 +215,7 @@ onConfirm:`clearAllPriceHistoryForProduct('${escJs(extraParam)}');`
 },
 factoryReset:{
 title:'⚠️ 전체 시스템 통합 초기화 (Factory Reset) 최종 확인',
-desc:`등록된 모든 상품(<strong>${products.length}종</strong>), N배송 재고/납품 설정, 누적 매출 데이터(<strong>${(salesRecords||[]).length.toLocaleString()}건</strong>), 거래처 및 발주 내역을 <strong>모두 완전히 삭제하고 V4.30 초기 상태로 되돌리시겠습니까?</strong>`,
+desc:`등록된 모든 상품(<strong>${products.length}종</strong>), N배송 재고/납품 설정, 누적 매출 데이터(<strong>${(salesRecords||[]).length.toLocaleString()}건</strong>), 거래처 및 발주 내역을 <strong>모두 완전히 삭제하고 V4.31 초기 상태로 되돌리시겠습니까?</strong>`,
 keepNote:'이 작업은 되돌릴 수 없습니다! 반드시 필요 시 상단 [백업] 버튼으로 JSON 백업 파일을 먼저 저장해 주세요.',
 btnText:'네, 시스템 전체를 완전히 초기화합니다',
 onConfirm:`executeResetData();`

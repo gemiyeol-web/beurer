@@ -83,7 +83,7 @@ async function exportNDeliveryOrderToExcel(adjustment = false) {
     : '보이러_N배송_발주서_' + date + '.xlsx';
   try {
     const bytes = buildNDeliveryFile(items,adjustment,date);
-    const result = await saveExcelBytes(bytes,fileName,fileName+' 저장 완료');
+    const result = await saveExcelBytes(bytes,fileName,adjustment?'공급가 조정 요청서 저장 완료':'N배송 발주서 저장 완료');
     if (!adjustment && result !== 'cancelled') {
       const history = items.map(({prodId,itemCode,name,qty})=>({prodId,itemCode,name,qty}));
       recordOrderHistory('N배송발주','N배송 풀필먼트 센터',history,items.reduce((sum,p)=>sum+p.qty,0));
