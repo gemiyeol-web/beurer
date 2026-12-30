@@ -714,7 +714,7 @@
         '<div id="z-lg-brand-cluster">' +
           '<div id="z-lg-brand-meta">' +
             '<span id="z-lg-brand-name">Beurer<b>Desk</b></span>' +
-            '<span id="z-lg-brand-ver">V4.31 · LIQUID GLASS</span>' +
+            '<span id="z-lg-brand-ver">V4.32 · LIQUID GLASS</span>' +
           '</div>' +
         '</div>' +
         '<button type="button" id="z-lg-rail-toggle" title="사이드바 접기/펼치기" aria-controls="z-lg-rail-nav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' +

@@ -209,7 +209,7 @@ alertThresholdDays=7;
 closeModal();
 initApp();
 markManagerDirty(false);
-showToast('전체 시스템이 V4.31 초기 상태로 초기화되었습니다.');
+showToast('전체 시스템이 V4.32 초기 상태로 초기화되었습니다.');
 }
 const DEFAULT_N_SALES_RECORDS=[];
 let salesRecords=[];

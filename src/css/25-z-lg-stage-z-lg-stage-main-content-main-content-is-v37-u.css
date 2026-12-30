@@ -87,19 +87,6 @@ html body #z-lg-stage#z-lg-stage #main-content#main-content :is(
   padding-left: 32px !important;
   padding-right: 34px !important;
 }
-html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-compare-chip {
-  border-radius: var(--tg-r-pill) !important;
-  padding: 4px 5px 4px 5px !important;
-  background: var(--tg-surface-sub) !important;
-  background-image: none !important;
-  backdrop-filter: none !important;
-  border: 1px solid var(--tg-surface-bd) !important;
-  box-shadow: none !important;
-}
-html body #z-lg-stage#z-lg-stage #main-content#main-content .v3-compare-chip .v3-cat-chip,
-html body #z-lg-stage#z-lg-stage #main-content#main-content button.v3-compare-chip-close.v3-compare-chip-close {
-  border-radius: var(--tg-r-pill) !important;
-}
 
 /* 카테고리 필터 바(#viewer-category-bar) & 내부 버튼 동심원 캡슐 */
 html body #z-lg-stage#z-lg-stage #main-content#main-content #viewer-category-bar > button {

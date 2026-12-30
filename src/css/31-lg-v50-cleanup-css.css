@@ -45,7 +45,7 @@ html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content :is(.v37-
 }
 
 /* 클릭 직후 JS 재분류 전(0~30ms) 레거시 Tailwind 원색(teal/sky/indigo/violet/emerald/amber/naver/slate-900) 번쩍임 차단 */
-html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content button:is(.bg-teal-600, .bg-sky-600, .bg-indigo-600, .bg-violet-600, .bg-emerald-600, .bg-amber-400, .bg-naver-500, .bg-slate-900, .bg-slate-800):not([data-v37-role="primary"]):not([data-v37-role="danger"]):not([data-v37-role="active"]):not([data-z-lg-cat-chip="1"]):not(.ui-close-btn):not(.v3-compare-chip-close):not(.v43-cat-pill) {
+html body #z-lg-stage#z-lg-stage#z-lg-stage #main-content#main-content button:is(.bg-teal-600, .bg-sky-600, .bg-indigo-600, .bg-violet-600, .bg-emerald-600, .bg-amber-400, .bg-naver-500, .bg-slate-900, .bg-slate-800):not([data-v37-role="primary"]):not([data-v37-role="danger"]):not([data-v37-role="active"]):not([data-z-lg-cat-chip="1"]):not(.ui-close-btn):not(.v43-cat-pill) {
   background-color: transparent !important;
   background-image: var(--v37-neutral-bg) !important;
   border: 1px solid var(--v37-neutral-bd) !important;

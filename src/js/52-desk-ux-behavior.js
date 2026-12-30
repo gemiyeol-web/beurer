@@ -103,16 +103,13 @@ function compareTools(){
  const download=body.querySelector('button[onclick*="exportCompareMatrix"]');
  if(!highlight||!matrix||!clear||!all||!download||!all.closest('.v37-unified-actions'))return;
  const header=all.closest('.v37-unified-actions');
- const chipLine=$('compare-selector-chips').parentElement;
- const chips=$('compare-selector-chips');
  const panel=make('div','ux-matrix-bar','<h2>'+icon('table-columns')+' 비교표 <span id="ux-compare-n"></span></h2>');
  panel.append(highlight,download);
  matrix.before(panel);
  header.classList.add('ux-add');
  all.innerHTML=icon('plus')+' 전체 상품 추가';
  hint(all,'필터와 관계없이 등록된 모든 상품 추가');
- chipLine.classList.add('ux-chips');
- chipLine.append(clear);
+ all.before(clear);
  hint(clear,'비교함 초기화 · 모든 상품 제외');
  hint(download,'현재 비교표 엑셀 다운로드');
  download.innerHTML=icon('file-excel')+' 엑셀 다운로드';
@@ -123,7 +120,6 @@ function compareTools(){
   write($('ux-compare-n'),n+'종');
   clear.disabled=download.disabled=n===0;
   all.disabled=!products.length||n===products.length;
-  chips.querySelectorAll('button').forEach(b=>hint(b,'비교에서 제외 · '+b.parentElement.textContent.trim()));
  };
  window.uxCompareCount=update;update();
 }

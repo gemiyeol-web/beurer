@@ -89,8 +89,6 @@
     const catSel = document.getElementById('compare-cat-filter');
     const subSel = document.getElementById('compare-subtitle-filter');
     const searchWrap = searchInput.parentElement;
-    const chipsEl = document.getElementById('compare-selector-chips');
-    const chipsRow = chipsEl ? chipsEl.parentElement : null;
 
     searchCard.classList.add('v37-unified-card');
 
@@ -111,10 +109,6 @@
     row1.append(leftSearch, rightActs);
 
     searchCard.replaceChildren(row1);
-    if (chipsRow) {
-      chipsRow.classList.add('v37-unified-row', 'v37-divider-top');
-      searchCard.appendChild(chipsRow);
-    }
     searchCard.dataset.v37Unified = '1';
   }
 
@@ -239,7 +233,6 @@
           el.getAttribute('role') === 'switch' ||
           el.classList.contains('ui-close-btn') ||
           el.classList.contains('ui-text-btn') ||
-          el.classList.contains('v3-compare-chip-close') ||
           el.classList.contains('v3-lg-select-trigger') ||
           el.classList.contains('v3-lg-select-opt') ||
           el.classList.contains('v35-btn-fav') ||

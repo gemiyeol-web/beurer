@@ -30,16 +30,10 @@ html body #z-lg-stage#z-lg-stage #main-content#main-content .v37-unified-card > 
   border-top: 1px solid var(--tg-surface-bd, rgba(15, 23, 42, 0.09)) !important;
 }
 
-/* 제품 비교 '비교할 상품' 칩 목록 -> 좌측 정렬 고정 */
-html body #z-lg-stage#z-lg-stage #main-content#main-content .v37-unified-row:has(#compare-selector-chips),
 html body #z-lg-stage#z-lg-stage #main-content#main-content #po-vendor-note-filter-bar {
   justify-content: flex-start !important;
   align-items: center !important;
   gap: 10px !important;
-}
-html body #z-lg-stage#z-lg-stage #main-content#main-content #compare-selector-chips {
-  justify-content: flex-start !important;
-  flex: 1 1 auto !important;
 }
 
 /* 전체 카테고리 / 전체 서브 타이틀 / 거래처 취합 필터 / 피커 셀렉트 & 토글 버튼 -> 999px 캡슐 곡률 통일 */

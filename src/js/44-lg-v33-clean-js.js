@@ -86,7 +86,7 @@
 
     roots.forEach((root) => {
       (root.id==='main-content'?root.querySelector('.tab-view:not(.hidden)')||root:root).querySelectorAll('button').forEach((b) => {
-        if (b.id === 'brand-logo-button' || b.id === 'quick-nav-open' || b.getAttribute('role') === 'switch' || b.getAttribute('data-z-lg-cat-chip') === '1' || b.classList.contains('ui-close-btn') || b.classList.contains('v3-compare-chip-close') || b.classList.contains('ui-text-btn')) return;
+        if (b.id === 'brand-logo-button' || b.id === 'quick-nav-open' || b.getAttribute('role') === 'switch' || b.getAttribute('data-z-lg-cat-chip') === '1' || b.classList.contains('ui-close-btn') || b.classList.contains('ui-text-btn')) return;
 
         const tokens = String(b.className || '').split(/\s+/);
         const tx = (b.textContent || '').replace(/\s+/g, ' ').trim();

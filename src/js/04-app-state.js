@@ -1,4 +1,4 @@
-const APP_VERSION='V4.31';
+const APP_VERSION='V4.32';
 const STORAGE_KEY_PRODUCTS='beurer_pms_products_v3_2';
 /* LG_V42_PRODS_GETTER */ window.__getLiveProducts=function(){try{return Array.isArray(products)?products:[];}catch(_){return [];}};
 const STORAGE_KEY_CATEGORIES='beurer_pms_categories_v3_2';

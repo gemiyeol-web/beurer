@@ -103,12 +103,12 @@ html body #main-content#main-content :is(.bg-naver-500, span.bg-emerald-100, spa
   color: var(--v33-ink) !important; -webkit-text-fill-color: var(--v33-ink) !important;
   border: 1px solid var(--v33-border) !important; border-radius: 8px !important;
 }
-html body :is(#main-content#main-content, #custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button:is([data-z-lg-primary="1"], [data-z-lg-sub-active="1"], .bg-slate-900, .bg-slate-800, .bg-black, .bg-gray-900, .bg-indigo-600, .bg-emerald-600, .bg-teal-600, .bg-violet-600, .bg-sky-600, .bg-naver-500):not([data-z-lg-cat-chip="1"]):not(.ui-close-btn):not(.v3-compare-chip-close) {
+html body :is(#main-content#main-content, #custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button:is([data-z-lg-primary="1"], [data-z-lg-sub-active="1"], .bg-slate-900, .bg-slate-800, .bg-black, .bg-gray-900, .bg-indigo-600, .bg-emerald-600, .bg-teal-600, .bg-violet-600, .bg-sky-600, .bg-naver-500):not([data-z-lg-cat-chip="1"]):not(.ui-close-btn) {
   background-color: transparent !important; background-image: var(--z-glass-solid) !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
   color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
 }
-html body :is(#main-content#main-content, #custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button:is([data-z-lg-primary="1"], [data-z-lg-sub-active="1"], .bg-slate-900, .bg-slate-800, .bg-black, .bg-gray-900, .bg-indigo-600, .bg-emerald-600, .bg-teal-600, .bg-violet-600, .bg-sky-600, .bg-naver-500):not([data-z-lg-cat-chip="1"]):not(.ui-close-btn):not(.v3-compare-chip-close):hover {
+html body :is(#main-content#main-content, #custom-modal#custom-modal, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) button:is([data-z-lg-primary="1"], [data-z-lg-sub-active="1"], .bg-slate-900, .bg-slate-800, .bg-black, .bg-gray-900, .bg-indigo-600, .bg-emerald-600, .bg-teal-600, .bg-violet-600, .bg-sky-600, .bg-naver-500):not([data-z-lg-cat-chip="1"]):not(.ui-close-btn):hover {
   background-image: var(--z-glass-solid-h) !important;
 }
 html body #main-content#main-content label:is(.bg-amber-400, :has(input[type="file"])) {
@@ -117,7 +117,7 @@ html body #main-content#main-content label:is(.bg-amber-400, :has(input[type="fi
   border: 1px solid var(--v33-border) !important;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), inset 0 1px 0 var(--v33-inset) !important;
 }
-html body :is(#z-lg-rail#z-lg-rail, #main-content#main-content, #custom-modal#custom-modal, #quick-nav-overlay#quick-nav-overlay, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, input[type="button"], input[type="submit"], [role="button"], [role="tab"], a[class*="bg-"], a[class*="btn"], a[class*="rounded-"], label:has(input[type="file"]), label:has(input[type="checkbox"]), label.cursor-pointer, .ui-toolbar-check, .ui-toolbar-control, .ui-micro-btn, .ui-chip-btn):not([role="switch"]):not(.ui-close-btn):not(.v3-compare-chip-close):not(.v3-keep-circle):not(.v3-cat-dot) {
+html body :is(#z-lg-rail#z-lg-rail, #main-content#main-content, #custom-modal#custom-modal, #quick-nav-overlay#quick-nav-overlay, #z-lg-settings-modal#z-lg-settings-modal, #z-lg-excel-modal#z-lg-excel-modal) :is(button, input[type="button"], input[type="submit"], [role="button"], [role="tab"], a[class*="bg-"], a[class*="btn"], a[class*="rounded-"], label:has(input[type="file"]), label:has(input[type="checkbox"]), label.cursor-pointer, .ui-toolbar-check, .ui-toolbar-control, .ui-micro-btn, .ui-chip-btn):not([role="switch"]):not(.ui-close-btn):not(.v3-keep-circle):not(.v3-cat-dot) {
   border-radius: 10px !important;
 }
 
@@ -133,7 +133,7 @@ html body #main-content#main-content .v31-top-action-inner {
 html body #main-content#main-content .v31-top-action-bar::before, html body #main-content#main-content .v31-top-action-bar::after,
 html body #main-content#main-content .v31-top-action-inner::before, html body #main-content#main-content .v31-top-action-inner::after { display: none !important; content: none !important; }
 html body #main-content#main-content .v31-uniform-bar { background: transparent !important; background-image: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; display: inline-flex !important; align-items: center !important; justify-content: flex-end !important; flex-wrap: wrap !important; gap: 7px !important; }
-html body #main-content#main-content .v31-top-action-bar button:not(.ui-close-btn):not(.v3-compare-chip-close):not(#subtab-btn-sales),
+html body #main-content#main-content .v31-top-action-bar button:not(.ui-close-btn):not(#subtab-btn-sales),
 html body #main-content#main-content .v31-top-action-bar label,
 html body #main-content#main-content .v31-uniform-bar > :is(button:not(#subtab-btn-sales), label, a),
 html body #main-content#main-content :is(.ui-subtab-group, [data-z-lg-seg="1"]) > button:not(#subtab-btn-sales),

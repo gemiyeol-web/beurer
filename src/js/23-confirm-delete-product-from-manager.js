@@ -170,7 +170,6 @@ renderCompareMatrix();
 showToast(`'${p.name}' 상품이 비교표에 추가되었습니다!`);
 }
 }
-function renderCompareDropdownOptions(){}
 function updateCompareBadge(){window.uxCompareCount?.();
 const badge=document.getElementById('compare-count-badge');
 if(badge)badge.textContent=compareIds.size;
@@ -226,21 +225,9 @@ await downloadExcelFile(rows,'다중스펙비교표',`보이러_다중스펙비�
 }
 function renderCompareMatrix(){
 window.uxCompareCount?.();
-renderCompareDropdownOptions();
-const chipsContainer=document.getElementById('compare-selector-chips');
 const matrixContainer=document.getElementById('compare-matrix-container');
 const highlightDiff=document.getElementById('toggle-diff-highlight')?.checked??true;
 const selectedProducts=products.filter(p=>compareIds.has(p.id));
-if(chipsContainer){
-chipsContainer.innerHTML=selectedProducts.length===0
-?`<span class="text-xs text-slate-400">검색창에서 비교할 상품을 선택하세요.</span>`
-:selectedProducts.map(p=>{
-const catStyle=getCategoryStyle(p.category);
-return`
-<span class="v3-compare-chip">${window.renderSigCatBadge(p.category,'chip')}<span class="v3-compare-chip-name">${esc(p.name)}</span><button type="button" onclick="toggleCompareItem('${p.id}')" class="v3-compare-chip-close" title="비교에서 제외"><i class="fa-solid fa-xmark"></i></button></span>
-`;
-}).join('');
-}
 if(selectedProducts.length===0){
 matrixContainer.innerHTML=`<div class="p-12 text-center space-y-3"><i class="fa-solid fa-table-columns text-4xl text-slate-300"></i><p class="text-base font-bold text-slate-700">상단 검색창을 클릭하여 비교할 제품을 선택해 주세요.</p><button onclick="selectAllProductsToCompare()" class="bg-indigo-600 text-white font-bold">전체 상품 한 번에 비교하기</button></div>`;
 return;
