@@ -2,7 +2,9 @@
 html:root body #z-lg-shell #z-lg-rail{min-width:0!important;max-width:none!important;overflow-x:hidden!important;transition:none!important}
 html:root body #z-lg-shell #z-lg-stage{transition:none!important;min-width:0!important;width:auto!important}
 @media(prefers-reduced-motion:no-preference){
- html:root.bd-rail-moving body #z-lg-shell #z-lg-rail{transition:width .24s cubic-bezier(.22,1,.36,1),padding .24s ease!important}
+ html:root body #z-lg-shell #z-lg-rail.bd-rail-moving{transition:width .30s cubic-bezier(.22,1,.36,1),padding .24s ease!important}
+ /* Isolate repainting while the rail moves. Keep the normal stacking context for menus at rest. */
+ html:root body #z-lg-shell #z-lg-rail.bd-rail-moving.bd-isolate-stage + #z-lg-stage{contain:layout paint;overflow-clip-margin:12px}
 }
 html:root{scrollbar-gutter:stable}
 #main-content img[data-beurer-thumb],#viewer-detail-panel img{object-fit:contain!important;transition-property:opacity,box-shadow,border-color!important}

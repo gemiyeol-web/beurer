@@ -4,7 +4,7 @@ html body #main-content#main-content button.v3-viewer-inline-reset { height: 28p
 
 html body #z-lg-rail #z-lg-rail-nav > button .v3-rail-badge { margin-left: auto !important; padding: 2px 6px !important; border-radius: 99px !important; line-height: 1 !important; font-family: var(--z-mono) !important; font-size: 10px !important; font-weight: 800 !important; background: rgba(128, 128, 128, 0.18) !important; color: inherit !important; }
 html body #z-lg-rail #z-lg-rail-nav > button[data-z-lg-active="1"] .v3-rail-badge { background: rgba(255, 255, 255, 0.24) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
-html.z-lg-rail-collapsed body #z-lg-rail #z-lg-rail-nav > button .v3-rail-badge { position: absolute !important; top: 3px !important; right: 3px !important; min-width: 15px !important; height: 15px !important; padding: 0 3px !important; font-size: 9px !important; }
+html body #z-lg-rail.z-lg-rail-collapsed #z-lg-rail-nav > button .v3-rail-badge { position: absolute !important; top: 3px !important; right: 3px !important; min-width: 15px !important; height: 15px !important; padding: 0 3px !important; font-size: 9px !important; }
 @media (min-width: 1024px) {
   .v3-sticky-panel { position: sticky !important; top: 14px !important; align-self: start !important; height: fit-content !important; }
   .v3-sticky-ancestor { overflow: visible !important; }

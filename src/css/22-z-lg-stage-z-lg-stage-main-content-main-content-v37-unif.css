@@ -205,8 +205,8 @@ html body #z-lg-rail#z-lg-rail #z-lg-rail-foot #tab-btn-manager#tab-btn-manager 
 html body #z-lg-rail#z-lg-rail #z-lg-rail-foot #tab-btn-manager#tab-btn-manager:hover { background-image: var(--z-glass-btn-h) !important; color: var(--z-ink) !important; -webkit-text-fill-color: var(--z-ink) !important; border-color: var(--z-bd-strong) !important; }
 html body #z-lg-rail#z-lg-rail #z-lg-rail-foot #tab-btn-manager#tab-btn-manager[data-z-lg-active="1"] { background-image: var(--v37-active-bg) !important; border-color: rgba(255, 255, 255, 0.26) !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; box-shadow: 0 5px 14px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important; }
 html body #z-lg-rail#z-lg-rail #z-lg-rail-foot #tab-btn-manager#tab-btn-manager[data-z-lg-active="1"]::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 4px 4px 0; background: var(--z-accent, #ea580c); }
-html.z-lg-rail-collapsed body #z-lg-rail#z-lg-rail #z-lg-rail-foot #tab-btn-manager#tab-btn-manager { width: 42px !important; min-width: 42px !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 !important; justify-content: center !important; margin: 0 auto !important; }
-html.z-lg-rail-collapsed body #z-lg-rail#z-lg-rail #z-lg-rail-foot #tab-btn-manager#tab-btn-manager span { display: none !important; }
+html body #z-lg-rail.z-lg-rail-collapsed#z-lg-rail #z-lg-rail-foot #tab-btn-manager#tab-btn-manager { width: 42px !important; min-width: 42px !important; height: 38px !important; min-height: 38px !important; max-height: 38px !important; padding: 0 !important; justify-content: center !important; margin: 0 auto !important; }
+html body #z-lg-rail.z-lg-rail-collapsed#z-lg-rail #z-lg-rail-foot #tab-btn-manager#tab-btn-manager span { display: none !important; }
 
 /* 상품 뷰어 좌우 컨테이너 통일 & 상세 2행 고정 헤더 */
 @media (min-width: 1024px) {

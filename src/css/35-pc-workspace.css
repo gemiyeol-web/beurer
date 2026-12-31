@@ -16,7 +16,7 @@ html:root #z-lg-stage .mist-heading{position:sticky!important;top:0!important;z-
 #z-lg-stage .mist-arrows button:enabled{cursor:pointer}
 #z-lg-stage .mist-arrows button:enabled:hover{color:var(--active)!important;background:var(--pill)!important;box-shadow:var(--rim)!important}
 #z-lg-rail #z-lg-rail-nav>button{white-space:nowrap!important}
-html.z-lg-rail-collapsed #z-lg-rail #z-lg-rail-nav>button :is(#po-count-badge,#compare-count-badge,.v3-rail-badge){
+html #z-lg-rail.z-lg-rail-collapsed #z-lg-rail-nav>button :is(#po-count-badge,#compare-count-badge,.v3-rail-badge){
  position:absolute!important;right:-2px!important;top:-1px!important;min-width:16px!important;height:16px!important;
  padding:0 4px!important;line-height:16px!important;font-size:10px!important;background:var(--solid)!important;box-shadow:var(--rim),var(--tab-shadow)!important
 }

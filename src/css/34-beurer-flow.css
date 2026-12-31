@@ -61,7 +61,7 @@ html:is(.theme-dark,.dark) #z-lg-rail #z-lg-theme-btn .flow-orb .fa-sun{display:
 html:is(.theme-dark,.dark) #z-lg-rail #z-lg-theme-btn .flow-theme{background:linear-gradient(135deg,#151e35,#40587e)!important;box-shadow:inset 0 1px 2px #0006,inset 0 -1px 1px #fff4!important}
 html:is(.theme-dark,.dark) #z-lg-rail #z-lg-theme-btn .flow-theme .flow-orb{transform:translateX(22px);background:linear-gradient(152deg,#809cc8,#293859 60%,#53688b)!important}
 html:root:is(.theme-dark,.dark) #z-lg-rail #z-lg-theme-btn .flow-theme .flow-orb .fa-moon{color:#ffdb87!important;-webkit-text-fill-color:#ffdb87!important}
-@media(min-width:0px){html.z-lg-rail-collapsed #z-lg-rail #z-lg-theme-btn .flow-theme{display:none!important}}
+@media(min-width:0px){html #z-lg-rail.z-lg-rail-collapsed #z-lg-theme-btn .flow-theme{display:none!important}}
 
 
 

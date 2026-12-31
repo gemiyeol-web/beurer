@@ -90,9 +90,9 @@ background:var(--frame)!important;backdrop-filter:blur(16px) saturate(105%)!impo
 .z-rw-actions{margin:9px 1px 0!important;gap:7px!important}
 .z-rw-actions button,#z-lg-rail-toggle:hover{border:0!important;background:var(--button)!important;box-shadow:var(--rim),var(--tab-shadow)!important;color:var(--t)!important;-webkit-text-fill-color:var(--t)!important;height:34px!important;font-size:12px!important;border-radius:20px!important}
 #z-lg-rail-foot{border-top:1px solid var(--line)!important;padding-top:10px!important;gap:1px!important}
-html.z-lg-rail-collapsed :is(.mist-lights,.mist-section,#z-lg-rail-top-slot){display:none!important}
-html.z-lg-rail-collapsed #z-lg-rail :is(#z-lg-rail-foot,#z-lg-rail-nav)>button{padding:0!important;justify-content:center!important;margin:auto!important;width:42px!important;min-width:42px!important}
-html.z-lg-rail-collapsed #z-lg-rail-head{padding:0!important}
+html #z-lg-rail.z-lg-rail-collapsed :is(.mist-lights,.mist-section,#z-lg-rail-top-slot){display:none!important}
+html #z-lg-rail.z-lg-rail-collapsed :is(#z-lg-rail-foot,#z-lg-rail-nav)>button{padding:0!important;justify-content:center!important;margin:auto!important;width:42px!important;min-width:42px!important}
+html #z-lg-rail.z-lg-rail-collapsed #z-lg-rail-head{padding:0!important}
 .mist-heading{display:flex;align-items:center;gap:14px;min-height:84px}
 .mist-heading h1{font-size:24px;letter-spacing:-.045em;font-weight:730;margin-right:auto;line-height:1.2;color:var(--t)}
 .mist-arrows,.mist-quick,.mist-summary{display:flex;align-items:center;height:39px;gap:10px;border-radius:60px;background:var(--button);box-shadow:var(--rim),var(--tab-shadow);color:var(--secondary);padding:0 16px;font-size:13px;font-weight:590;white-space:nowrap}
@@ -257,7 +257,7 @@ html.z-lg-summary-hidden #main-content .v35-viewer-list-panel:has(.mist-folder){
 @media(prefers-reduced-motion:reduce){#z-lg-shell *{animation-duration:0s!important;transition-duration:0s!important}}
 }
 @layer mist {
-html.z-lg-rail-collapsed #z-lg-rail #z-lg-rail-nav>button{margin:0 auto!important}
+html #z-lg-rail.z-lg-rail-collapsed #z-lg-rail-nav>button{margin:0 auto!important}
 #z-lg-rail #z-lg-rail-nav{justify-content:flex-start!important}
 #main-content :is(#view-po,#view-ndelivery) thead th{word-break:keep-all!important;overflow-wrap:normal!important}
 #main-content #view-po thead th{white-space:nowrap!important}

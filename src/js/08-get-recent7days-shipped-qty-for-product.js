@@ -244,7 +244,7 @@ if(typeof callbackFn==='function')callbackFn();
 }
 document.addEventListener('click',function(e){
 if(!e.target.closest('.relative')){
-document.querySelectorAll('.autocomplete-dropdown').forEach(el=>el.classList.add('hidden'));
+document.querySelectorAll('.autocomplete-dropdown:not(.hidden)').forEach(el=>el.classList.add('hidden'));
 }
 });
 function syncVendorDirectoryFromProducts(){

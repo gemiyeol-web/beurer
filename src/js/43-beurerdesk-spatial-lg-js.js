@@ -836,9 +836,10 @@
       }
     });
 
-let railTimer;
+    // Keep rail state local so the product table and root theme observers stay idle.
+    let railTimer;
     const applyRailState = collapsed => {
-      document.documentElement.classList.toggle("z-lg-rail-collapsed", collapsed);
+      rail.classList.toggle("z-lg-rail-collapsed", collapsed);
       const toggle = document.getElementById("z-lg-rail-toggle");
       toggle.title = collapsed ? "사이드바 펼치기" : "사이드바 접기";
       toggle.setAttribute("aria-label", toggle.title);
@@ -849,12 +850,16 @@ let railTimer;
     applyRailState(savedCollapse===null ? window.innerWidth < 1130 : savedCollapse==='1');
 
     document.getElementById("z-lg-rail-toggle").addEventListener("click", () => {
-      const next = !document.documentElement.classList.contains("z-lg-rail-collapsed");
-      const root=document.documentElement;
+      const next = !rail.classList.contains("z-lg-rail-collapsed");
       clearTimeout(railTimer);
-      root.classList.add('bd-rail-moving');
+      // Limit paint containment to the two measured layouts. The viewer and comparison
+      // screens benefit from keeping their normal compositing layers during the resize.
+      const isolate = (currentTab === 'po' && activePoSubTab === 'purchase') ||
+        (currentTab === 'ndelivery' && activeNDeliverySubTab === 'stock');
+      rail.classList.toggle('bd-isolate-stage', isolate);
+      rail.classList.add('bd-rail-moving');
       applyRailState(next);
-      railTimer=setTimeout(()=>root.classList.remove('bd-rail-moving'),280);
+      railTimer=setTimeout(()=>rail.classList.remove('bd-rail-moving','bd-isolate-stage'),340);
       try { localStorage.setItem(RAIL_KEY, next ? "1" : "0"); } catch (_) {}
     });
 

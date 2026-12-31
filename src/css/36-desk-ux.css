@@ -11,12 +11,12 @@ html:root #z-lg-rail #z-lg-rail-foot #z-lg-theme-btn{padding:0!important;display
 html:root #z-lg-rail #z-lg-rail-foot #z-lg-theme-btn .flow-theme{margin:0!important;display:flex!important}
 html:root #z-lg-rail #z-lg-rail-foot #z-lg-theme-btn:hover{background:transparent!important}
 html:root #z-lg-rail #z-lg-rail-foot #z-lg-theme-btn:hover .flow-orb{scale:1.09}
-html:root:not(.z-lg-rail-collapsed) #z-lg-rail #z-lg-rail-foot{display:grid!important;grid-template-columns:1fr 60px!important;gap:3px 0!important}
-html:root:not(.z-lg-rail-collapsed) #z-lg-rail #z-lg-rail-foot #tab-btn-manager{grid-column:1/-1!important;grid-row:1!important}
-html:root:not(.z-lg-rail-collapsed) #z-lg-rail #z-lg-rail-foot #z-lg-tools-btn{grid-column:1!important;grid-row:2!important}
-html:root:not(.z-lg-rail-collapsed) #z-lg-rail #z-lg-rail-foot #z-lg-theme-btn{grid-column:2!important;grid-row:2!important}
-html:root.z-lg-rail-collapsed #z-lg-rail #z-lg-rail-foot #z-lg-theme-btn{width:100%!important;transform:none!important}
-html:root.z-lg-rail-collapsed #z-lg-rail #z-lg-rail-foot #z-lg-theme-btn .flow-theme{scale:.82}
+html:root #z-lg-rail:not(.z-lg-rail-collapsed) #z-lg-rail-foot{display:grid!important;grid-template-columns:1fr 60px!important;gap:3px 0!important}
+html:root #z-lg-rail:not(.z-lg-rail-collapsed) #z-lg-rail-foot #tab-btn-manager{grid-column:1/-1!important;grid-row:1!important}
+html:root #z-lg-rail:not(.z-lg-rail-collapsed) #z-lg-rail-foot #z-lg-tools-btn{grid-column:1!important;grid-row:2!important}
+html:root #z-lg-rail:not(.z-lg-rail-collapsed) #z-lg-rail-foot #z-lg-theme-btn{grid-column:2!important;grid-row:2!important}
+html:root #z-lg-rail.z-lg-rail-collapsed #z-lg-rail-foot #z-lg-theme-btn{width:100%!important;transform:none!important}
+html:root #z-lg-rail.z-lg-rail-collapsed #z-lg-rail-foot #z-lg-theme-btn .flow-theme{scale:.82}
 html:root #main-content #view-viewer #viewer-category-bar{
  position:relative!important;isolation:isolate!important;overflow:hidden!important;max-width:100%!important;
  border:0!important;background:linear-gradient(158deg,var(--sub),transparent),var(--sub)!important;

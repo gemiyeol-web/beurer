@@ -104,7 +104,7 @@
 
   }
   #z-lg-rail { --side: var(--desk-rail-width) !important; }
-  html:root.z-lg-rail-collapsed #z-lg-rail { --side: 76px !important; }
+  html:root #z-lg-rail.z-lg-rail-collapsed { --side: 76px !important; }
   #z-lg-rail { padding: 16px 14px !important; }
   #z-lg-rail-nav { gap: 4px !important; }
   #z-lg-rail-nav > button {
@@ -129,7 +129,7 @@
     align-items:center!important;
     gap:4px!important;
   }
-  html:root.z-lg-rail-collapsed #z-lg-rail-head,
+  html:root #z-lg-rail.z-lg-rail-collapsed #z-lg-rail-head,
   html:root body.sd-compact:has(#sales-navigation) .sd-brand {
     padding:0!important;
     gap:0!important;
